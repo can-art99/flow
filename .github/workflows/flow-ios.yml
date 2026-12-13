@@ -22,10 +22,10 @@ jobs:
         working-directory: mobile
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Read build request
@@ -34,7 +34,7 @@ jobs:
           set -eu
           request="$(tr -d '\r' < ios-request.txt)"
           case "$request" in
-            check) echo "upload=false" >> "$GITHUB_OUTPUT" ;;
+            check|check-[0-9]*) echo "upload=false" >> "$GITHUB_OUTPUT" ;;
             testflight-[0-9]*)
               [[ "$request" =~ ^testflight-[0-9]+$ ]]
               echo "upload=true" >> "$GITHUB_OUTPUT" ;;
@@ -63,7 +63,18 @@ jobs:
           npx expo prebuild --platform ios --no-install
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" ios/FLOW/Info.plist
           cd ios
-          pod install
+          export COCOAPODS_DISABLE_STATS=true
+          if ! pod install; then
+            sleep 8
+            if ! pod install; then
+              echo "::notice::Using a shallow checkout of the official CocoaPods Specs index"
+              mkdir -p "$HOME/.cocoapods/repos"
+              git clone --depth 1 --quiet https://github.com/CocoaPods/Specs.git "$HOME/.cocoapods/repos/flow-specs"
+              { echo "source 'https://github.com/CocoaPods/Specs.git'"; cat Podfile; } > Podfile.flow
+              mv Podfile.flow Podfile
+              pod install
+            fi
+          fi
       - name: Compile unsigned release for device
         if: steps.request.outputs.upload != 'true'
         run: |

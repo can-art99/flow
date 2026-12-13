@@ -21,14 +21,17 @@ Apple Developer Program üyesi bir ekipte gerekli yetkilere sahip olmalısın. S
 | ASC_ISSUER_ID | Aynı ekip anahtarları sayfasındaki Issuer ID |
 | ASC_PRIVATE_KEY | Bu Key ID ile eşleşen .p8 dosyasının başlık ve son satırı dahil tamamı. Base64'e tekrar dönüştürme. |
 
+Team ID ekibi, Key ID ise API anahtarını tanımlar. İkisi de 10 karakter olabilir. İş akışı bu alanlara aynı değer girilirse yüklemeyi durdurur.
+
 Ekip anahtarları başka uygulamalara da yetki verebilir. Gereken en dar yetkileri kullan. Apple oturum bilgilerini ve özel anahtarı sohbete, iş akışına, repoya, ekran görüntüsüne veya hata kaydına koyma. GitHub'da yalnızca Secrets alanını kullan. Özel anahtarın içeriğini GitHub'a girdikten sonra yeniden okuyamazsın. Güvenli bir kopyasını sakla. Var olan anahtarları veya sertifikaları iptal etme.
 
 ## 3. Test derlemesini başlat
 
 - [Akışları izle](https://github.com/can-art99/flow/actions). Bu dalda tetikleme, özel istek dosyasının değişmesiyle yapılır.
 - [Derleme isteğini düzenle](https://github.com/can-art99/flow/edit/test/native-lumen/mobile/ios-request.txt). Dalın **test/native-lumen** olduğunu kontrol et. İçerik `check` veya `check-2` gibi bir kontrol isteğiyse Xcode imzasız bir derleme yapar. Apple'a gönderim olmaz.
-- Apple kaydı ve dört secret hazır olduğunda tek satırı `testflight-1` yapıp doğrudan bu dala kaydet. Yeni yükleme gerektiğinde sayıyı bir artır. Bu işlem manuel başlatma işlevi görür. Sıradan kod değişiklikleri yükleme başlatmaz. İstek numarası ile Apple build numarası farklıdır. Build numarası GitHub çalıştırma numarası ve deneme sayısından üretilir.
-- Çalıştırma Xcode otomatik imzalamayı kullanır. Hesap veya profil hatasında ilk imzalama hatasını incele. Eksik yetki, cihaz kaydı veya sertifika sınırları ayrıca çözülmelidir. Başka projelerin imzalama kaynaklarını değiştirme.
+- Yeni bir dahili yükleme istendiğinde son `testflight-N` değerindeki sayıyı bir artırıp doğrudan bu dala kaydet. Örneğin `testflight-2` sonrasında `testflight-3` kullanılır. Bu işlem manuel başlatma işlevi görür. Sıradan kod değişiklikleri yükleme başlatmaz. İstek numarası ile Apple build numarası farklıdır. Build numarası GitHub çalıştırma numarası ve deneme sayısından üretilir.
+- Xcode önce imzasız arşiv oluşturur, dışa aktarırken dağıtım için imzalar. Yeni bir iOS yetkisi eklenirse arşivleme öncesinde imzalama yöntemini gözden geçir. Başka projelerin imzalama kaynaklarını değiştirme.
+- Yükleme sonrasında son adım aynı uygulama ve build numarasını Apple üzerinden sorgular. `Apple processing complete` işleme aşamasının bittiğini doğrular. Durum sorgusu uyarı verirse tekrar yükleme başlatmadan App Store Connect üzerinden doğrula.
 
 ## 4. iPhone'a yükle
 

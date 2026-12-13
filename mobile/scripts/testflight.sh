@@ -16,14 +16,13 @@ printf '%s\n' "$ASC_PRIVATE_KEY" | tr -d '\r' > "$key"
 unset ASC_PRIVATE_KEY
 openssl pkey -in "$key" -noout
 auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
-archive="$stage/FLOW.xcarchive"
-xcodebuild -quiet -workspace ios/FLOW.xcworkspace -scheme FLOW \
-  -configuration Release -destination 'generic/platform=iOS' -archivePath "$archive" \
-  DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic "${auth[@]}" archive
+archive="$RUNNER_TEMP/FLOW.xcarchive"
 app="$archive/Products/Applications/FLOW.app"
 id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")"
 [[ "$id" == 'com.canart99.flow' ]] || { echo "Unexpected app identifier"; exit 1; }
-codesign --verify --deep --strict "$app"
+build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")"
+[[ "$build" == "$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" ]] || { echo "Unexpected build"; exit 1; }
+echo "Exporting Flowy build $build for internal testing"
 cat > "$stage/export.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

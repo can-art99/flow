@@ -106,6 +106,21 @@ jobs:
           xcodebuild -quiet -workspace ios/FLOW.xcworkspace -scheme FLOW \
             -configuration Release -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO build
+      - name: Archive Flowy for App Store distribution
+        if: steps.request.outputs.upload == 'true'
+        run: |
+          set -euo pipefail
+          # No development device or development profile is needed for this archive.
+          # Do not proceed if future native capabilities require signed entitlements.
+          python3 - <<'PYTHON'
+          import plistlib, pathlib
+          if plistlib.loads(pathlib.Path("ios/FLOW/FLOW.entitlements").read_bytes()):
+              raise SystemExit("Review new capabilities before export-time signing")
+          PYTHON
+          xcodebuild -quiet -workspace ios/FLOW.xcworkspace -scheme FLOW \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/FLOW.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive
       - name: Sign and upload to internal TestFlight
         if: steps.request.outputs.upload == 'true'
         env:
@@ -114,3 +129,11 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
         run: bash scripts/testflight.sh
+      - name: Confirm Flowy processing in App Store Connect
+        if: steps.request.outputs.upload == 'true'
+        timeout-minutes: 12
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node scripts/processing.mjs

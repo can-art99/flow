@@ -1,5 +1,9 @@
 # FLOW · Sürüm geçmişi
 
+## 0.2.0 · 14 Aralık 2026 · TestFlight hazırlığı
+- Native test dalına iPhone kimliği, prizma simgesi, macOS derleme kontrolü ve dahili test yüklemesi için GitHub Actions akışı eklendi.
+- Apple kayıt ve imzalama adımları mobile/TESTFLIGHT.md içinde. Henüz Apple'a yüklenmedi. Oyun mekaniği ve yayınlanan web dosyası aynı kaldı.
+
 ## 0.2.0 · 14 Aralık 2026 · Native LUMEN test dalı
 - Ortak fizik ve giriş koduna Expo Go ile React Native ve Skia istemcisi eklendi. Web giriş dosyası değişmedi.
 - İsteğe bağlı gerçek parlaklık, dikey kaydırma, sınırlı yazma sıklığı, cihazdan geri okuma, mola ve çıkışta geri yükleme eklendi.

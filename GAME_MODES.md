@@ -40,3 +40,6 @@ Mikrofon yalnızca oyuncu seçerse ve izin verirse açılır. Önce sessiz ortam
 
 ## Ortak sistemler
 LUMEN'de sonsuz oyun, Zen ve yerel rekor deneniyor. Günlük mücadele ve Daily Fusion sonraki sürümlere ayrıldı. İlk Fusion adayı GRAVITY ile ışık halkasının konumunu, LUMEN ile yarıçapını yönetmek. İki mekaniğin birlikte rahatça oynanabildiği doğrulanmadan açılmayacak.
+
+## İlk TestFlight denemesi
+Kapsam LUMEN ile sınırlı. Zen modunda gerçek parlaklık açıldıktan sonra ilk kaydırmaya kadar cihaz ayarının korunmasını, %20–65 bandını ve mola ile arka planda geri yüklemeyi doğrula. Oyna modunda seri ve rekoru test et. Oyun kuralları bu aşamada değişmedi.

@@ -1,0 +1,40 @@
+# FLOW · iPhone'da TestFlight
+
+Yalnızca `can-art99/flow` deposundaki `test/native-lumen` dalı kullanılır. Mac, Expo Go ve bilgisayarda Node kurulumu gerekmez. GitHub Actions, Apple için iOS uygulamasını macOS üzerinde derler. Test sayfası ve diğer oyunlar etkilenmez.
+
+## 1. Apple kaydı
+
+Apple Developer Program üyesi bir ekipte gerekli yetkilere sahip olmalısın. Sadece TestFlight davetine sahip olmak yeterli değildir. Aynı kayıt zaten varsa tekrar oluşturma.
+
+1. [Apple Developer → Identifiers](https://developer.apple.com/account/resources/identifiers/list) bölümünde **+ → App IDs → App** seç. Description için FLOW Lumen, Explicit Bundle ID için `com.canart99.flow` yaz. Continue ve Register ile kaydet.
+2. [App Store Connect → Apps](https://appstoreconnect.apple.com/apps) altında **+ → New App** seç. Platform iOS, birincil dil Türkçe, Bundle ID yukarıdaki değer, örnek ad FLOW Lumen, örnek SKU `FLOW-IOS-001`. Uygulama adı kullanımdaysa ayırt edici bir ad seç. Kullanılamayan Bundle ID'yi değiştirmeden önce projedeki kimliği ve imzalama denetimini birlikte güncelle.
+3. Bu uygulamayı App Store incelemesine göndermene gerek yok.
+
+## 2. Bir defalık GitHub ayarı
+
+[FLOW → Settings → Secrets and variables → Actions](https://github.com/can-art99/flow/settings/secrets/actions) sayfasında **New repository secret** ile aşağıdaki dört değeri ayrı ayrı ekle. Mevcut bir ekip anahtarı kullanılacaksa doğru Apple ekibine ait olmalı ve otomatik imzalama ile build yükleme yetkisini taşımalı. Başka bir repoya eklenmiş sırlar FLOW'a kendiliğinden aktarılmaz.
+
+| GitHub secret adı | Nereden alınır |
+| --- | --- |
+| APPLE_TEAM_ID | [Apple Developer üyelik bilgileri](https://developer.apple.com/account/) içindeki 10 karakterli Team ID |
+| ASC_KEY_ID | [App Store Connect → Users and Access → Integrations](https://appstoreconnect.apple.com/access/integrations/api) içindeki App Store Connect API ekip anahtarının Key ID değeri |
+| ASC_ISSUER_ID | Aynı ekip anahtarları sayfasındaki Issuer ID |
+| ASC_PRIVATE_KEY | Bu Key ID ile eşleşen .p8 dosyasının başlık ve son satırı dahil tamamı. Base64'e tekrar dönüştürme. |
+
+Ekip anahtarları başka uygulamalara da yetki verebilir. Gereken en dar yetkileri kullan. Apple oturum bilgilerini ve özel anahtarı sohbete, iş akışına, repoya, ekran görüntüsüne veya hata kaydına koyma. GitHub'da yalnızca Secrets alanını kullan. Özel anahtarın içeriğini GitHub'a girdikten sonra yeniden okuyamazsın. Güvenli bir kopyasını sakla. Var olan anahtarları veya sertifikaları iptal etme.
+
+## 3. Test derlemesini başlat
+
+- [Akışları izle](https://github.com/can-art99/flow/actions). Bu dalda tetikleme, özel istek dosyasının değişmesiyle yapılır.
+- [Derleme isteğini düzenle](https://github.com/can-art99/flow/edit/test/native-lumen/mobile/ios-request.txt). Dalın **test/native-lumen** olduğunu kontrol et. İçerik `check` veya `check-2` gibi bir kontrol isteğiyse Xcode imzasız bir derleme yapar. Apple'a gönderim olmaz.
+- Apple kaydı ve dört secret hazır olduğunda tek satırı `testflight-1` yapıp doğrudan bu dala kaydet. Yeni yükleme gerektiğinde sayıyı bir artır. Bu işlem manuel başlatma işlevi görür. Sıradan kod değişiklikleri yükleme başlatmaz. İstek numarası ile Apple build numarası farklıdır. Build numarası GitHub çalıştırma numarası ve deneme sayısından üretilir.
+- Çalıştırma Xcode otomatik imzalamayı kullanır. Hesap veya profil hatasında ilk imzalama hatasını incele. Eksik yetki, cihaz kaydı veya sertifika sınırları ayrıca çözülmelidir. Başka projelerin imzalama kaynaklarını değiştirme.
+
+## 4. iPhone'a yükle
+
+Apple build'i işledikten sonra App Store Connect → FLOW → TestFlight altında varsa ihracat uyumluluğu sorularını yanıtla. Internal Testing grubuna kendi yetkili hesabını ve build'i ekle. iPhone'da [TestFlight](https://apps.apple.com/tr/app/testflight/id899247664) uygulamasında daveti kabul edip FLOW'u yükle. Bu iş akışında testFlightInternalTestingOnly açıktır. Dış test veya App Store dağıtımı yapılmaz.
+
+İlk denemede gerçek ekran parlaklığını aç, Zen'i seç ve dikey kaydır. Mola ve ana ekrana dönüşte seviyenin geri yüklenmesini kontrol et. Bu sürüm yalnızca LUMEN odaklıdır.
+
+## Başvuru
+[App ID](https://developer.apple.com/help/account/identifiers/register-an-app-id/) · [Uygulama kaydı](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app) · [Apple API](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api) · [Dahili test](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers)

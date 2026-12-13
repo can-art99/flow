@@ -1,8 +1,15 @@
 # FLOW · Durum
 14 Aralık 2026 · 0.2.0 · test/native-lumen · Cihaz testi bekliyor
 
+## TestFlight · 14 Aralık 2026
+iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Bundle ID adayı `com.canart99.flow`. Apple uygulama kaydı, ekip yetkileri ve dört Actions sırrı doğrulanmadı. İmzalı yükleme yapılmadı. Kullanıcının diğer projelerinde değişiklik yok.
+
+- Expo iOS prebuild başarılı. 1024 px opak uygulama simgesi ve Xcode projesi doğrulandı. 12 otomatik test geçti. Expo çevrimiçi paket kontrolünde bağlantı zaman aşımı oldu. Kurulu SDK eşleştirmesi ve çevrimdışı npm ci tamamlandı.
+- İlk kontrol CocoaPods dizinine bağlantıda durdu. Resmi Specs deposuna geçiş ve yeniden deneme eklendi. [İkinci kontrol](https://github.com/can-art99/flow/actions/runs/49165517889) yalnızca imzasız derlemeyi sınar.
+- Apple tarafı hazır olunca `mobile/ios-request.txt` içeriği `testflight-1` yapılabilir. GitHub işinin sonucunu ve App Store Connect'te ilgili sürümün işlenmesini ayrı ayrı doğrula.
+
 ## Native test
-[Kurulum](mobile/README.md) · Windows bilgisayarda FLOW-iPhone.cmd çalıştırılır. iPhone'da Expo Go ile aynı hesap kullanılır. Bu dalın değişiklikleri main dalına veya GitHub Pages'e aktarılmadı.
+[Kurulum](mobile/README.md) · Alternatif yerel deneme için Windows bilgisayarda FLOW-iPhone.cmd çalıştırılır. iPhone'da Expo Go ile aynı hesap kullanılır. Bu dalın değişiklikleri main dalına veya GitHub Pages'e aktarılmadı.
 
 React Native, Skia, Expo Go SDK 58 ile LUMEN normal ve Zen denemeleri oluşturuldu. Kaydırma ile gerçek cihaz parlaklığı veya sanal giriş seçilebilir. Başlangıç parlaklığının geri yüklenmesi, isabet titreşimi ve ayrı yerel rekorlar eklendi. Bu sürüm doğrudan LUMEN testiyle açılır. Tam web menüsü ve sesler native sürüme henüz taşınmadı.
 

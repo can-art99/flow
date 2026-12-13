@@ -1,5 +1,7 @@
 # FLOW · iPhone'da LUMEN testi
 
+Öncelikli dağıtım yolu [TestFlight](TESTFLIGHT.md). Aşağıdaki adımlar alternatif yerel Expo Go testi içindir.
+
 Bu test, FLOW'un gerçek ekran parlaklığı ile çalışan girişini denemek için hazırlandı. Test dalı `test/native-lumen`. App Store'daki Expo Go, bu projeyi geliştirme sunucusundan açar. Telefona özel bir FLOW uygulaması yüklenmez.
 
 ## Windows ve iPhone

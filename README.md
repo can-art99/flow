@@ -3,6 +3,11 @@ Telefonun fiziksel özellikleriyle kontrol edilen kısa oyunlar. İlk inceleme s
 
 [Proje](PROJECT.md) · [Durum](STATUS.md) · [Oyunlar](GAME_MODES.md) · [Tasarım](DESIGN.md) · [Değişiklikler](CHANGELOG.md) · [Geliştirme kuralları](AGENTS.md)
 
+## iPhone için öncelikli test yolu
+[FLOW TestFlight kurulumu](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions/workflows/flow-ios.yml)
+
+Bu dalda iOS testleri için TestFlight seçildi. Apple uygulama kaydı ve imzalama ayarları gerekir. Aşağıdaki Expo Go seçeneği yerel geliştirme için korunuyor.
+
 ## Native iPhone ve Android testi · 0.2.0
 [Expo Go ile başlat](mobile/README.md) · [Test dalını ZIP olarak indir](https://github.com/can-art99/flow/archive/refs/heads/test/native-lumen.zip)
 

@@ -14,3 +14,6 @@ Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 
 ## Native LUMEN 0.2.0
 İlk cihaz testi için prizma ve renk tayfı Skia ile çizilir. Gerçek parlaklık anahtarı varsayılan olarak kapalıdır. Oyun alanında dikey sürükleme yapılır. Seviye ve hedef aynı ölçekte gösterilir. Web kontrolü yatay kalır. Native cihaz denemesi yalnızca LUMEN ekranını içerir.
+
+## TestFlight uygulama simgesi
+İlk cihaz testinin simgesi LUMEN sahnesindeki özgün ışık prizmasından üretildi. mobile/flow-icon.png, opak 1024 × 1024 RGB kaynaktır. Nihai marka seçimi bekliyor.

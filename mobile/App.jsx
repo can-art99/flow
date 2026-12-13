@@ -1,5 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {AppState, Platform, Pressable, StatusBar, StyleSheet, Switch, Text, View, useWindowDimensions} from 'react-native';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
 import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import * as Brightness from 'expo-brightness';
 import * as Haptics from 'expo-haptics';
@@ -9,6 +9,10 @@ import {Clock} from '../src/core/physics.js';
 import {clamp} from '../src/core/input.js';
 import {LightSession} from './light.mjs';
 import Scene from './Scene';
+import Home from './Home';
+import Controls from './Controls';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {makeSoundBank} from './sound';
 
 const amber='#ffd29f',ink='#faf8ff';
 const recordKey=real=>real?'flow.lumen.device.1':'flow.lumen.touch.1';
@@ -19,21 +23,49 @@ function Button({label,onPress,primary=false}) {
   </Pressable>;
 }
 export default function App(){
-  return <SafeAreaProvider><StatusBar barStyle="light-content"/><Game/></SafeAreaProvider>;
+  return <GestureHandlerRootView style={{flex:1}}><SafeAreaProvider><StatusBar barStyle="light-content"/><Game/></SafeAreaProvider></GestureHandlerRootView>;
 }
 function Game(){
   const {width,height}=useWindowDimensions();
   const insets=useSafeAreaInsets();
-  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-315));
+  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-339));
   const [phase,setPhase]=useState('home');
   const [real,setReal]=useState(false);
   const [best,setBest]=useState(0);
   const [warning,setWarning]=useState('');
   const [view,draw]=useState(null);
   const [light]=useState(()=>new LightSession(Brightness,Platform.OS));
-  const current=useRef(null),gesture=useRef(null),token=useRef(0);
+  const current=useRef(null),token=useRef(0);
   const live=useRef(false),alive=useRef(true),bestRef=useRef(0);
   const [supported,setSupported]=useState(false);
+  const [sound,enableSound]=useState(true), [haptic,enableHaptic]=useState(true);
+  const bank=useRef(null);
+  useEffect(()=>{
+    bank.current=makeSoundBank();
+    let valid=true;
+    Storage.multiGet(['flow.sound','flow.haptic']).then(([[,audio],[,vibration]])=>{
+      if(valid){enableSound(audio!=='off');enableHaptic(vibration!=='off')}
+    }).catch(()=>{});
+    return ()=>{valid=false;bank.current?.dispose();bank.current=null};
+  },[]);
+  const setSound=on=>{
+    enableSound(on);
+    if(on)bank.current?.play('select');else bank.current?.stop();
+    Storage.setItem('flow.sound',on?'on':'off').catch(()=>{});
+  };
+  const setHaptic=on=>{
+    enableHaptic(on);
+    if(on)Haptics.selectionAsync().catch(()=>{});
+    Storage.setItem('flow.haptic',on?'on':'off').catch(()=>{});
+  };
+  const play=useCallback(name=>{if(sound)bank.current?.play(name)},[sound]);
+  const send=useCallback((id,value)=>{
+    if(!live.current || token.current!==id || !Number.isFinite(value))return;
+    const run=current.current;
+    run.level=clamp(value);
+    run.touched=true;
+    light.adjust(run.level);
+  },[light]);
 
   useEffect(()=>{
     let valid=true;
@@ -47,7 +79,7 @@ function Game(){
   },[real]);
 
   function stop(next='pause') {
-    token.current++;live.current=false;gesture.current=null;
+    token.current++;live.current=false;bank.current?.stop();
     light.end().catch(()=>{
       if(alive.current)setWarning('Parlaklık geri yüklenemedi. Telefonundan kontrol et.');
     });
@@ -57,7 +89,7 @@ function Game(){
     alive.current=true;
     Brightness.isAvailableAsync().then(ok=>{if(alive.current)setSupported(ok)}).catch(()=>{});
     const listener=AppState.addEventListener('change',state=>{
-      if(state!=='active' && light.run)stop();
+      if(state!=='active'){if(light.run)stop();else bank.current?.stop()}
     });
     return ()=>{
       alive.current=false;listener.remove();token.current++;live.current=false;
@@ -76,6 +108,10 @@ function Game(){
       run.level=light.sample();
       if(run.level===null)throw Error('No data');
       run.touched=false;
+      run.initial=run.level;
+      run.lastTone=-Infinity;
+      run.session=id;
+      play('open');
       run.g.wave.x=run.level;run.g.wave.v=0;
       draw({g:{...run.g},value:run.level,ready:false});
       live.current=true;
@@ -95,11 +131,18 @@ function Game(){
         const run=current.current,{g,clock}=run;
         const value=light.sample();
         if(value===null){stop('error');return}
+        if(!run.touched && run.level===value){frame=requestAnimationFrame(step);return}
+        const wasLocked=g.lock;
         if(run.touched)clock.advance(elapsed/1000,dt=>g.step(dt,value));
         else {g.wave.x=value;run.level=value}
+        if(!wasLocked && g.lock && !g.cooldown && now-run.lastTone>320){
+          play('align');run.lastTone=now;
+        }
         for(const event of g.events){
+          if(event.type==='miss'&&!g.done)play('miss');
           if(event.type==='hit'){
-            Haptics.selectionAsync().catch(()=>{});
+            play('crystal'+g.combo);
+            if(haptic)Haptics.selectionAsync().catch(()=>{});
             if(!g.zen && g.score>bestRef.current){
               bestRef.current=g.score;setBest(g.score);
               Storage.setItem(recordKey(real),String(g.score)).catch(()=>{});
@@ -108,65 +151,38 @@ function Game(){
         }
         g.events.length=0;
         draw({g:{...g,wave:{...g.wave}},value,ready:run.touched});
-        if(g.done){stop('over');return}
+        if(g.done){stop('over');play('end');return}
       }
       frame=requestAnimationFrame(step);
     }
     frame=requestAnimationFrame(step);
     return ()=>cancelAnimationFrame(frame);
-  },[phase,real,light]);
+  },[phase,real,light,play,haptic]);
 
   const home=()=>stop('home');
-  const drag={
-    onStartShouldSetResponder:()=>true,
-    onResponderGrant:e=>{gesture.current={y:e.nativeEvent.pageY,level:current.current.level}},
-    onResponderMove:e=>{
-      const origin=gesture.current;
-      if(!origin || !live.current)return;
-      const dy=origin.y-e.nativeEvent.pageY;
-      if(Math.abs(dy)<2 && !current.current.touched)return;
-      const run=current.current;
-      run.level=clamp(origin.level+dy/Math.max(145,size*.75));
-      run.touched=true;light.adjust(run.level);
-    },
-    onResponderRelease:()=>{gesture.current=null},
-    onResponderTerminate:()=>{gesture.current=null}
-  };
   const g=view?.g;
   const label=real?'Ekran parlaklığı':'Sanal parlaklık';
   const displayed=v=>Math.round(real?20+v*45:v*100);
-  const hint=!view?.ready?'Yukarı veya aşağı kaydır':g?.cooldown?'✦':g?.lock?'Biraz tut…':g?.wave.x<g?.target?'Işığı artır ↑':'Işığı azalt ↓';
+  const hint=!view?.ready?'Çubuğu sağa veya sola kaydır':g?.cooldown?'✦':g?.lock?'Biraz tut…':g?.wave.x<g?.target?'Işığı artır  →':'←  Işığı azalt';
+  if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
+    <Home {...{start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
+    {warning?<Text style={s.warn}>{warning}</Text>:null}
+  </SafeAreaView>;
   return <SafeAreaView style={s.page}>
     <View style={s.top}>
       <Text style={s.brand}>Flowy</Text>
       {phase==='play'?<Pressable accessibilityRole="button" onPress={()=>stop()} style={s.pause}><Text style={s.caption}>Mola  Ⅱ</Text></Pressable>:<Text style={s.caption}>LUMEN</Text>}
     </View>
     {warning?<Text style={s.warn}>{warning}</Text>:null}
-    {phase==='home'?<View style={s.center}>
-      <Scene size={size}/>
-      <Text style={s.title}>LUMEN</Text>
-      <View style={s.row}>
-        <Text style={s.action}>Gerçek ekran parlaklığı</Text>
-        <Switch accessibilityLabel="Gerçek ekran parlaklığı" disabled={!supported} value={real}
-          onValueChange={setReal} trackColor={{true:amber,false:'#37364a'}}/>
-      </View>
-      <Text style={s.note}>{!supported?'Cihaz parlaklığı kullanılamıyor. Sanal mod açık.':real?'Kaydırdığında ekran %20–65 arasında değişir. Molada başlangıç ayarına dönülür.':'Sanal modda ekran ayarın değişmez.'}</Text>
-      <View style={s.row}>
-        <Button label="▶  Oyna" primary onPress={()=>start(false)}/>
-        <Button label="∞  Zen" onPress={()=>start(true)}/>
-      </View>
-    </View>:phase==='play' && g?<View style={s.center} {...drag}>
+    {phase==='play' && g?<Controls initial={current.current.initial} span={Math.max(145,size*.75)}
+      session={current.current.session} send={send} target={g.target} tolerance={g.tolerance}
+      caption={<Text style={s.note}>{label}  %{displayed(view.value)}  ·  Hedef  %{displayed(g.target)}</Text>}>
       <Text style={s.caption}>{g.zen?'ZEN':('REKOR  '+best+'     ·     '+'◆ '.repeat(g.lives))}</Text>
       <Text style={s.score}>{g.zen?g.hits:g.score}</Text>
       <View style={s.timer}>{Number.isFinite(g.limit) && <View style={[s.fill,{width:(clamp(1-g.age/g.limit)*100)+'%'}]}/>}</View>
       <Scene size={size} game={g}/>
       <Text style={s.action}>{hint}</Text>
-      <Text style={s.note}>{label}  %{displayed(view.value)}  ·  Hedef  %{displayed(g.target)}</Text>
-      <View style={s.rail}>
-        <View style={[s.zone,{left:((g.target-g.tolerance)*100)+'%',width:(g.tolerance*200)+'%'}]}/>
-        <View style={[s.dot,{left:(view.value*100)+'%'}]}/>
-      </View>
-    </View>:<View style={s.center}>
+    </Controls>:<View style={s.center}>
       <Text style={s.title}>{{starting:'Hazırlanıyor',pause:'Mola',over:'Tur bitti',error:'Işık kesildi'}[phase]}</Text>
       {phase==='error'?<Text style={s.note}>Parlaklık okunamadı. Ana ekrandan sanal modu seçebilirsin.</Text>:
         phase!=='starting' && <Text style={s.note}>{current.current?.g.hits} kristal · {current.current?.g.score} puan</Text>}
@@ -192,10 +208,7 @@ const s=StyleSheet.create({
   button:{flex:1,borderRadius:18,alignItems:'center',justifyContent:'center',height:54,backgroundColor:'#252435'},
   primary:{backgroundColor:amber},
   note:{maxWidth:'86%',color:'#c5c3db',lineHeight:20,fontSize:14,textAlign:'center'},
-  warn:{color:'#ffaeab',textAlign:'center'},
+  warn:{color:'#ffaeab',textAlign:'center',paddingHorizontal:12},
   timer:{height:3,width:'56%'},
   fill:{backgroundColor:amber,height:3},
-  rail:{marginTop:10,width:'78%',height:6,borderRadius:6,backgroundColor:'#363347'},
-  zone:{position:'absolute',height:16,top:-5,borderRadius:6,backgroundColor:'#ffd29f77'},
-  dot:{position:'absolute',height:20,width:20,top:-7,marginLeft:-10,borderRadius:10,backgroundColor:ink,borderWidth:3,borderColor:amber}
 });

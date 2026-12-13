@@ -89,3 +89,55 @@ test('invalid readings halt hardware gameplay and restoration failure does not b
   assert.equal(light.sample(),.26);
   await light.end();
 });
+
+import {fieldLevel,grabOffset,railLevel} from '../mobile/controls.mjs';
+
+test('thumb moves horizontally in either direction without coupling to vertical drift',()=>{
+  for(const width of [228,300,412]){
+    const center=width/2, level=.5;
+    const drag=(x,y)=>railLevel(x,width,grabOffset(center,width,level));
+    assert.equal(drag(center,100),level);
+    assert.ok(drag(center+70,108)>level);
+    assert.ok(drag(center-70,92)<level);
+    assert.equal(drag(center+70,108),drag(center+70,-184));
+    assert.equal(drag(0,88),0);
+    assert.equal(drag(width,92),1);
+    const held=grabOffset(center+8,width,level);
+    assert.equal(railLevel(center+8,width,held),level);
+    assert.equal(grabOffset(center+48,width,level),0);
+    const toX=v=>16+v*(width-32);
+    for(const v of [0,.33,.95,1,.88,.55,.32,.67,.2,0]){
+      assert.ok(Math.abs(drag(toX(v),103)-v)<1e-6);
+    }
+  }
+});
+test('field gestures brighten upward, reverse immediately at the limits',()=>{
+  assert.equal(fieldLevel(.5,-60,200),.8);
+  assert.equal(fieldLevel(.5,60,200),.2);
+  assert.equal(fieldLevel(fieldLevel(.2,90,200),-10,200),.05);
+  assert.equal(fieldLevel(fieldLevel(.9,-90,200),10,200),.95);
+});
+test('rapid reversal drives all thumb positions, final brightness wins after a delayed write',async()=>{
+  const {light,api,advance,writes}=fixture();
+  let release;
+  const original=api.setBrightnessAsync;
+  api.setBrightnessAsync=async v=>{
+    if(!release)await new Promise(resolve=>{release=resolve});
+    await original(v);
+  };
+  await light.begin(true);
+  const points=new Set();
+  for(let i=0;i<60;i++){
+    const level=railLevel(16+(i<30?i*9:268.5-(i-30)*8),302);
+    points.add(level);light.adjust(level);
+    assert.equal(advance(1000/60),1);
+  }
+  assert.equal(points.size,60);
+  assert.equal(writes.length,0);
+  release();await light.pending;
+  advance(20);await light.pending;
+  assert.equal(writes.length,2);
+  assert.ok(Math.abs(light.sample()-36.5/270)<1e-6);
+  assert.ok(writes.every(v=>v>=.2&&v<=.65));
+  await light.end();assert.equal(writes.at(-1),.86);
+});

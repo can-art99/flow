@@ -2,7 +2,7 @@
   "expo": {
     "name": "FLOW",
     "slug": "flow-lumen",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "orientation": "portrait",
     "platforms": [
       "ios",
@@ -23,6 +23,17 @@
       "infoPlist": {
         "CFBundleDisplayName": "Flowy"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ]
+    ]
   }
 }

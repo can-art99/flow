@@ -1,0 +1,80 @@
+name: FLOW iOS
+run-name: FLOW LUMEN · iOS # build mode is determined by the request file
+on:
+  push:
+    branches: [test/native-lumen]
+    paths: [mobile/ios-request.txt]
+permissions:
+  contents: read
+concurrency:
+  group: flow-ios-testflight
+  cancel-in-progress: false
+jobs:
+  ios:
+    if: github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
+    runs-on: macos-26
+    timeout-minutes: 55
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      CI: '1'
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read build request
+        id: request
+        run: |
+          set -eu
+          request="$(tr -d '\r' < ios-request.txt)"
+          case "$request" in
+            check) echo "upload=false" >> "$GITHUB_OUTPUT" ;;
+            testflight-[0-9]*)
+              [[ "$request" =~ ^testflight-[0-9]+$ ]]
+              echo "upload=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo 'Expected check or testflight-N'; exit 1 ;;
+          esac
+      - name: Validate signing configuration
+        if: steps.request.outputs.upload == 'true'
+        env:
+          READY: ${{ secrets.APPLE_TEAM_ID != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_PRIVATE_KEY != '' }}
+        run: |
+          if [[ "$READY" != true ]]; then
+            echo "::error::Configure the four FLOW Actions secrets listed in mobile/TESTFLIGHT.md"
+            exit 1
+          fi
+      - name: Test shared game logic
+        working-directory: .
+        run: |
+          node --test
+          node build.mjs
+          cmp dist/index.html index.html
+      - name: Prepare native iOS project
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          npm ci --no-audit --no-fund
+          npx expo prebuild --platform ios --no-install
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" ios/FLOW/Info.plist
+          cd ios
+          pod install
+      - name: Compile unsigned release for device
+        if: steps.request.outputs.upload != 'true'
+        run: |
+          xcodebuild -quiet -workspace ios/FLOW.xcworkspace -scheme FLOW \
+            -configuration Release -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Sign and upload to internal TestFlight
+        if: steps.request.outputs.upload == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: bash scripts/testflight.sh

@@ -7,7 +7,10 @@
 - Türkçe ana ekran, kaydırarak veya simgelerle seçim, ses ve ayarlar.
 - Oynanabilir LUMEN. Sanal parlaklık çubuğu, klavye, ışık halkası, üç can, artan seri puanı, hareketli kristaller, ayrı Zen, mola, yeniden başlatma ve yerel rekor.
 - Giriş kaynaklarının ayrılması, aralık kalibrasyonu, eski veya geçersiz veri denetimi, sabit adımlı fizik, ses ve destek varsa titreşim. Web testi gerçek parlaklığa müdahale etmez.
-- Bağımsız HTML, dış ağ isteği yok. Canlı yayın veya mağaza dağıtımı yapılmadı.
+- Bağımsız HTML, dış ağ isteği yok. Kullanıcı yalnızca FLOW web testinin GitHub Pages üzerinden açılmasını onayladı. Mağaza dağıtımı yok.
+
+## Telefonda erişim
+[FLOW LUMEN web testi](https://can-art99.github.io/flow/) · GitHub Pages kaynağı main dalının kök dizini. Daha önce README görünüyordu. Kök index.html dosyası, test edilen dist/index.html ile birebir aynı. gh-pages dalında da test kopyası var ancak Pages onu kullanmıyor. Kaynak koddan yeni test sürümüne geçiş ayrı bir karardır.
 
 ## Doğrulama
 Node 24 ile node --test ve node build.mjs başarılı. Altı otomatik test geçiyor. Kapsamda sensör yokluğu, kalibrasyon, veri zaman aşımı, abonelik kapatma, eşdeğer fizik adımları, seri, sınırlar, kaybetme ve Zen var. Sensör testleri sahte sürücüyle yürütüldü.

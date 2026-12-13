@@ -1,0 +1,14 @@
+# Publish only the approved game, keeping development files off the game site.
+exclude:
+  - src/
+  - assets/
+  - tests/
+  - build.mjs
+  - package.json
+  - README.md
+  - AGENTS.md
+  - PROJECT.md
+  - STATUS.md
+  - CHANGELOG.md
+  - GAME_MODES.md
+  - DESIGN.md

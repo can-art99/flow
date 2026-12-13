@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 0.1.0 · 13 Aralık 2026 · Web testine erişim
+- Kullanıcının onayıyla LUMEN testinin bağımsız index.html dosyası GitHub Pages kaynağına eklendi. Telefon bağlantısı README ve STATUS belgelerinde yer alıyor. Oyun mekaniği değişmedi.
+
 ## 0.1.0 · 13 Aralık 2026 · LUMEN inceleme sürümü
 - Koyu zemin, özgün prizma sahnesi ve beş hareketli mod önizlemesi eklendi.
 - LUMEN için sanal parlaklık, sönümlü hareket, hedef dolumu, üç can, seri çarpanı, yerel rekor ve Zen eklendi.

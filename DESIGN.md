@@ -1,0 +1,13 @@
+# FLOW · Tasarım dili
+Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
+
+## Ana ekran
+Özel üç çizgili akış işareti ve FLOW sol üstte. Ses ve ayarlar sağda. Her oyun kendi hareketli nesnesiyle tanıtılır. Ortada başlık, tek satır amaç ve iki seçim bulunur. Alt sırada beş simge ve okunabilir isim yer alır. Oyun kartı yerine sahnenin kendisi alanı doldurur. Yatay kaydırma, oklar ve doğrudan seçim aynı sırayı izler.
+
+## Görsel dil
+- Zemin gece laciverti `#0D0D19`, ana yazı `#F9F8FF`, ikincil yazı `#BDBBCE`. Başlık ve kontroller yerel Manrope Bold, açıklamalar sistem yazı tipi. Lisans assets/OFL.txt içinde.
+- LUMEN kehribar `#FFD29F`, GRAVITY leylak `#BDAAFF`, MOMENTUM mercan `#FF9E92`, POLAR buz mavisi `#91D7FF`, ECHO nane `#8CE6CF`.
+- Sonraki oyunlara ayrılan renkler LIQUID turkuaz, THERMO kayısı, RIPPLE deniz mavisi, SHADOW duman grisi, VORTEX mor, ELASTIC pembe, INERTIA adaçayı. Kesin tonlar prototipte seçilecek.
+- Katmanlı prizma, kırılan ışık, ince tayf ve yumuşak parıltı kodla çizilir. Menüdeki prizma oyunun alt merkezine taşınır. Hedef, renk dışında geometrisi, dış halkası ve yön metniyle anlaşılır. Kristalin süre ve dolum yayları ayrıdır.
+- Sesler kısa, seriyle yükselen tonlardır. Dokunsal geri bildirim destek varsa kısa darbelerle verilir. İkisi ayrı kapatılır. Azaltılmış hareket tercihinde süs hareketleri kısılır.
+- Öncelik dikey telefon. Güvenli kenarlar, tek el erişimi, 320 piksel genişlik ve yüksek piksel yoğunluğunda okunabilirlik kontrol edilir. Yatay görünüm henüz ayrı bir tasarım değildir.

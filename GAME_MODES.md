@@ -1,0 +1,42 @@
+# FLOW · Oyunlar
+
+## 01 · LUMEN — Işık ve optik
+**0.1.0 web testi oynanabilir.** Oyuncu bir prizmanın yaydığı ışık alanını genişletir veya daraltır. Halkanın kenarı kristale ulaştığında kristal enerji toplar. Bu, ışık şiddetinden esinlenen bir oyun kuralıdır. Optik bir ölçüm yapmaz.
+
+- Alttaki sanal parlaklık çubuğunda sürükleme, doğrudan dokunma veya yön tuşları. İşaretli aralık hedeftir. Yön tuşları 2,5 puanlık adımlarla çalışır. Ekran ayarları okunmaz veya değiştirilmez.
+- Girdi 0 ile 1 arasındadır. Kritik sönümlü yay, halkayı hedef yarıçapa doğru taşır. Anlık geçiş yetmez. Kesintisiz yaklaşık 0,48 saniye eşleşme kristali doldurur. Hedeften ayrılmak enerjiyi hızla azaltır.
+- İlk hedef %67 ve süresiz. İkincisi %31. Sonrasında farklı uzaklıklar gelir. Dördüncü isabetten itibaren kristaller radyal olarak süzülür. Açı, dar ekranda kristal ve süre halkasını görünür tutacak şekilde seçilir.
+- **Oyna** üç canla başlar. Ardışık isabetler 10, 20, 30, 40, sonra 50 puan getirir. Süre dolunca bir can gider ve seri sıfırlanır. Tolerans ±8,4 puandan ±4,5 puana, süre 3 saniyeye kadar düşer. Üç hata turu bitirir.
+- **Zen** yalnızca toplanan kristalleri sayar. Süre ve can kaybı yoktur. Rekoru etkilemez.
+- İleri native deneme için salt okunur parlaklık kaynağı, kullanıcı tercihi ve iki noktalı kalibrasyon öngörülür. Önerilen başlangıç aralığı %20–65. Maksimuma çıkma gereği yoktur. Otomatik parlaklık ve işletim sistemi geçişleri gerçek cihazda sınanmalıdır.
+
+## Sonraki dört prototip
+Aşağıdaki kurallar tasarım önerileridir. Ana ekrandaki sahneler yalnızca görsel önizlemedir. Hiçbiri sensör veya mikrofon açmaz.
+
+### 02 · GRAVITY — Yer çekimi
+Telefonu rahat tutuşta sıfırla. Küçük eğimler iki eksende ivme üretir. Küre sürtünmeyle yavaşlar, yumuşak duvarlardan seker. Halka merkezinde düşük hızla kalmak hedefi tamamlar. Kenarlara çarpma seriyi bozar. Alternatif giriş, parmağı nötr noktadan sürüklemektir.
+
+### 03 · MOMENTUM — İvme
+Kısa ve hafif bir hareket küreye sınırlı itki verir. Atalet ile daralan geçitlerden süzül. Hareketler arasına bekleme ve şiddet sınırı konur. Sert veya sık sallama avantaj sağlamaz. Bir dokunuş aynı itkiyi verir.
+
+### 04 · POLAR — Manyetizma
+Küçük bir bilek dönüşü veya dokunuş kutbu değiştirir. Zıt yükler çeker, eş yükler iter. Küreyi aynı renk ve işaretteki kapılardan geçir. Nötr bölge ve ayrı geçiş eşikleri istenmeyen çift değişimi önler. Manyetik alan oyun içi simülasyondur.
+
+### 05 · ECHO — Ses ve rezonans
+Işıklı küre kendiliğinden ilerler. Rahat bir “aaa” sesi küreyi yükseltir, sessizlikte küre alçalır. Dar kapılar kısa sesler, uzun tüneller dengeli ses, art arda engeller ritim gerektirir. Ses yüksekliği sınırlanır. Bağırmak ek güç vermez.
+
+Mikrofon yalnızca oyuncu seçerse ve izin verirse açılır. Önce sessiz ortam, sonra olağan konuşma düzeyi ölçülür. Kısa pencerelerde hesaplanan seviyeyi yumuşat, gürültü tabanını çıkar ve yükselme hızına dönüştür. Hassasiyet elle değiştirilebilir. Ses veya ses örnekleri kaydedilmez, sunucuya gönderilmez. Mola, arka plan ve çıkışta mikrofon izleri kapatılır. İzin verilmezse oyuncuya basılı tutarak yükselme sunulur.
+
+## İkinci grup · Taslaklar
+| Mod | Mekanik ve hedef | Alternatif |
+| --- | --- | --- |
+| LIQUID | Kabı eğip doğru miktarı ikinci kaba aktar. Artık akışa göre erken dur. Taşma puan düşürür. | Sürükleyerek eğ |
+| THERMO | Basılı tutarak sanal ısı ver. Bırakınca soğuyan sistemi hedef bantta tut. Cihaz sıcaklığı kullanılmaz. | Isıt ve soğut düğmeleri |
+| RIPPLE | Zamanlı dokunuşlarla dalga üret. Yapıcı girişimi işaretli düğümde topla. | Tek dokunuş veya tuş |
+| SHADOW | Uyumlu ortam ışığı kaynağında ışık değişimiyle gölgeyi hedef siluete uydur. | Açıkça etiketli sanal ışık |
+| VORTEX | Küçük dairesel hareketlerle girdap kur. Parçacıkları dışarı savurmadan halkada tut. | Parmağınla çember çiz |
+| ELASTIC | İki parmakla esnet ve bırak. Gerginlik ve açıyla küreyi yuvaya indir. | Tek parmakla çek ve bırak |
+| INERTIA | Cihazı rahatça sabit tut. Titreşim filtresi sonrası denge alanında kaldıkça ilerle. | Parmakla denge noktasını koru |
+
+## Ortak sistemler
+LUMEN'de sonsuz oyun, Zen ve yerel rekor deneniyor. Günlük mücadele ve Daily Fusion sonraki sürümlere ayrıldı. İlk Fusion adayı GRAVITY ile ışık halkasının konumunu, LUMEN ile yarıçapını yönetmek. İki mekaniğin birlikte rahatça oynanabildiği doğrulanmadan açılmayacak.

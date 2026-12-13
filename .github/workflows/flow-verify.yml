@@ -50,9 +50,9 @@ jobs:
           console.log('FLOW_CHECK build',state(build.attributes.processingState),state(build.attributes.buildAudienceType),'expired',build.attributes.expired===true);
           const detail=await read('builds/'+build.id+'/buildBetaDetail',{'fields[buildBetaDetails]':'internalBuildState'},true);
           console.log('FLOW_CHECK internal',state(detail?.attributes?.internalBuildState));
-          const groups=await read('apps/'+app.id+'/betaGroups',{'fields[betaGroups]':'isInternal,hasAccessToAllBuilds','limit':'100'},true)
-            ?? await read('betaGroups',{'filter[app]':app.id,'fields[betaGroups]':'isInternal,hasAccessToAllBuilds'});
-          const internal=groups.filter(g=>g.attributes.isInternal);
+          const groups=await read('apps/'+app.id+'/betaGroups',{'fields[betaGroups]':'isInternalGroup,hasAccessToAllBuilds','limit':'100'},true)
+            ?? await read('betaGroups',{'filter[app]':app.id,'fields[betaGroups]':'isInternalGroup,hasAccessToAllBuilds'});
+          const internal=groups.filter(g=>g.attributes.isInternalGroup);
           console.log('FLOW_CHECK groups',internal.length);
           for(const group of internal.slice(0,10)){
             const p='betaGroups/'+group.id+'/';

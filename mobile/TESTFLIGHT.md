@@ -7,7 +7,7 @@ Yalnızca `can-art99/flow` deposundaki `test/native-lumen` dalı kullanılır. M
 Apple Developer Program üyesi bir ekipte gerekli yetkilere sahip olmalısın. Sadece TestFlight davetine sahip olmak yeterli değildir. Aynı kayıt zaten varsa tekrar oluşturma.
 
 1. [Apple Developer → Identifiers](https://developer.apple.com/account/resources/identifiers/list) bölümünde **+ → App IDs → App** seç. Description için FLOW Lumen, Explicit Bundle ID için `com.canart99.flow` yaz. Continue ve Register ile kaydet.
-2. [App Store Connect → Apps](https://appstoreconnect.apple.com/apps) altında **+ → New App** seç. Platform iOS, birincil dil Türkçe, Bundle ID yukarıdaki değer, örnek ad FLOW Lumen, örnek SKU `FLOW-IOS-001`. Uygulama adı kullanımdaysa ayırt edici bir ad seç. Kullanılamayan Bundle ID'yi değiştirmeden önce projedeki kimliği ve imzalama denetimini birlikte güncelle.
+2. [App Store Connect → Apps](https://appstoreconnect.apple.com/apps) altında **+ → New App** seç. Platform iOS, birincil dil Türkçe, Bundle ID yukarıdaki değer, uygulama adı Flowy, örnek SKU `FLOW-IOS-001`. Uygulama adı kullanımdaysa ayırt edici bir ad seç. Kullanılamayan Bundle ID'yi değiştirmeden önce projedeki kimliği ve imzalama denetimini birlikte güncelle.
 3. Bu uygulamayı App Store incelemesine göndermene gerek yok.
 
 ## 2. Bir defalık GitHub ayarı
@@ -32,7 +32,7 @@ Ekip anahtarları başka uygulamalara da yetki verebilir. Gereken en dar yetkile
 
 ## 4. iPhone'a yükle
 
-Apple build'i işledikten sonra App Store Connect → FLOW → TestFlight altında varsa ihracat uyumluluğu sorularını yanıtla. Internal Testing grubuna kendi yetkili hesabını ve build'i ekle. iPhone'da [TestFlight](https://apps.apple.com/tr/app/testflight/id899247664) uygulamasında daveti kabul edip FLOW'u yükle. Bu iş akışında testFlightInternalTestingOnly açıktır. Dış test veya App Store dağıtımı yapılmaz.
+Apple build'i işledikten sonra App Store Connect → Flowy → TestFlight altında varsa ihracat uyumluluğu sorularını yanıtla. Internal Testing grubuna kendi yetkili hesabını ve build'i ekle. iPhone'da [TestFlight](https://apps.apple.com/tr/app/testflight/id899247664) uygulamasında daveti kabul edip Flowy'yi yükle. Bu iş akışında testFlightInternalTestingOnly açıktır. Dış test veya App Store dağıtımı yapılmaz.
 
 İlk denemede gerçek ekran parlaklığını aç, Zen'i seç ve dikey kaydır. Mola ve ana ekrana dönüşte seviyenin geri yüklenmesini kontrol et. Bu sürüm yalnızca LUMEN odaklıdır.
 

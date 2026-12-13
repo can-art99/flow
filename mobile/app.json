@@ -19,7 +19,10 @@
     "ios": {
       "bundleIdentifier": "com.canart99.flow",
       "buildNumber": "1",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDisplayName": "Flowy"
+      }
     }
   }
 }

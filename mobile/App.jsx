@@ -138,7 +138,7 @@ function Game(){
   const hint=!view?.ready?'Yukarı veya aşağı kaydır':g?.cooldown?'✦':g?.lock?'Biraz tut…':g?.wave.x<g?.target?'Işığı artır ↑':'Işığı azalt ↓';
   return <SafeAreaView style={s.page}>
     <View style={s.top}>
-      <Text style={s.brand}>FLOW</Text>
+      <Text style={s.brand}>Flowy</Text>
       {phase==='play'?<Pressable accessibilityRole="button" onPress={()=>stop()} style={s.pause}><Text style={s.caption}>Mola  Ⅱ</Text></Pressable>:<Text style={s.caption}>LUMEN</Text>}
     </View>
     {warning?<Text style={s.warn}>{warning}</Text>:null}

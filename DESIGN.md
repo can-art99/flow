@@ -17,3 +17,5 @@ Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 
 ## TestFlight uygulama simgesi
 İlk cihaz testinin simgesi LUMEN sahnesindeki özgün ışık prizmasından üretildi. mobile/flow-icon.png, opak 1024 × 1024 RGB kaynaktır. Nihai marka seçimi bekliyor.
+
+iOS simge etiketi ve native oyun başlığı Flowy olarak seçildi. Web başlığı bu test sırasında değişmez.

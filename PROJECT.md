@@ -22,3 +22,5 @@ Yeni konuşmada önce STATUS.md, ardından bu dosya, GAME_MODES.md ve DESIGN.md 
 
 ## iOS test kararı · 002
 14 Aralık 2026 itibarıyla kullanıcı iPhone denemelerini GitHub Actions üzerinden dahili TestFlight ile yapmayı seçti. İmzalı uygulama için ayrı FLOW kimliği gerekir. Yerel Expo Go isteğe bağlıdır. Bu karar App Store dağıtımı veya web sürümünün güncellenmesi için izin içermez.
+
+iOS uygulama adı Flowy. GitHub deposu ve proje kod adı FLOW, iOS Bundle ID com.canart99.flow olarak korunur.

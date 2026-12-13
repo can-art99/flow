@@ -2,7 +2,7 @@
 14 Aralık 2026 · 0.2.0 · test/native-lumen · Cihaz testi bekliyor
 
 ## TestFlight · 14 Aralık 2026
-iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Bundle ID adayı `com.canart99.flow`. Apple uygulama kaydı, ekip yetkileri ve dört Actions sırrı doğrulanmadı. İmzalı yükleme yapılmadı. Kullanıcının diğer projelerinde değişiklik yok.
+iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Kullanıcının Apple formunda seçtiği Bundle ID `com.canart99.flow`. Uygulama adı Flowy. Üretilen Info.plist içinde bu ad doğrulandı. Apple uygulama kaydı, ekip yetkileri ve dört Actions sırrı doğrulanmadı. İmzalı yükleme yapılmadı. Kullanıcının diğer projelerinde değişiklik yok.
 
 - Expo iOS prebuild başarılı. 1024 px opak uygulama simgesi ve Xcode projesi doğrulandı. 12 otomatik test geçti. Expo çevrimiçi paket kontrolünde bağlantı zaman aşımı oldu. Kurulu SDK eşleştirmesi ve çevrimdışı npm ci tamamlandı.
 - İlk kontrol CocoaPods dizinine bağlantıda durdu. Resmi Specs deposuna geçiş ve yeniden deneme eklendi. [İkinci kontrol](https://github.com/can-art99/flow/actions/runs/49165517889) yalnızca imzasız derlemeyi sınar.

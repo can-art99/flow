@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "FLOW",
+    "slug": "flow-lumen",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "backgroundColor": "#0d0d19",
+    "android": {
+      "blockedPermissions": ["android.permission.WRITE_SETTINGS", "android.permission.RECORD_AUDIO"]
+    }
+  }
+}

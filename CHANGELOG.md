@@ -1,5 +1,10 @@
 # FLOW · Sürüm geçmişi
 
+## 0.2.0 · 14 Aralık 2026 · Native LUMEN test dalı
+- Ortak fizik ve giriş koduna Expo Go ile React Native ve Skia istemcisi eklendi. Web giriş dosyası değişmedi.
+- İsteğe bağlı gerçek parlaklık, dikey kaydırma, sınırlı yazma sıklığı, cihazdan geri okuma, mola ve çıkışta geri yükleme eklendi.
+- Windows başlatıcısı, iPhone test rehberi ve altı ek otomatik test eklendi. Cihaz doğrulaması bekleniyor.
+
 ## 0.1.0 · 13 Aralık 2026 · Web testine erişim
 - Kullanıcının onayıyla LUMEN testinin bağımsız index.html dosyası GitHub Pages kaynağına eklendi. Telefon bağlantısı README ve STATUS belgelerinde yer alıyor. Oyun mekaniği değişmedi.
 

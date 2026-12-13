@@ -8,7 +8,7 @@
 - İlk hedef %67 ve süresiz. İkincisi %31. Sonrasında farklı uzaklıklar gelir. Dördüncü isabetten itibaren kristaller radyal olarak süzülür. Açı, dar ekranda kristal ve süre halkasını görünür tutacak şekilde seçilir.
 - **Oyna** üç canla başlar. Ardışık isabetler 10, 20, 30, 40, sonra 50 puan getirir. Süre dolunca bir can gider ve seri sıfırlanır. Tolerans ±8,4 puandan ±4,5 puana, süre 3 saniyeye kadar düşer. Üç hata turu bitirir.
 - **Zen** yalnızca toplanan kristalleri sayar. Süre ve can kaybı yoktur. Rekoru etkilemez.
-- İleri native deneme için salt okunur parlaklık kaynağı, kullanıcı tercihi ve iki noktalı kalibrasyon öngörülür. Önerilen başlangıç aralığı %20–65. Maksimuma çıkma gereği yoktur. Otomatik parlaklık ve işletim sistemi geçişleri gerçek cihazda sınanmalıdır.
+- Native 0.2.0 testinde kullanıcı gerçek parlaklığı seçerse dikey sürükleme ekran parlaklığını %20–65 arasında ayarlar. Fizik çekirdeğine okunan değer bu aralıkta normalize edilerek verilir. İlk %67 oyun hedefi yaklaşık %50 ekran parlaklığına karşılık gelir. Mola ve çıkışta önceki seviye geri yüklenmeye çalışılır. Kesinti veya geçersiz veride oyun durur. Cihaz denemesi bekleniyor.
 
 ## Sonraki dört prototip
 Aşağıdaki kurallar tasarım önerileridir. Ana ekrandaki sahneler yalnızca görsel önizlemedir. Hiçbiri sensör veya mikrofon açmaz.

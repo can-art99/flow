@@ -9,3 +9,5 @@
 7. Aşama sonunda altı belgeyi gözden geçir, değişen kararları yaz ve STATUS.md ile CHANGELOG.md dosyalarını güncelle. Tamamlananları, önerileri, doğrulama ortamını ve eksikleri ayır. Önizlemeyi kullanıcıya göster. Mevcut kullanıcı değişikliklerini koru.
 
 8. GitHub Pages, main dalının kökünden yayın yapıyor. Bu nedenle web testini değiştiren index.html güncellemesini kullanıcı onayı olmadan gönderme. Onaylı yenilemede önce node --test ve node build.mjs çalıştır, dist/index.html çıktısını test et, köke kopyala ve dosyaları karşılaştır. Kaynak dosyaları doğrudan prod girişine bağlama. Yayın sonrası oyun bağlantısını telefona uygun bir tarayıcıda doğrula.
+
+9. test/native-lumen dalında mobile ve web aynı src/core ve src/modes modüllerini kullanır. mobile içinde npm ci, npm run check ve npm run bundle çalıştır. Gerçek parlaklık isteğe bağlı, oyun aralığı %20–65. İlk ayarı sakla, donanımdan değeri geri oku, çıkışta geri yükle. Genel sistem ayarına yazma. Cihazda denenmeyen bir özelliği doğrulanmış sayma. Test paketi üretimi ile imzalı mobil dağıtımı ayrı tut.

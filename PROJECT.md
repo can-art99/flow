@@ -9,10 +9,10 @@ FLOW, günlük nesnelerle ve telefonun özellikleriyle hissedilebilen kısa fizi
 
 ## Mimari kararı · 001
 1. Saf ES modüllerinde ortak fizik. Sabit süreli adımlar, başlangıç tohumu, sayısal giriş ve olaylar. Platform zamanlayıcısı, çizim ve depolama çekirdeğin dışındadır.
-2. Ortak giriş yöneticisi bir defada bir kaynak çalıştırır. Aralık, kalibrasyon, geçersiz/verisi kesilen kaynak, durdurma ve kullanıcıya görünen kaynak ayrımı tek yerde tutulur. Elle kontrol her zaman seçilebilir. Cihaz parlaklığı için salt okunur, rahat bir aralık yeterlidir.
+2. Ortak giriş yöneticisi bir defada bir kaynak çalıştırır. Aralık, kalibrasyon, geçersiz/verisi kesilen kaynak, durdurma ve kullanıcıya görünen kaynak ayrımı tek yerde tutulur. Elle kontrol her zaman seçilebilir. Native LUMEN için kullanıcı tercihiyle ekran parlaklığı geçici olarak ayarlanır, fizik girdisi cihazdan geri okunur. Sistem genelindeki Android parlaklığına yazılmaz.
 3. Her mod kendi durumunu ve kurallarını yönetir. Ev sahibi sabit adımları yürütür. Görüntü katmanı aynı durumu okur, ses ve dokunsal geri bildirim oyun olaylarını tüketir.
 4. Web denemesi Canvas 2D, erişilebilir HTML kontrolleri, Web Audio ve desteklenen cihazlarda titreşim. Yerel çalışabilen tek dosya derlemesi. Görünmeyen oyun durur, piksel yoğunluğu ve kare sıklığı sınırlıdır.
-5. Native hedef React Native + Skia. Paylaşılan JS çekirdeği aynı kalır. iOS ve Android tarafında gerçek girişler ve dokunsal geri bildirim adaptörlerle bağlanacak. Web görünümü taşınmayacak. Native uygulama, çizim ve cihaz testleri ayrıca yapılacak.
+5. Native hedef React Native + Skia. Paylaşılan JS çekirdeği aynı kalır. iOS ve Android tarafında gerçek girişler ve dokunsal geri bildirim adaptörlerle bağlanacak. Web görünümü taşınmayacak. İlk native LUMEN prototipi test/native-lumen dalındaki mobile klasöründedir. Gerçek cihaz testi sıradadır.
 
 ## Ürün yol haritası
 Kişisel rekorlar oyun, kural ve giriş türüne göre ayrılır. Zen süresiz ve kayıpsız pratik sunar. Sonsuz mod giderek zorlaşır. Günlük mücadelede aynı gün ve sürüm için ortak tohum kullanılır. Daily Fusion iki doğrulanmış mekaniği tek rotada birleştirir. En az iki oyun tamamlanana dek Fusion açılmaz. İzin ve erişilebilirlik alternatifleri günlük oyunlarda da geçerlidir.

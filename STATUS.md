@@ -1,5 +1,12 @@
 # FLOW · Durum
-13 Aralık 2026 · 0.1.0 · main · İlk değerlendirme
+14 Aralık 2026 · 0.2.0 · test/native-lumen · Cihaz testi bekliyor
+
+## Native test
+[Kurulum](mobile/README.md) · Windows bilgisayarda FLOW-iPhone.cmd çalıştırılır. iPhone'da Expo Go ile aynı hesap kullanılır. Bu dalın değişiklikleri main dalına veya GitHub Pages'e aktarılmadı.
+
+React Native, Skia, Expo Go SDK 58 ile LUMEN normal ve Zen denemeleri oluşturuldu. Kaydırma ile gerçek cihaz parlaklığı veya sanal giriş seçilebilir. Başlangıç parlaklığının geri yüklenmesi, isabet titreşimi ve ayrı yerel rekorlar eklendi. Bu sürüm doğrudan LUMEN testiyle açılır. Tam web menüsü ve sesler native sürüme henüz taşınmadı.
+
+Node ile 12 test geçti. Cihaz katmanı sahte sürücüyle sınandı. iOS ve Android Metro paketleri üretildi. Windows başlatıcısı Windows üzerinde, Expo Go ise fiziksel cihazda henüz denenmedi. İmzalı uygulama ve TestFlight dağıtımı yoktur.
 
 **Sıradaki karar** Kullanıcıyla LUMEN tasarımını ve oyun hissini değerlendir. Bu noktada dur. Diğer dört mod menüde hareketli birer önizlemedir.
 
@@ -18,11 +25,11 @@ Node 24 ile node --test ve node build.mjs başarılı. Altı otomatik test geçi
 Chrome masaüstünde normal oyunda ilk iki kristalin 10 ve toplam 30 puan getirmesi, mola ve devam, yeni açılışta rekorun korunması gözlendi. Zen açıldı. 390 × 844 ve 320 × 568 tarayıcı alanlarında dikey ana ekran ve oyun görüntüsü incelendi.
 
 ## Açık noktalar
-- Bu sürüm web prototipidir. Native React Native/Skia uygulaması, iOS ve Android derlemeleri, gerçek parlaklık sürücüleri ve cihaz üzerinde kalibrasyon henüz yok. Fiziksel telefonda ses, titreşim, dokunma gecikmesi, güç tüketimi ve sıcaklık doğrulanmadı.
+- Yayındaki web sürümü sanal parlaklık kullanır. Native testte henüz kişisel kalibrasyon ekranı yok. Fiziksel telefonda ses, titreşim, dokunma gecikmesi, güç tüketimi ve sıcaklık doğrulanmadı.
 - Dosya önizleyicisi JavaScript çalıştırmıyorsa tam bir tarayıcı gerekir. Tarayıcı yerel depolamaya izin vermezse rekor yalnızca oturumda kalır.
 - Günlük mücadele, Daily Fusion ve diğer oyunların oynanışları sonraki aşamadadır.
 
 ## Bir sonraki konuşma için
-“can-art99/flow reposunun main dalında önce STATUS.md ve GAME_MODES.md dosyalarını oku. LUMEN'in ilk testini değerlendiriyoruz. Yeni önerileri mevcut uygulamadan ayrı belirt.”
+“can-art99/flow reposunun test/native-lumen dalında önce STATUS.md ve GAME_MODES.md dosyalarını oku. LUMEN'in ilk testini değerlendiriyoruz. Yeni önerileri mevcut uygulamadan ayrı belirt.”
 
 Önce görsel yön, kaydırıcı hassasiyeti, 0,48 saniyelik dolum ve zorlaşma eğrisini değerlendir. Onaydan sonra gerçek parlaklık fizibilitesini cihazda dene ve GRAVITY aşamasını planla.

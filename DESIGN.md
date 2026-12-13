@@ -11,3 +11,6 @@ Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 - Katmanlı prizma, kırılan ışık, ince tayf ve yumuşak parıltı kodla çizilir. Menüdeki prizma oyunun alt merkezine taşınır. Hedef, renk dışında geometrisi, dış halkası ve yön metniyle anlaşılır. Kristalin süre ve dolum yayları ayrıdır.
 - Sesler kısa, seriyle yükselen tonlardır. Dokunsal geri bildirim destek varsa kısa darbelerle verilir. İkisi ayrı kapatılır. Azaltılmış hareket tercihinde süs hareketleri kısılır.
 - Öncelik dikey telefon. Güvenli kenarlar, tek el erişimi, 320 piksel genişlik ve yüksek piksel yoğunluğunda okunabilirlik kontrol edilir. Yatay görünüm henüz ayrı bir tasarım değildir.
+
+## Native LUMEN 0.2.0
+İlk cihaz testi için prizma ve renk tayfı Skia ile çizilir. Gerçek parlaklık anahtarı varsayılan olarak kapalıdır. Oyun alanında dikey sürükleme yapılır. Seviye ve hedef aynı ölçekte gösterilir. Web kontrolü yatay kalır. Native cihaz denemesi yalnızca LUMEN ekranını içerir.

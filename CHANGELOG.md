@@ -3,7 +3,7 @@
 ## 0.2.0 (4.1) · 14 Aralık 2026 · Dahili TestFlight
 - Flowy iPhone sürümü imzalandı ve dahili test için Apple’a yüklendi. Apple işlemenin tamamlandığını ve sürümün yalnızca dahili test için geçerli olduğunu doğruladı.
 - GitHub Actions, Apple kimliklerini değerlerini göstermeden kontrol ediyor. Arşiv dışa aktarılırken imzalanıyor. Yükleme sonrası App Store Connect işlem durumu ayrıca sorgulanıyor.
-- Oyun mekaniği ve GitHub Pages değişmedi. Fiziksel iPhone testi bekleniyor.
+- Oyun mekaniği ve GitHub Pages değişmedi. TestFlight grup ataması ve kurulum doğrulandı. LUMEN oynanış testi bekleniyor.
 
 ## 0.2.0 · 14 Aralık 2026 · TestFlight hazırlığı
 - GitHub Actions üzerindeki ikinci kontrol, imzasız iOS Release derlemesini başarıyla tamamladı.

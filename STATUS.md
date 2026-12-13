@@ -5,7 +5,7 @@
 iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Kullanıcının Apple formunda seçtiği Bundle ID `com.canart99.flow`. Uygulama adı Flowy. Üretilen Info.plist içinde bu ad doğrulandı. Apple uygulama kaydı, ekip yetkileri ve dört Actions sırrı doğrulanmadı. İmzalı yükleme yapılmadı. Kullanıcının diğer projelerinde değişiklik yok.
 
 - Expo iOS prebuild başarılı. 1024 px opak uygulama simgesi ve Xcode projesi doğrulandı. 12 otomatik test geçti. Expo çevrimiçi paket kontrolünde bağlantı zaman aşımı oldu. Kurulu SDK eşleştirmesi ve çevrimdışı npm ci tamamlandı.
-- İlk kontrol CocoaPods dizinine bağlantıda durdu. Resmi Specs deposuna geçiş ve yeniden deneme eklendi. [İkinci kontrol](https://github.com/can-art99/flow/actions/runs/49165517889) yalnızca imzasız derlemeyi sınar.
+- İlk kontrol CocoaPods dizinine bağlantıda durdu. Resmi Specs deposuna geçiş ve yeniden deneme eklendi. [İkinci kontrol](https://github.com/can-art99/flow/actions/runs/49165517889) başarılı. Xcode 26 ile iPhone için imzasız Release derlemesi geçti. Bu kontrol b3ef720 sürümüne aittir. Flowy adını ekleyen 8c0e5d3 sonrasında Info.plist, Metro paketleri ve 12 test doğrulandı. İmzalama ve Apple yüklemesi henüz denenmedi.
 - Apple tarafı hazır olunca `mobile/ios-request.txt` içeriği `testflight-1` yapılabilir. GitHub işinin sonucunu ve App Store Connect'te ilgili sürümün işlenmesini ayrı ayrı doğrula.
 
 ## Native test

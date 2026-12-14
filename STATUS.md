@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Atölye ikinci test
+[Atölye ikinci test](https://can-art99.github.io/flow/test/lab/?v=phase2#liquid). Chromium mobil boyutunda 15 bölüm seçimi, mola, MOMENTUM geçişi ve ses izni yokluğu kontrol edildi. Dört revize modun 12 aşaması simüle edildi. GRAVITY 03 zamanlaması sıkı, cihazda denge testi bekliyor. TestFlight güncellenmedi.
+
 ## 14 Aralık 2026 · Fizik atölyesi
 [Fizik atölyesi](https://can-art99.github.io/flow/test/lab/) beş bağımsız web taslağı içeriyor. 15 bölüm seçimi, mola, mikrofon yokluğu ve MOMENTUM ilk geçişi Chromium üzerinde denendi. 33 mevcut test geçti. Gerçek iPhone ses kalibrasyonu ve tüm zorluk dengeleri bekliyor. Kayıt ve TestFlight değişmedi.
 

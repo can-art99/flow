@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Atölye ikinci test
+Atölyede GRAVITY katman değiştikçe ivmesi değişen düşüş, sınırlı fren ve son halkadan devam sunar. MOMENTUM tek aktarım, çift bilye yakalama ve ters aktarım içerir. POLAR mıknatısı sürükleme, itme ve çekme ile sıralı hedefler kullanır. LIQUID sanal ısıtma veya soğutmayla sıvı geçit, buz rayı ve buhar bacasını birleştirir. ECHO aynı kaldı. Ana testin GRAVITY yörünge modu korunur.
+
 ## 14 Aralık 2026 · Fizik atölyesi
 Atölyede GRAVITY teğet uçuşla gezegen yakalama, MOMENTUM sarkaçtan enerji aktarma, POLAR sürüklenen mıknatısla denge, ECHO ses şiddeti veya basılı tutmayla kapılardan geçme, LIQUID akışı erken keserek hedef hacme ulaşma sunar. ECHO izinli mikrofonun anlık seviyesini yerelde işler. Ses kaydı ve gönderimi yok. Diğer kontroller dokunmatik.
 

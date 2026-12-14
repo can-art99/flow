@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Atölye ikinci test
+Atölyeye değişken ivmeli düşüş ve hâl değişimi rotaları eklendi. POLAR kontrolü yumuşatıldı. MOMENTUM alt cetveli kaldırıldı. ECHO mikrofonu korundu.
+
 ## 14 Aralık 2026 · Fizik atölyesi
 test/lab/ içine üçer aşamalı GRAVITY, MOMENTUM, POLAR, ECHO ve LIQUID denemeleri eklendi.
 

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Atölye ikinci test
+Su kanallarında buz kristali, sıvı izi ve buhar parçacıkları gösterilir. POLAR hedeflerinde renk ve işaret birlikte kullanılır. Sarkaçta hedef yalnızca salınım yayı üzerinde görünür.
+
 ## 14 Aralık 2026 · Fizik atölyesi
 Atölyede renkli cam küreler ve harekete göre değişen yörünge, alan, dalga ve akış çizimleri kullanılır. Üstteki üç çizgi bölüm seçer, alttan mod değişir.
 

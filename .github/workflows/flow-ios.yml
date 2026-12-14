@@ -12,8 +12,8 @@ concurrency:
 jobs:
   ios:
     if: github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
-    runs-on: macos-26
-    timeout-minutes: 55
+    runs-on: macos-26-intel
+    timeout-minutes: 80
     env:
       EXPO_NO_TELEMETRY: '1'
       CI: '1'
@@ -131,7 +131,7 @@ jobs:
         run: bash scripts/testflight.sh
       - name: Confirm Flowy processing in App Store Connect
         if: steps.request.outputs.upload == 'true'
-        timeout-minutes: 12
+        timeout-minutes: 18
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

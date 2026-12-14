@@ -13,7 +13,7 @@ const sky={uri:nebula};
 const wrap=(body,w=360,h=300)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>';
 export const monogram=wrap(`<defs><linearGradient id="a" x2="1" y2="0.6"><stop stop-color="#ffd0a5"/><stop offset=".42" stop-color="#ffaee7"/><stop offset=".7" stop-color="#aa89fa"/><stop offset="1" stop-color="#8ccaff"/></linearGradient></defs>
 <path fill="url(#a)" fill-rule="evenodd" d="M7 59 C-3 49 10 35 17 27 C41 -26 67 13 38 27 C61 18 53 53 68 37 C79 23 72 58 90 28 Q103 8 98 42 C83 100 42 51 12 66 Q7 69 7 59Z M37 45 C26 40 49 23 47 34 Q46 43 37 45Z"/>
-<path fill="#fff" opacity=".52" d="M9 63 Q19 0 44 5 Q25 9 21 46 Z M10 63 Q35 44 62 57 Q80 64 95 46 Q81 69 58 61 Q30 51 10 63Z"/>`,102,72);
+<path fill="#fff" opacity=".52" d="M9 63 Q19 0 44 5 Q25 9 21 46 Z M10 63 Q35 44 62 57 Q80 64 95 46 Q81 69 58 61 Q30 51 10 63Z"/><circle cx="78" cy="10" r="10" fill="#ffbcab" opacity=".12"/><circle cx="78" cy="10" r="7.5" fill="#ffccb2" opacity=".29"/><circle cx="78" cy="10" r="5.75" fill="#fff4dd"/>`,102,72);
 const defs=`<defs>
 <radialGradient id="a"><stop stop-color="#fffbe4"/><stop offset=".31" stop-color="#ffcc92"/><stop offset=".84" stop-color="#ec805f"/><stop offset="1" stop-color="#ffdfab"/></radialGradient>
 <radialGradient id="b"><stop stop-color="#fffbdb"/><stop offset=".13" stop-color="#ffc183" stop-opacity=".87"/><stop offset=".44" stop-color="#ff9258" stop-opacity=".28"/><stop offset="1" stop-color="#eb745c" stop-opacity="0"/></radialGradient>

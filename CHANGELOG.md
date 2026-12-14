@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Cam simgeler
+0.2.1 • Noktalı Flowy başlatıcı simgesi ve altı cam mod simgesi eklendi. Atlanan bölümlerin göstergeleri boş kalır. Son bölümden eksik bölüme dönüş eklendi.
+
 ## 15 Aralık 2026 · Flowy simgesi ve TestFlight
 0.2.1 • Seçilen ikinci monogram iPhone simgesine taşındı. Şifreleme beyanı ve dahili test grubu denetimi eklendi.
 

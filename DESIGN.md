@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Cam simgeler
+İkinci Flowy monogramının sağ üstünde sıcak beyaz ışık noktası var. Ana menü ve mola ekranındaki cam simgeler mobile/glass.mjs kaynağını paylaşır. Seçili simge ince bir çerçeveyle ayrılır.
+
 ## 15 Aralık 2026 · Flowy simgesi ve TestFlight
 Başlatıcı ve menü artık aynı ikinci monogramı kullanır. mobile/scripts/icon.mjs, Journey.jsx çizgisini gece moru zemine yerleştirir. Opak 1024 × 1024 RGB PNG kullanılır.
 

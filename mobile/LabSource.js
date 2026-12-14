@@ -8,7 +8,7 @@ section{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;j
 section strong{letter-spacing:2px;font-size:21px}section a{align-self:center}#pick{display:flex;gap:8px;justify-content:center}#pick button,section>button{background:#ffffff0d;border-radius:14px;padding:8px 16px}#pick .chosen{color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}#act{background:var(--c);color:#130e20}#vibe:disabled{font-size:12px;color:#afaeba}
 header svg{width:17px;height:17px;margin:auto}#mic{color:var(--c)}#tools{position:absolute;top:90px;left:0;right:0}#tools input{width:88px;accent-color:var(--c)}
 @media(max-height:660px){section{gap:5px;padding:12px}p{font-size:12px}nav{margin:0}main{padding-top:env(safe-area-inset-top)}}
-#pick{flex-wrap:wrap;gap:6px}#pick button{width:17%;padding:5px 0;font-size:13px}section{justify-content:safe center}</style>
+#pick{flex-wrap:wrap;gap:6px}#pick button{width:17%;padding:5px 0;font-size:13px}section{justify-content:safe center}nav button svg{display:block;margin:0 auto 5px;width:36px;height:36px}nav button.selected svg{outline:1px solid var(--c);outline-offset:2px;border-radius:32%}</style>
 <main><header><button id="switch" aria-label="Modlar"><b></b> ⌄</button><div><button id="mic" aria-label="Mikrofon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><button id="sound" aria-label="Ses"></button><button id="pause" aria-label="Mola"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></button></div></header>
 <aside id="bar"></aside><aside><span id="level"></span><span id="counter"></span></aside>
 <canvas></canvas><div id="status"></div><div id="tools" hidden>Hassasiyet <input aria-label="Hassasiyet" type="range" min="2" max="60" value="16"></div><p></p>
@@ -86,7 +86,7 @@ window.flowLevel=v=>{
  mic.value=v;
 };
 function voice(){
- if(!mic)return 0;
+ if(!mic)return 0;if(s.win)return 0;
  if(performance.now()-mic.last>(mic.count?950:15000)){window.flowLevel(-1);return 0}
  if(!mic.count)return 0;
  if(performance.now()<mic.until){note.textContent='Sessiz kal · Kalibrasyon';return 0}
@@ -142,14 +142,14 @@ function ui(){
  const n=s.id,levels=names[m],menu=paused||s.done;
  $('b').textContent=modes[m][0].toUpperCase();
  $('#level').textContent=String(n+1).padStart(2,'0')+'　'+levels[n];$('#counter').textContent=modes[m][2];
- $('#bar').innerHTML=levels.map((_,i)=>'<i class="'+(i<=n?'on':'')+'"></i>').join('');
+ $('#bar').innerHTML=levels.map((_,i)=>'<i class="'+(i===n||complete[m].includes(i)?'on':'')+'"></i>').join('');
  $('section').hidden=!menu;
  $('strong').textContent=s.done?(complete[m].length===10?'Yolculuk tamamlandı':'Bölüm tamamlandı'):'Mola';
  $('#pick').innerHTML=levels.map((_,i)=>'<button class="'+(i===n?'chosen':'')+'">'+String(i+1).padStart(2,'0')+(complete[m]?.includes(i)?' ✓':'')+'</button>').join('');
  document.querySelectorAll('#pick button').forEach((b,i)=>b.onclick=()=>{stopMic();paused=false;unlock();reset(i)});
  $('#mic').hidden=m!==3;$('#mic').style.opacity=mic?'1':'.6';
  $('p').textContent=m===4?liquidTips[s.n]:m===3?mic?'Sesinle yüksel, sessizlikte alçal.':'Basılı tutarak yüksel veya üstten mikrofonu aç.':m===2?'Sürükle · Kutbu değiştirmek için dokun':m===0?'Dokunarak düşüşü başlat, basılı tutarak yavaşla.':tips[m][s.n];
- act.textContent=s.done?'Tekrar oyna':'Devam et';
+ act.textContent=s.done?(complete[m].length===10?'Tekrar oyna':'Eksik bölüme geç'):'Devam et';
  alt.textContent=s.done?'Sonraki mod':'Baştan';
  note.textContent=m===3?'Ses kapıları':'';
  vibeUI()
@@ -159,7 +159,7 @@ function select(i){
  document.querySelectorAll('nav button').forEach((e,j)=>e.classList.toggle('selected',i===j));reset(max(0,chapters[m].findIndex((_,i)=>!complete[m].includes(i))));
 }
 modes.forEach(([name,color,,,,path],i)=>{
- const b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 32 32"><path stroke="'+color+'" stroke-width="2" fill="none" stroke-linecap="round" d="'+path+'"/></svg>'+name;
+ const b=document.createElement('button');b.innerHTML=(cfg.icons?.[i]||'')+name;
  b.onclick=()=>{unlock();select(i);tone(280+i*41)};$('nav').append(b)
 });
 function pause(){paused=!paused;held=false;stopMic();if(paused)audio?.suspend();else unlock();ui()}
@@ -174,7 +174,7 @@ window.onpagehide=stopMic;
 function hint(msg){s.msg=msg;s.until=s.t+1.25;note.textContent=msg}
 function win(){if(s.win)return;
  if(!complete[m].includes(s.id)){complete[m].push(s.id);send('win',[m,s.id])}
- s.win=1;tone(523);hint('✦　'+names[m][s.id]+' tamamlandı')}
+ s.win=1;held=false;tone(523);hint('✦　'+names[m][s.id]+' tamamlandı')}
 function press(){
  unlock();if(paused){pause();return}if(s.done){reset();return}if(s.win)return;
  held=true;
@@ -188,7 +188,7 @@ function press(){
  if(m===3)s.run=true
 }
 function release(){if(held&&m===1&&!s.run&&s.pull>.04){s.run=true;s.age=0}held=false}
-act.onclick=()=>{unlock();paused=false;if(s.done)reset();else ui()};
+act.onclick=()=>{unlock();paused=false;if(s.done)select(m);else ui()};
 alt.onclick=()=>{unlock();paused=false;if(s.done)select((m+1)%5);else reset(s.id)};
 function coords(e){
  const r=canvas.getBoundingClientRect(),z=min(r.width/360,r.height/450);

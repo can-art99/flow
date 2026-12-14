@@ -1,3 +1,4 @@
+import {tiles} from './glass.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {AppState} from 'react-native';
 import {WebView} from 'react-native-webview';
@@ -7,7 +8,7 @@ import template from './LabSource';
 
 export default function Lab({mode,completed,sound,haptic,onWin,home}){
   // Freeze the document across save callbacks and microphone state updates.
-  const [source]=useState(()=>({html:template.replace('__CONFIG__',JSON.stringify({mode,completed,sound,haptic}))}));
+  const [source]=useState(()=>({html:template.replace('__CONFIG__',JSON.stringify({mode,completed,sound,haptic,icons:tiles.slice(1)}))}));
   const view=useRef(null), epoch=useRef(0), live=useRef(false), last=useRef(0), queue=useRef(Promise.resolve());
   function level(v){view.current?.injectJavaScript('window.flowLevel?.('+v+');true;')}
   const {stream}=useAudioStream({channels:1,encoding:'float32',onBuffer:({data})=>{

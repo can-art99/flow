@@ -1,3 +1,4 @@
+import {tiles} from './glass.mjs';
 import React,{memo,useEffect,useRef,useState} from 'react';
 import {Animated,Image,ScrollView,Modal,Pressable,StyleSheet,Switch,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -52,13 +53,13 @@ export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start
   const origin=useRef(0);
   const screen=useWindowDimensions(), safe=useSafeAreaInsets();
   const h=screen.height-safe.top-safe.bottom,w=Math.min(510,screen.width);
-  const dense=h<645, tile=Math.min(w*.12,h*.081,66),title=Math.min(w*.136,h*.079,66);
+  const dense=h<645, tile=Math.min(w*.125,h*.081,66),title=Math.min(w*.136,h*.079,66);
   const [name,category,description,tone,,source]=modes[index];
   const move=n=>{const next=(n+modes.length)%modes.length;if(next!==index){play('select');select(next)}};
   return <View style={[s.page,{width:w,paddingTop:dense?4:15,paddingBottom:dense?9:19}]}>
     <View style={[s.line,s.inset]}>
       <SvgXml xml={monogram} width={48} height={36}/>
-      <Text style={[font,s.brand]}>FLOWY</Text>
+      <Text style={[font,s.brand]}>Flowy</Text>
       <Pressable accessibilityRole="button" accessibilityLabel={sound?'Sesi kapat':'Sesi aç'} onPress={()=>setSound(!sound)} style={p=>[s.circle,tap(p)]}>
         <Glyph name={sound?'sound':'silent'}/>
       </Pressable>
@@ -103,11 +104,11 @@ export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start
     <View style={s.tabs}>
       {modes.map(([label,,,color,bg],i)=><Pressable key={label} onPress={()=>move(i)}
         accessibilityRole="tab" accessibilityState={{selected:i===index}} style={p=>[s.tab,tap(p)]}>
-        <View style={[s.tile,{width:tile,height:tile,backgroundColor:i===index?color:bg,borderRadius:tile*.3}]}>
-          {i===index&&<View style={[s.rim,{borderColor:color,borderRadius:tile*.3+4}]}/>}
-          <Glyph name={label} size={tile*.69} color={i===index?'#231d2a':color}/>
+        <View style={{alignItems:'center',justifyContent:'center',width:tile,height:tile}}>
+          {i===index&&<View style={{position:'absolute',width:tile+6,height:tile+6,borderRadius:tile*.35,borderColor:color,borderWidth:1.4}}/>}
+          <SvgXml xml={tiles[i]} width={tile} height={tile}/>
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[font,{fontSize:Math.min(12,w*.026),color:i===index?color:'#aaa8bf'}]}>{label}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[font,{fontSize:Math.min(12,w*.027),color:i===index?color:'#aaa8bf'}]}>{label}</Text>
       </Pressable>)}
     </View>
     <Modal visible={open} transparent animationType="fade" onRequestClose={()=>settings(false)}>
@@ -129,7 +130,7 @@ export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start
 }
 const s=StyleSheet.create({
   page:{flex:1,alignSelf:'center'},line:{flexDirection:'row',alignItems:'center',gap:11},inset:{marginHorizontal:'6%'},
-  brand:{flex:1,fontSize:22,color:ink,letterSpacing:3},circle:{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff15',backgroundColor:'#ffffff06'},
+  brand:{flex:1,fontSize:25,color:ink,letterSpacing:-.7},circle:{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff15',backgroundColor:'#ffffff06'},
   stage:{flex:1,alignItems:'center',justifyContent:'center',overflow:'hidden'},
   art:{width:'100%',aspectRatio:424/334,maxHeight:'100%'},image:{width:'100%',height:'100%'},
   arrow:{position:'absolute',bottom:'7%',width:50,height:50,justifyContent:'center',alignItems:'center'},

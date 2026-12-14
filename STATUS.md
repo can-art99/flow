@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Cam simgeler
+41 test geçti. 320×535 ekranda 50 bölüm seçimi, mola simgeleri ve eksik ilerleme kontrol edildi. 20 LUMEN ve 50 yeni bölüm otomatik simülasyonda tamamlanıyor. Fiziksel cihaz testi ve denge ayarları bekliyor.
+
 ## 15 Aralık 2026 · Flowy simgesi ve TestFlight
 Yeni simge ve dahili test isteği hazır. 39 test, mobil paketler ve Expo ayar kontrolü geçti. Apple sonucu bekleniyor.
 

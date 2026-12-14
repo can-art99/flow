@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Cam simgeler
+Beş yeni seride son bölümden sonra eksik bölüm varsa ilk eksik bölüm açılabilir. Serinin tamamlanması için on ayrı bölümün bitmesi gerekir.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 Her seride 10 bölüm. Sıralar ve parametreler mobile/LabSource.js içindedir.
 

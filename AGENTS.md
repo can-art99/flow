@@ -1,5 +1,8 @@
 # FLOW geliştirme kuralları
 
+## 15 Aralık 2026 · Cam simgeler
+Simge değiştiğinde tests/glass.test.js ile boyut, RGB ve boya referanslarını doğrula. Ana menü ve mola simgeleri tek kaynaktan gelir.
+
 ## 15 Aralık 2026 · Flowy simgesi ve TestFlight
 Şifreleme bağımlılıkları değişirse beyanı yeniden değerlendir. TestFlight yükleme sonrası kontrol hatası otomatik yeniden yükleme gerekçesi değildir.
 

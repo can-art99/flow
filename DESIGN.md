@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Cam prizma ön testi
+LUMEN web ön testinde koyu mürdüm zemin üstünde cam düğüm, mercan, altın ve lila kristaller kullanılır. Aktif kristalin halkası dolarken ışın ucu parlaklıkla hareket eder.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 LUMEN dört satırda beşer bölüm gösterir. Yeni taslaklarda mercan renkli hedef yayı, mavi manyetik alan ve nane yeşili ses dalgası bulunur. Her mod kendi ilerlemesini gösterir.
 

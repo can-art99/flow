@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Cam prizma ön testi
+Web ön testinde LUMEN 1–4 cam prizma, kristal sesleri, güç takibi ve hareketli hedef ile yenilendi.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 MOMENTUM, POLAR ve ECHO için toplam dokuz oynanabilir dokunmatik bölüm eklendi. LUMEN haritası kompakt hale getirildi.
 

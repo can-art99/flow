@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Cam prizma ön testi
+LUMEN 1–4 için [doğrudan ön test](https://can-art99.github.io/flow/test/?prism=1&v=glass1). Mevcut kayıt silinmez. 33 ortak ve 5 prizma testi geçti. Chromium mobil boyutunda 4 → 5 geçişi ve diğer modun kaydı kontrol edildi. iPhone testi bekleniyor. Kök oyun ve TestFlight aynı kaldı.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 Ön test https://can-art99.github.io/flow/test/?v=worlds32 bağlantısında. 33 test geçti. Mobil Chromium boyutlarında seçim, dokunma, mola ve otomatik geçişler kontrol edildi. iOS ve Android paketleri üretildi. Gerçek cihaz doğrulaması ve yeni modların sensörleri bekliyor. TestFlight değişmedi.
 

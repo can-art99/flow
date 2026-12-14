@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Cam prizma ön testi
+Web testinde 01 tek kristal, 02 iki farklı güç, 03 üç basamak, 04 hareketli hedef takibidir. Alttan yatay veya sahneden dikey sürükle. Aktif kristalin halkasını doldur. Şarj sırasında fazla güç 0,35 saniye sürerse doluluk sıfırlanır. 05 mevcut oyuna döner. Web parlaklığı sanaldır.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 MOMENTUM tek dokunuşla açısal hız kazanır, sürtünmeyle yavaşlar. Küreyi daralan hedef yaylarında durdur. POLAR dokununca üst ve alt çekim noktalarını değiştirir. Üç, dört ve altı geçidi aş. ECHO basılı tutunca yükselir, bırakınca alçalır. Üç, dört ve altı geçitten süzül. Kaçırılan geçit tekrarlanır. Tamamlama, en az %65 merkez isabeti ve hatasız oyun ayrı kazanımlardır. Bu üç taslak mikrofon veya hareket sensörü kullanmaz.
 

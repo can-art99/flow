@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Beş mod, 32 bölüm
+LUMEN dört satırda beşer bölüm gösterir. Yeni taslaklarda mercan renkli hedef yayı, mavi manyetik alan ve nane yeşili ses dalgası bulunur. Her mod kendi ilerlemesini gösterir.
+
 ## 14 Aralık 2026 · Kesintisiz geçiş
 Oyun alanının üstünde bölüm numarası, adı ve 3 birim kalınlığında parçalı ilerleme çizgisi yer alır. Önceki bölümün ödülü kısa süreliğine aynı satırda görünür.
 

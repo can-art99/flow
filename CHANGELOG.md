@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Beş mod, 32 bölüm
+MOMENTUM, POLAR ve ECHO için toplam dokuz oynanabilir dokunmatik bölüm eklendi. LUMEN haritası kompakt hale getirildi.
+
 ## 14 Aralık 2026 · Kesintisiz geçiş
 Ara bölüm sonuç ekranları kaldırıldı. İlerleme üst şeride taşındı. Sonraki bölüm otomatik başlıyor.
 

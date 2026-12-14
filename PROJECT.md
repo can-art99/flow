@@ -1,5 +1,8 @@
 # FLOW · Mobil fizik oyunları
 
+## 14 Aralık 2026 · Beş mod, 32 bölüm
+Kullanıcının talebiyle beş mod aynı ön testte bağımsız açılır. 20 LUMEN ve diğer modlarda üçer bölüm var. Son üç mod dokunmatik taslaktır.
+
 ## 14 Aralık 2026 · GitHub Pages ön testi
 Ayrı test adresi /flow/test/ herkese açık. İlerleme yerel olarak kaydedilir. TestFlight ve tarayıcı kayıtları bağımsızdır.
 FLOW, günlük nesnelerle ve telefonun özellikleriyle hissedilebilen kısa fizik oyunları için geçici proje adı. İlk hedef, bir hareketin anlaşılır bir fiziksel tepki ve ses üretmesi. Her oyun tek başına öğrenilebilir, tekrar oynanabilir ve sessiz kullanılabilir.

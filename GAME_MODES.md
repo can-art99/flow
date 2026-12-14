@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Sahne kontrolleri
+Atölyede LIQUID 01 akıntı ile damlaları toplama, 02 buzu gerip sektirme, 03 buharlaşıp bulutlarda yoğunlaşma. POLAR sürükle ve kısa dokunuşla kutup değiştir. ECHO mikrofonu üstten aç. MOMENTUM 04 hareketli hedef için bırakma anını ayarla. POLAR hedef teması ve MOMENTUM çarpışması desteklenen tarayıcıda titreşim ister. İleride titreşim ritmiyle oynanan bir mod değerlendirilebilir.
+
 ## 14 Aralık 2026 · Atölye ikinci test
 Atölyede GRAVITY katman değiştikçe ivmesi değişen düşüş, sınırlı fren ve son halkadan devam sunar. MOMENTUM tek aktarım, çift bilye yakalama ve ters aktarım içerir. POLAR mıknatısı sürükleme, itme ve çekme ile sıralı hedefler kullanır. LIQUID sanal ısıtma veya soğutmayla sıvı geçit, buz rayı ve buhar bacasını birleştirir. ECHO aynı kaldı. Ana testin GRAVITY yörünge modu korunur.
 

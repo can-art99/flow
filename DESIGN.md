@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Sahne kontrolleri
+Mod başlığı veya mola simgesi seçim menüsünü açar. Oyun alanında altta düğme yoktur. POLAR temas halkası, ECHO dalga yüzeyi, LIQUID su ve buz parçacıkları hareketi gösterir.
+
 ## 14 Aralık 2026 · Atölye ikinci test
 Su kanallarında buz kristali, sıvı izi ve buhar parçacıkları gösterilir. POLAR hedeflerinde renk ve işaret birlikte kullanılır. Sarkaçta hedef yalnızca salınım yayı üzerinde görünür.
 

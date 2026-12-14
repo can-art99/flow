@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Sahne kontrolleri
+[Atölye üçüncü test](https://can-art99.github.io/flow/test/lab/?v=drift3#liquid). 16 bölüm seçimi, dar ekran, MOMENTUM geçişi, mikrofon izni bulunmadığında dokunmatik alternatif Chromium üzerinde denendi. 33 ortak test ve atölye testi geçti. Titreşim çağrıları simüle edildi. Gerçek iPhone titreşimi ve fiziksel cihaz dengesi doğrulanmadı. TestFlight değişmedi.
+
 ## 14 Aralık 2026 · Atölye ikinci test
 [Atölye ikinci test](https://can-art99.github.io/flow/test/lab/?v=phase2#liquid). Chromium mobil boyutunda 15 bölüm seçimi, mola, MOMENTUM geçişi ve ses izni yokluğu kontrol edildi. Dört revize modun 12 aşaması simüle edildi. GRAVITY 03 zamanlaması sıkı, cihazda denge testi bekliyor. TestFlight güncellenmedi.
 

@@ -1,5 +1,8 @@
 # FLOW · Mobil fizik oyunları
 
+## 14 Aralık 2026 · Sahne kontrolleri
+Atölyede dokunsal geri bildirim cihaz desteğine bağlıdır. Fiziksel titreşim doğrulanana kadar yalnızca komut iletimi raporlanır. Yeni testler ana oyundan ayrı tutulur.
+
 ## 14 Aralık 2026 · Fizik atölyesi
 Atölye ön testi mevcut yolculuktan bağımsızdır. GRAVITY özgün yörünge modu ana testte korunur. Atölyede kalıcı ilerleme yok.
 

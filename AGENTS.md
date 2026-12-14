@@ -10,4 +10,4 @@
 
 8. GitHub Pages, main dalının kökünden yayın yapıyor. Bu nedenle web testini değiştiren index.html güncellemesini kullanıcı onayı olmadan gönderme. Onaylı yenilemede önce node --test ve node build.mjs çalıştır, dist/index.html çıktısını test et, köke kopyala ve dosyaları karşılaştır. Kaynak dosyaları doğrudan prod girişine bağlama. Yayın sonrası oyun bağlantısını telefona uygun bir tarayıcıda doğrula.
 
-9. /flow/test/ bağımsız test çıktısıdır. Bu dizin yenilendiğinde kök index.html dosyasını değiştirme. Ön testte gerçek ekran parlaklığı ve titreşim sunulmaz. Eğim izinli ve güncel veri gerektirir.
+9. /flow/test/ bağımsız test çıktısıdır. Bu dizin yenilendiğinde kök index.html dosyasını değiştirme. Ön testte ekran parlaklığı sanaldır. Atölyede titreşim için tarayıcı desteğini kontrol et ve kapatma seçeneği sun. Eğim izinli ve güncel veri gerektirir.

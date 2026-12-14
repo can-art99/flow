@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Sahne kontrolleri
+Alt kontroller kaldırıldı. POLAR ve ECHO sahneleri yenilendi. MOMENTUM 04 ve üç yeni LIQUID görevi eklendi. Destekleyen tarayıcılarda dokunsal geri bildirim isteğe bağlı.
+
 ## 14 Aralık 2026 · Atölye ikinci test
 Atölyeye değişken ivmeli düşüş ve hâl değişimi rotaları eklendi. POLAR kontrolü yumuşatıldı. MOMENTUM alt cetveli kaldırıldı. ECHO mikrofonu korundu.
 

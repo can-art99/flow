@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Optik bulmacalar
+05 Su Altında ışının suya giriş noktasını kaydır. Kırılma açısı Snell yasasıyla hesaplanır. 06 Renk Örgüsü üç ışık kaynağını açıp kapatarak dört hedef rengi oluştur. 07 Ayna Geçidi aynalara dokunarak ışını sol üst kristale ulaştır. 08 önceki ritim oyununa döner.
+
 ## 14 Aralık 2026 · Yıldızın Kalbi
 Web ön testinde 01 sanal parlaklıkla çekirdeği doldur. 02 aynayı yatay sürükleyerek üç hedefe yönelt, son hedef hareket eder. 03 dört ışığın sırasını dokunarak tekrarla. 04 genişleyen halka çemberle kesişince ışık gönder. Üç isabetle yıldızı uyandır. Zamanlama aralığı kademeli daralır, kaçırılan vuruş isabetleri silmez. 05 mevcut oyuna döner. GRAVITY yörünge kontrolü korunur.
 

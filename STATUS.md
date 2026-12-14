@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Optik bulmacalar
+[LUMEN 05–07 ön testi](https://can-art99.github.io/flow/test/?prism=5&v=tide7). Mobil Chromium görünümünde hem kilitli ön izleme hem kayıtlı geçiş ve 08 açılışı denendi. 33 ortak ve 7 prizma testi geçti. iPhone denemesi bekleniyor. TestFlight değişmedi.
+
 ## 14 Aralık 2026 · Yıldızın Kalbi
 [İlk dört bölüm](https://can-art99.github.io/flow/test/?prism=1&v=spark2) web ön testinde. 33 ortak ve 6 prizma testi geçti. Mobil Chromium görünümünde ayna, hafıza ve zamanlama denendi. Fiziksel cihazda zorluk dengesi kontrol edilmeli. GRAVITY ve TestFlight değişmedi.
 

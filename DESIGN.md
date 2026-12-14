@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Optik bulmacalar
+Su sınırı turkuaz, karışım kaynakları harfli ve renkli, aynalar lavanta kenarlı. Hedef kristal veya renk örneği oyun alanında gösterilir.
+
 ## 14 Aralık 2026 · Yıldızın Kalbi
 LUMEN ilk dört bölümde mürdüm, gece mavisi, mor ve kehribar renklerini kullanır. Bölüm sonu yıldız parlaması sahnede gösterilir.
 

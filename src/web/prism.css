@@ -21,3 +21,7 @@
 .glass.mode4{background:radial-gradient(ellipse at 50% 48%,#482218,#100815 72%)}
 .glass>button{background:#ffffff0e;border:1px solid #ffffff30;border-radius:25px;margin:15px auto 2px;padding:0 30px;color:#ffd9a7}
 .glass>button:disabled{opacity:.4}
+.glass.mode5{background:radial-gradient(ellipse at 50% 54%,#083f50,#060c20 74%)}
+.glass.mode6{background:radial-gradient(ellipse at 50% 44%,#271a40,#0a0714 76%)}
+.glass.mode7{background:radial-gradient(ellipse at 50% 46%,#2a2146,#0b0818 76%)}
+.glass.mode6 small,.glass.mode7 small{padding:16px 0}

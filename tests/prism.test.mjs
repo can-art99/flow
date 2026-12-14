@@ -25,3 +25,16 @@ test('wrong sequence replays, missed pulse preserves hits',()=>{
  assert.ok(m.showing);assert.equal(m.errors,1);
  const p=new Prism(4);p.i=1;p.tap();assert.equal(p.errors,1);assert.equal(p.i,1);
 });
+test('refraction, additive colors and reflection path',()=>{
+ for(const n of [5,6,7]){
+   const g=new Prism(n);g.active=true;
+   for(let i=0;i<360;i++)g.step(1/120);
+   assert.equal(g.mask,0);
+   for(const action of [null,null,null,null,null,[.79,.21,.573],[[0,1],[1,2],[0,1],[0]],[[0,2,4]]][n]){
+      if(n===5)g.input=action;
+      else for(const j of action)g.tap(j);
+      for(let i=0;i<270;i++)g.step(1/120);
+   }
+   assert.equal(g.mask,7);
+ }
+});

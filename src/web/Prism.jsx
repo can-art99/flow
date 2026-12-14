@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Prism,missions as titles} from '../modes/prism.mjs';
+import {Prism,mirrors,emitters,missions as titles} from '../modes/prism.mjs';
 import {paint,memoryPoints} from './glass.mjs';
 import './prism.css';
 
-const info=['Işığı kristale ulaştır ve halkayı doldur.','Aynayı sağa sola çevir. Beyaz halkalı kristali ışında tut.','Parlayan kristalleri sırayla izle. Sonra aynı sırayla dokun.','Genişleyen halka altın çemberle buluştuğunda dokun. Üç isabetle yıldızı uyandır.'];
-export default function Glass({initial,save,next,menu,map,sound,warning}){
+const info=['Işığı kristale ulaştır ve halkayı doldur.','Aynayı sağa sola çevir. Beyaz halkalı kristali ışında tut.','Parlayan kristalleri sırayla izle. Sonra aynı sırayla dokun.','Genişleyen halka altın çemberle buluştuğunda dokun. Üç isabetle yıldızı uyandır.','Işının suya giriş noktasını kaydır. Kırılan ışını beyaz halkalı kristalde tut.','Kırmızı, yeşil ve mavi ışıkları dokunarak aç veya kapat. Üstteki hedef rengi oluştur.','Aynalara dokunarak yönlerini değiştir. Soldan gelen ışığı yukarıdaki kristale ulaştır.'];
+export default function Glass({initial,save,next,menu,map,sound,warning,preview}){
   const canvas=useRef(null),game=useRef(null),audio=useRef(null),handler=useRef(null);
   const [pause,setPause]=useState(false),[muted,mute]=useState(!sound);
   const [hud,update]=useState({n:initial,msg:'Işığı artır →'});
@@ -50,12 +50,16 @@ export default function Glass({initial,save,next,menu,map,sound,warning}){
         if(!wait&&g.wait>0)sing(g.target[0],true);
         if(g.mask){
           handler.current.save(g);
-          if(g.n===4){handler.current.next();return}
+          if(g.n===7){handler.current.next();return}
           const fresh=new Prism(g.n+1,g.input);
           fresh.active=false;fresh.previous=g.mask;game.current=fresh;
         }else{
           paint(ctx,g,img,reduced);
-          const msg=g.ending?['Çekirdek uyandı','Işık yön buldu','Dizi tamamlandı','✦  Yıldız doğdu'][g.n-1]:
+          const msg=g.ending?['Çekirdek uyandı','Işık yön buldu','Dizi tamamlandı','✦  Yıldız doğdu','Derinlik aydınlandı','Beyaz ışık oluştu','Geçit açıldı'][g.n-1]:
+            g.n>=5&&g.wait?'✦  Tamam':
+            g.n===7?'Aynaları çevir · Kristale ulaş':
+            g.n===6?'Işıkları karıştır · '+['Sarı','Eflatun','Camgöbeği','Beyaz'][g.i]:
+            g.n===5?(g.lock?'Burada tut':'Suya giriş noktasını kaydır'):
             g.fail?(g.n===3?'Tekrar izle':'Sonraki halkayı bekle'):
             g.n===4?(g.wait?'✦  İsabet':g.aligned?'Şimdi dokun':'Halkalar çakışınca dokun'):
             g.n===3?(g.showing?'Işık sırasını izle':'Aynı sırayla kristallere dokun'):
@@ -80,17 +84,24 @@ export default function Glass({initial,save,next,menu,map,sound,warning}){
     slider.current.value=Math.round(g.input*1000);slider.current.style.setProperty('--p',g.input*100+'%');
   }
   function move(e){
-    const d=drag.current;if(game.current.n>2||!d||d.id!==e.pointerId)return;
+    const d=drag.current;if((game.current.n>2&&game.current.n!==5)||!d||d.id!==e.pointerId)return;
+    if(game.current.n===5)return adjust(d.start+(e.clientX-d.x)/(172*Math.min(canvas.current.clientWidth/360,canvas.current.clientHeight/500)));
     if(game.current.n===2)return adjust(d.start+(e.clientX-d.x)/canvas.current.clientWidth);
     adjust(d.start+(d.y-e.clientY)/Math.max(180,canvas.current.clientHeight*.62));
   }
   const g=game.current;
   return <div className={"glass mode"+hud.n}>
-    <header><b>LUMEN</b><button aria-label={muted?'Sesi aç':'Sesi kapat'} onClick={()=>{unlock();mute(!muted)}}>{muted?'× ♫':'♫'}</button><button aria-label="Mola" onClick={()=>setPause(true)}>❚❚</button></header>
+    <header><b>LUMEN</b>{preview&&<small>Ön izleme</small>}<button aria-label={muted?'Sesi aç':'Sesi kapat'} onClick={()=>{unlock();mute(!muted)}}>{muted?'× ♫':'♫'}</button><button aria-label="Mola" onClick={()=>setPause(true)}>❚❚</button></header>
     <div className="stripe">{Array.from({length:20},(_,j)=><i key={j} style={{'--p':(j<hud.n-1?100:j===hud.n-1?hud.fraction||0:0)+'%'}}/>)}</div>
     <div className="meta">0{hud.n} / 20　 {titles[hud.n-1]} <span>{hud.prev?'✓ '+[1,2,4].map(b=>hud.prev&b?'◆':'').join(''):(hud.i||0)+' / '+g.plan.length}</span></div>
     <canvas ref={canvas} onPointerDown={e=>{unlock();
         const live=game.current;
+        if(live.n>=6){
+          const b=canvas.current.getBoundingClientRect(),z=Math.min(b.width/360,b.height/500);
+          const j=(live.n===6?emitters:mirrors).findIndex(([x,y])=>Math.hypot((e.clientX-b.left-b.width/2)/z+180-x,(e.clientY-b.top-b.height/2)/z+250-y)<51);
+          if(j>=0&&!live.wait){live.tap(j);sing(j%3,false)}
+          return;
+        }
         if(live.n===4){live.tap();if(live.wait)sing(live.target[0],true);return}
         if(live.n===3){
           const b=canvas.current.getBoundingClientRect(),z=Math.min(b.width/360,b.height/500);
@@ -101,8 +112,8 @@ export default function Glass({initial,save,next,menu,map,sound,warning}){
         e.currentTarget.setPointerCapture(e.pointerId);drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,start:g.input}}}
       onPointerMove={move} onLostPointerCapture={()=>drag.current=null}/>
     <div className="message">{warning||hud.msg}</div>
-    <div className="rail" style={{display:hud.n<3?'flex':'none'}}><span>{hud.n===2?'↶':'☼'}</span><input type="range" min="0" max="1000" ref={slider} defaultValue={Math.round(g.input*1000)} style={{'--p':g.input*100+'%'}} aria-label={hud.n===2?'Ayna açısı':'Sanal parlaklık'} onPointerDown={unlock} onInput={e=>adjust(+e.target.value/1000)} /><span>{hud.n===2?'↷':'☀'}</span></div>
-    <small>{hud.n===1?'Sanal parlaklık':hud.n===2?'Ayna açısı':''}</small>
+    <div className="rail" style={{display:hud.n<3||hud.n===5?'flex':'none'}}><span>{hud.n===5?'←':hud.n===2?'↶':'☼'}</span><input type="range" min="0" max="1000" ref={slider} defaultValue={Math.round(g.input*1000)} style={{'--p':g.input*100+'%'}} aria-label={hud.n===5?'Giriş noktası':hud.n===2?'Ayna açısı':'Sanal parlaklık'} onPointerDown={unlock} onInput={e=>adjust(+e.target.value/1000)} /><span>{hud.n===5?'→':hud.n===2?'↷':'☀'}</span></div>
+    <small>{hud.n===1?'Sanal parlaklık':hud.n===2?'Ayna açısı':hud.n===5?'Giriş noktası':hud.n===6?'Kırmızı  ·  Yeşil  ·  Mavi':hud.n===7?'Yön değiştirmek için aynaya dokun':''}</small>
     {hud.n===3&&<button disabled={g.showing||!!g.wait} onClick={()=>{unlock();g.demo=-.45;g.i=0}}>Yeniden izle</button>}
     {hud.n===4&&<button onClick={()=>{unlock();if(!g.wait){g.tap();if(g.wait)sing(g.target[0],true)}}}>✦　Işık gönder</button>}
     {pause&&<section><b>{titles[g.n-1]}</b><p>{info[g.n-1]}</p>

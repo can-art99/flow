@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Optik bulmacalar
+Web testinde 05–07 su, renk karışımı ve ayna bulmacalarına dönüştü. Kilitli 05 bağlantı üzerinden kayıtsız denenebilir.
+
 ## 14 Aralık 2026 · Yıldızın Kalbi
 LUMEN 2–4 ayna, hafıza ve zamanlama görevlerine dönüştü. Bölüm geçişine kısa yıldız parlaması eklendi.
 

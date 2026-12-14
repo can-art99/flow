@@ -7,7 +7,7 @@ for(let n=1;n<=4;n++)test('prism '+n,()=>{
  assert.equal(g.fill,0);
  g.active=true;
  for(let i=0;i<1800&&!g.mask;i++){
-   g.input=g.energy;g.step(1/120);
+   if(n<=2)g.input=g.energy;else if(n===3||Math.abs(g.phase-.64)<.01)g.tap(g.target[0]);g.step(1/120);
    assert.ok(g.wait>=0);
  }
  assert.equal(g.mask,7);
@@ -17,6 +17,11 @@ test('overload cools and recovers',()=>{
  for(let i=0;i<40;i++)g.step(1/120);
  g.input=1;for(let i=0;i<120;i++)g.step(1/120);
  assert.equal(g.errors,1);assert.equal(g.fill,0);
- g.input=.69;for(let i=0;i<180;i++)g.step(1/120);
+ g.input=.69;for(let i=0;i<300;i++)g.step(1/120);
  assert.equal(g.mask&5,1);
+});
+test('wrong sequence replays, missed pulse preserves hits',()=>{
+ const m=new Prism(3);m.tap(2);assert.equal(m.wait,0);m.demo=4;m.tap(1);
+ assert.ok(m.showing);assert.equal(m.errors,1);
+ const p=new Prism(4);p.i=1;p.tap();assert.equal(p.errors,1);assert.equal(p.i,1);
 });

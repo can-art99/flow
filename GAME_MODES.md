@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Yıldızın Kalbi
+Web ön testinde 01 sanal parlaklıkla çekirdeği doldur. 02 aynayı yatay sürükleyerek üç hedefe yönelt, son hedef hareket eder. 03 dört ışığın sırasını dokunarak tekrarla. 04 genişleyen halka çemberle kesişince ışık gönder. Üç isabetle yıldızı uyandır. Zamanlama aralığı kademeli daralır, kaçırılan vuruş isabetleri silmez. 05 mevcut oyuna döner. GRAVITY yörünge kontrolü korunur.
+
 ## 14 Aralık 2026 · Cam prizma ön testi
 Web testinde 01 tek kristal, 02 iki farklı güç, 03 üç basamak, 04 hareketli hedef takibidir. Alttan yatay veya sahneden dikey sürükle. Aktif kristalin halkasını doldur. Şarj sırasında fazla güç 0,35 saniye sürerse doluluk sıfırlanır. 05 mevcut oyuna döner. Web parlaklığı sanaldır.
 

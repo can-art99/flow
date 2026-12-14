@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Yıldızın Kalbi
+LUMEN 2–4 ayna, hafıza ve zamanlama görevlerine dönüştü. Bölüm geçişine kısa yıldız parlaması eklendi.
+
 ## 14 Aralık 2026 · Cam prizma ön testi
 Web ön testinde LUMEN 1–4 cam prizma, kristal sesleri, güç takibi ve hareketli hedef ile yenilendi.
 

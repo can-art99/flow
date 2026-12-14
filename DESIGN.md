@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Yıldızın Kalbi
+LUMEN ilk dört bölümde mürdüm, gece mavisi, mor ve kehribar renklerini kullanır. Bölüm sonu yıldız parlaması sahnede gösterilir.
+
 ## 14 Aralık 2026 · Cam prizma ön testi
 LUMEN web ön testinde koyu mürdüm zemin üstünde cam düğüm, mercan, altın ve lila kristaller kullanılır. Aktif kristalin halkası dolarken ışın ucu parlaklıkla hareket eder.
 

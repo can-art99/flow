@@ -16,3 +16,8 @@
 .glass section b{font-size:25px}.glass section p{font:16px/1.55 system-ui;color:#d9c2ca}
 .glass section button:first-of-type{background:#ffdaac;color:#291224;border-radius:16px;width:90%;height:54px}
 @media(max-height:670px){.glass .rail{height:48px}.glass .stripe{margin-top:3px;margin-bottom:7px}}
+.glass.mode2{background:radial-gradient(ellipse at 50% 45%,#142448,#07091a 76%)}
+.glass.mode3{background:radial-gradient(ellipse at 50% 50%,#321550,#0b0716 74%)}
+.glass.mode4{background:radial-gradient(ellipse at 50% 48%,#482218,#100815 72%)}
+.glass>button{background:#ffffff0e;border:1px solid #ffffff30;border-radius:25px;margin:15px auto 2px;padding:0 30px;color:#ffd9a7}
+.glass>button:disabled{opacity:.4}

@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Yıldızın Kalbi
+[İlk dört bölüm](https://can-art99.github.io/flow/test/?prism=1&v=spark2) web ön testinde. 33 ortak ve 6 prizma testi geçti. Mobil Chromium görünümünde ayna, hafıza ve zamanlama denendi. Fiziksel cihazda zorluk dengesi kontrol edilmeli. GRAVITY ve TestFlight değişmedi.
+
 ## 14 Aralık 2026 · Cam prizma ön testi
 LUMEN 1–4 için [doğrudan ön test](https://can-art99.github.io/flow/test/?prism=1&v=glass1). Mevcut kayıt silinmez. 33 ortak ve 5 prizma testi geçti. Chromium mobil boyutunda 4 → 5 geçişi ve diğer modun kaydı kontrol edildi. iPhone testi bekleniyor. Kök oyun ve TestFlight aynı kaldı.
 

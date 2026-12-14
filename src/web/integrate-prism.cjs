@@ -1,4 +1,5 @@
 module.exports=s=>"import Glass from './src/web/Prism';\n"+s
+.replace("import {Journey,goals,stages} from '../FLOW/src/modes/journey';","import {Journey,goals,stages} from '../FLOW/src/modes/journey'; import {missions as names4} from './src/modes/prism.mjs'; names4.forEach((title,i)=>{stages[i].title=title});")
 .replace("const launch=n=>start(false,false,n);",`const launch=n=>n<=4?setPhase('prism'+n):start(false,false,n);
   const linked=useRef(false);
   useEffect(()=>{

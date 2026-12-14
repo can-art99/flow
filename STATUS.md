@@ -1,4 +1,8 @@
 # FLOW · Durum
+
+## 14 Aralık 2026 · Yolculuk · mobil test dalı
+0.2.1 kaynak değişikliği, henüz dağıtılmadı. LUMEN 20 bölüm, 60 kristal, evren, bölüm haritası ve sağ/sol kontrol test dalında. Zen ve Sonsuz korunuyor. 26 Node testi geçti, 20 bölüm sabit ve gecikmeli sürücüyle tamamlandı. npm ci ve Expo bağımlılık denetimi çevrimdışı çalıştı. Android ve iOS Metro dışa aktarımı tamamlandı. Mobil ekranlar yerel React Native Web uyarlaması ve SVG ile görsel kontrolden geçti. Web dist derlemesinde oyun, mola, devam ve Zen açıldı. Fiziksel cihazda doğrulanmadı. Sonraki adım gerçek parlaklığı, parmak hassasiyetini, kalıcı kaydı ve ayna okunabilirliğini cihazda denemek. GRAVITY ve diğer dünyalar henüz oynanamaz. Yeni mağaza metni ve ekran görüntüleri dağıtım öncesinde güncellenmeli.
+
 14 Aralık 2026 · 0.2.1 (6.1) · test/native-lumen
 
 ## LUMEN 6.1

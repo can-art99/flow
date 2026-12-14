@@ -1,5 +1,9 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Yolculuk · mobil test dalı
+Mobil Yolculuk motoru, LUMEN haritası, 20 görev, ayna yansıması, yıldız, dört kozmetik ödül, iki bitiş sesi, dikey sağ/sol kontrol ve kayıt testleri eklendi. Pages ve TestFlight değişmedi.
+
+
 ## 0.2.1 · Build 6.1 · 14 Aralık 2026
 - Mobil uygulama simgesi, menü amblemi ve beş mod simgesi yenilendi. Işık İzi, Rezonans ve Kırılma görevleriyle birlikte mobil pakete eklendi. Web sürümü değişmedi.
 - 6 görev testi eklendi. Yükleme sonrası dahili test durumu ve grup ataması da kontrol ediliyor.

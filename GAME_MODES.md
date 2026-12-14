@@ -1,5 +1,11 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Yolculuk · mobil test dalı
+LUMEN 01–03 sabit hedefler, 04–06 iz, 07–09 üç vuruş, 10–12 sıralı kırılma, 13–15 yatay ayna ve dönüş, 16–19 birleşik diziler, 20 beş aşamalı yıldız finali. Her aşamanın bir sonraki adıma geçişi zorunlu. Can ve süre sınırı yok. İzde zamanın en az %75'ini hedefte geçir. Vuruşta son 240 ms içinde 100 ms eşleşme gerekir. Aynada sabit açılı ışın aynadan sekip başka bir yönde ilerler.
+
+Kristaller bağımsız kaydedilir. Tamamlamak zorunlu, diğer ikisi isteğe bağlı. Hassasiyet için ölçülen sürenin %80'inde toleransın iç %65'inde kal. Sabit hedefte yüklenirken, izde takip boyunca ve ritimde son 240 ms değerlendirilir. Hatasız sonuç için vuruş veya iz kaçırma ve sabit hedefi %28 dolduktan sonra bırakma. Ödüller otomatik uygulanır. 10 kristalde buz mavisi halka, 20'de ışın parçacıkları, 35'te sonraki bitişler için cam akoru, 50'de yıldız tacı. Son bölümün tamamlanması yıldızı büyütür.
+
+
 ## 01 · LUMEN — Işık ve optik
 **0.1.0 web testi oynanabilir.** Oyuncu bir prizmanın yaydığı ışık alanını genişletir veya daraltır. Halkanın kenarı kristale ulaştığında kristal enerji toplar. Bu, ışık şiddetinden esinlenen bir oyun kuralıdır. Optik bir ölçüm yapmaz.
 

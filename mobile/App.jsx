@@ -8,6 +8,9 @@ import {LumenTrials, names, instruction} from '../src/modes/lumenTrials.js';
 import {Clock} from '../src/core/physics.js';
 import {clamp} from '../src/core/input.js';
 import {LightSession} from './light.mjs';
+import {Journey,goals,stages} from '../src/modes/journey';
+import {complete,journeyKey} from '../src/core/journey';
+import {Levels,Result,num,summary} from './Journey';
 import Scene from './Scene';
 import Home from './Home';
 import Controls from './Controls';
@@ -28,8 +31,35 @@ export default function App(){
 function Game(){
   const {width,height}=useWindowDimensions();
   const insets=useSafeAreaInsets();
-  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-339));
-  const [phase,setPhase]=useState('home');
+  const size=Math.max(120,Math.min(width-52,460,height-insets.top-insets.bottom-265));
+  const [phase,setPhase]=useState('loading');
+  const [data,setData]=useState({}),[left,hand]=useState(false);
+  const pending=useRef(Promise.resolve());
+  const [storageIssue,issue]=useState('');
+  const [loaded,ready]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    Storage.multiGet([journeyKey,'flow.left']).then(([[,raw],[,side]])=>{
+      if(!active)return;
+      const saved=JSON.parse(raw??'{}');
+      if(!saved||typeof saved!=='object'||Array.isArray(saved)||('lumen' in saved&&!Array.isArray(saved.lumen)))throw Error();
+      setData(saved);hand(side==='yes');ready(true);
+    }).catch(()=>{if(active)issue('Kayıt okunamadı. Yolculuk için yeniden başlat.')})
+      .finally(()=>{if(active)setPhase('home')});
+    return ()=>{active=false};
+  },[]);
+  function setLeft(on){
+    hand(on);Storage.setItem('flow.left',on?'yes':'no').catch(()=>issue('El tercihi kaydedilemedi.'));
+  }
+  const total=summary(data).total;
+  function reward(g){
+    const updated=complete(data,'lumen',stages.length,g.stage.n,g.mask);
+    const after=summary(updated).total;
+    g.reward=[[10,'Ay ışığı teması'],[20,'Kutup ışığı izi'],[35,'Cam akoru'],[50,'Yıldız tacı']].find(([k])=>total<k&&k<=after)?.[1];
+    setData(updated);
+    pending.current=pending.current.then(()=>Storage.setItem(journeyKey,JSON.stringify(updated)))
+      .then(()=>issue('')).catch(()=>issue('İlerleme yalnızca bu oturumda saklandı.'));
+  }
   const [real,setReal]=useState(false);
   const [best,setBest]=useState(0);
   const [warning,setWarning]=useState('');
@@ -97,11 +127,11 @@ function Game(){
     };
   },[light]);
 
-  async function start(zen,resuming=false){
+  async function start(zen,resuming=false,n=0){
     if(light.run || AppState.currentState!=='active')return;
     const id=++token.current;
     setWarning('');setPhase('starting');
-    if(!resuming)current.current={g:new LumenTrials(zen,Date.now()),level:.26,clock:new Clock()};
+    if(!resuming)current.current={g:n?new Journey(n):new LumenTrials(zen,Date.now()),level:.26,clock:new Clock()};
     const run=current.current;
     try {
       if(!await light.begin(real,run.level) || id!==token.current)return;
@@ -148,7 +178,7 @@ function Game(){
           if(event.type==='hit'){
             play('crystal'+g.combo);
             if(haptic)Haptics.selectionAsync().catch(()=>{});
-            if(!g.zen && g.score>bestRef.current){
+            if(!g.journey && !g.zen && g.score>bestRef.current){
               bestRef.current=g.score;setBest(g.score);
               Storage.setItem(recordKey(real),String(g.score)).catch(()=>{});
             }
@@ -156,45 +186,57 @@ function Game(){
         }
         g.events.length=0;
         draw({g:{...g,wave:{...g.wave}},value,ready:run.touched});
+        if(g.done&&g.journey){reward(g);stop('result');play(total>=35?'chime':'finish');return}
         if(g.done){stop('over');play('end');return}
       }
       frame=requestAnimationFrame(step);
     }
     frame=requestAnimationFrame(step);
     return ()=>cancelAnimationFrame(frame);
-  },[phase,real,light,play,haptic]);
+  },[phase,real,light,play,haptic,data]);
 
   const home=()=>stop('home');
   const g=view?.g;
   const label=real?'Ekran parlaklığı':'Sanal parlaklık';
-  const displayed=v=>Math.round(real?20+v*45:v*100);
-  const hint=!view?.ready?'Çubuğu sağa veya sola kaydır':instruction(g);
+  const levels=()=>{if(loaded){stop('levels');play('select')}};
+  const launch=n=>start(false,false,n);
+  const note=storageIssue||warning;
+  if(phase==='loading')return <SafeAreaView style={s.page}/>;
+  if(phase==='levels'||phase==='result')return <SafeAreaView style={s.page}>
+    {phase==='levels'?<Levels data={data} back={home} launch={launch}/>:<Result g={g} launch={launch} back={levels} home={home}/>}
+    {!!note&&<Text style={s.warn}>{note}</Text>}
+  </SafeAreaView>;
+  const hint=!view?.ready?'Yukarı veya aşağı kaydır':instruction(g).replaceAll('→','↑').replaceAll('←','↓');
   if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
-    <Home {...{start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
-    {warning?<Text style={s.warn}>{warning}</Text>:null}
+    <Home {...{data,levels,left,setLeft,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
+    {note?<Text style={s.warn}>{note}</Text>:null}
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>
     <View style={s.top}>
-      <Text style={[s.brand,{letterSpacing:2}]}>{phase==='play'?names[g.trial]:'Flowy'}</Text>
+      <Text style={[s.brand,{letterSpacing:2}]}>{phase==='play'?(g.journey?'LUMEN  /  '+num(g.stage.n):names[g.trial]):'Flowy'}</Text>
       {phase==='play'?<Pressable accessibilityRole="button" onPress={()=>stop()} style={s.pause}><Text style={s.caption}>Mola  Ⅱ</Text></Pressable>:<Text style={s.caption}>LUMEN</Text>}
     </View>
-    {warning?<Text style={s.warn}>{warning}</Text>:null}
-    {phase==='play' && g?<Controls initial={current.current.initial} span={Math.max(145,size*.75)}
-      session={current.current.session} send={send} target={g.target} tolerance={g.tolerance}
-      caption={<Text style={s.note}>{label}  %{displayed(view.value)}  ·  Hedef  %{displayed(g.target)}</Text>}>
-      <Text style={s.caption}>{g.zen?'ZEN':('REKOR  '+best+'     ·     '+'◆ '.repeat(g.lives))}</Text>
-      <Text style={s.score}>{g.zen?g.hits:g.score}</Text>
-      <View style={s.timer}>{Number.isFinite(g.limit) && <View style={[s.fill,{width:(clamp(1-g.age/g.limit)*100)+'%'}]}/>}</View>
-      <Scene size={size} game={g}/>
-      <Text numberOfLines={1} adjustsFontSizeToFit style={[s.action,{maxWidth:'94%'}]}>{hint}</Text>
+    {note?<Text style={s.warn}>{note}</Text>:null}
+    {phase==='play' && g?<Controls key={current.current.session} initial={current.current.initial} span={Math.max(125,size*.76)}
+      session={current.current.session} send={send} left={left}
+      caption={<Text style={s.note}>{label}</Text>}>
+      {g.journey?<><Text style={[s.title,{fontSize:24,letterSpacing:0}]}>{g.stage.title}</Text>
+        <Text style={s.action}>{goals[g.trial]}</Text>
+        <Text style={s.caption}>{'◆ '.repeat(g.hits)+'◇ '.repeat(g.stage.steps.length-g.hits)}</Text></>:
+        <><Text style={s.caption}>{g.zen?'ZEN':('REKOR  '+best+'     ·     '+'◆ '.repeat(g.lives))}</Text>
+        <Text style={s.score}>{g.zen?g.hits:g.score}</Text>
+        <View style={s.timer}>{Number.isFinite(g.limit) && <View style={[s.fill,{width:(clamp(1-g.age/g.limit)*100)+'%'}]}/>}</View></>}
+      <Scene size={size} game={g} crystals={total}/>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={[s.action,{maxWidth:'95%'}]}>{g.journey&&g.cooldown?'Tamamlandı':g.trial==='mirror'&&!g.lock?(g.target>g.wave.x?'Aynaya doğru  ↑':'Işığı azalt  ↓'):hint}</Text>
     </Controls>:<View style={s.center}>
       <Text style={s.title}>{{starting:'Hazırlanıyor',pause:'Mola',over:'Tur bitti',error:'Işık kesildi'}[phase]}</Text>
       {phase==='error'?<Text style={s.note}>Parlaklık okunamadı. Ana ekrandan sanal modu seçebilirsin.</Text>:
-        phase!=='starting' && <Text style={s.note}>{current.current?.g.hits} kristal · {current.current?.g.score} puan</Text>}
+        phase!=='starting' && (current.current?.g.journey?<Text style={s.note}>{g.stage.title}</Text>:<Text style={s.note}>{current.current?.g.hits} kristal · {current.current?.g.score} puan</Text>)}
       {phase!=='starting' && <View style={s.row}>
         {phase==='pause' && <Button label="Devam et" primary onPress={()=>start(false,true)}/>}
+        {phase==='pause'&&g?.journey&&<Button label="Baştan" onPress={()=>launch(g.stage.n)}/> }
         {phase==='over' && <Button label="Tekrar oyna" primary onPress={()=>start(false)}/>}
-        <Button label="Ana ekran" onPress={home}/>
+        {current.current?.g.journey?<Button label="Bölümler" onPress={levels}/>:<Button label="Ana ekran" onPress={home}/>}
       </View>}
     </View>}
   </SafeAreaView>;

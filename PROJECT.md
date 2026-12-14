@@ -1,4 +1,8 @@
 # FLOW · Mobil fizik oyunları
+
+## 14 Aralık 2026 · Yolculuk · mobil test dalı
+Yolculuk her dünyaya bağımsız ilerleme, bölüm seçimi ve evrene kalıcı katkı sağlar. İlk uygulama LUMEN. Yıldızı oluşturduktan sonra GRAVITY ile gezegenler eklemek hedefleniyor. Zen ve Sonsuz bağımsız kalır. Günlük ve Fusion sonraki aşamalarda.
+
 FLOW, günlük nesnelerle ve telefonun özellikleriyle hissedilebilen kısa fizik oyunları için geçici proje adı. İlk hedef, bir hareketin anlaşılır bir fiziksel tepki ve ses üretmesi. Her oyun tek başına öğrenilebilir, tekrar oynanabilir ve sessiz kullanılabilir.
 
 ## Kapsam ve kararlar

@@ -1,6 +1,7 @@
 import React, {memo} from 'react';
 import {Canvas, Circle, Group, LinearGradient, Path, RadialGradient, Rect, vec} from '@shopify/react-native-skia';
 
+import {reflection} from '../src/modes/journey';
 const amber='#ffd29f', sky='#18172c';
 const spectrum=['#ff9080','#ffbc8d','#ffefae','#98f2c3','#86dffb','#9398ff','#c897fc'];
 const colors=[amber,'#a3e5ff','#ff9fb1','#a8ffdd','#c6adff'];
@@ -72,23 +73,37 @@ function TrialGuide({g,color,x,y}){
   })}</Group>;
   return null;
 }
-function Field({g}) {
+function Field({g,crystals}) {
   const t=80+211*g.target,r=80+211*g.wave.x;
   const dx=Math.sin(g.angle),dy=-Math.cos(g.angle);
-  const x=195+t*dx,y=319+t*dy;
-  const color=({trace:'#86e8ff',pulse:'#d7afff',split:'#ffb493'})[g.trial]??colors[g.hits%5];
+  const mirror=g.trial==='mirror';
+  const {mx,my}=reflection(g.wave.x,g.angle);
+  const target=mirror?reflection(g.target,g.angle):{x:195+t*dx,y:319+t*dy};
+  const {x,y}=target;
+  const point=mirror?reflection(g.wave.x,g.angle):{x:195+r*dx,y:319+r*dy};
+  const {x:px,y:py}=point;
+  const direction=g.target>g.wave.x?-1:1;
+  const reflected=mirror&&r>157;
+  const color=({mirror:'#84f8da',trace:'#86e8ff',pulse:'#d7afff',split:'#ffb493'})[g.trial]??colors[g.hits%5];
   return <Group>
     {guides}
-    <Path path={arc(t)} color={color+'59'} style="stroke" strokeWidth={1.2}/>
+    {!mirror&&<Path path={arc(t)} color={color+'59'} style="stroke" strokeWidth={1.2}/>}
+    {mirror&&<Group>
+      <Path path={`M${mx-68} ${my} h136`} style="stroke" strokeWidth={6} color="#80ede5"/>
+      <Path path={`M${mx-68} ${my-3} h136`} style="stroke" strokeWidth={2} color="#ffffff"/>
+      <Path path={`M195 319 L${mx} ${my} L${x} ${y}`} style="stroke" strokeWidth={2} color="#7debe955"/>
+    </Group>}
     <Path path={arc(r)+' Z'}>
       <RadialGradient c={vec(195,319)} r={r} colors={['#ffbf9822','#ffbf9809','#ffbf9855']}/>
     </Path>
     <Path path={arc(r)} style="stroke" strokeWidth={9} color="#ffbf9829"/>
-    <Path path={arc(r)} style="stroke" strokeWidth={2.5} color={g.lock?color:amber}/>
+    <Path path={arc(r)} style="stroke" strokeWidth={2.5} color={g.lock?color:crystals>=10?'#a1dcff':amber}/>
     {!g.cooldown && <Group>
       <TrialGuide g={g} color={color} x={x} y={y}/>
-      {spectrum.map((col,i)=><Path key={i} path={`M195 305 L${195+r*dx+(i-3)*1.1} ${319+r*dy}`} color={col} style="stroke" strokeWidth={1.35}/>)}
-      <Glow x={195+r*dx} y={319+r*dy} r={18} color="#fff1db"/>
+      {spectrum.map((col,i)=><Path key={i} path={`M195 319 ${reflected?'L'+mx+' '+my:''} L${px+(i-3)*1.1} ${py}`} color={col} style="stroke" strokeWidth={1.35}/>)}
+      {!g.lock&&Math.abs(g.wave.x-g.target)>.16&&<Path path={`M${px-7} ${py+direction*15} l7 ${direction*6} 7 ${-direction*6}`} style="stroke" color="#fff5e4" strokeWidth={2.8}/>}
+      {crystals>=20&&!mirror&&[.28,.4,.55,.66,.82].map((v,i)=><Circle key={i} cx={195+(px-195)*v+4*Math.sin(g.wave.x*5+i)} cy={319+(py-319)*v} r={2} color="#bcffff"/>)}
+      <Glow x={px} y={py} r={18} color="#fff1db"/>
       <Glow x={x} y={y} r={38+g.charge*17} color={color}/>
       <Path path={`M${x} ${y-21} l15 21 -15 21 -15 -21Z`}>
         <LinearGradient start={vec(x-15,y)} end={vec(x+15,y)} colors={['#ffffff',color,'#fff6d9',color]}/>
@@ -101,7 +116,7 @@ function Field({g}) {
   </Group>;
 }
 
-export default function Scene({size,game}) {
+export default function Scene({size,game,crystals=0}) {
   const s=size/390;
   return <Canvas style={{width:size,height:size}} pointerEvents="none">
     <Group transform={[{scale:s}]}>
@@ -109,7 +124,7 @@ export default function Scene({size,game}) {
         <RadialGradient c={vec(195,195)} r={195} colors={[sky,'#0d0d19']}/>
       </Rect>
       {stars}
-      {game?<Field g={game}/>:<Prism hero/>}
+      {game?<Field g={game} crystals={crystals}/>:<Prism hero/>}
     </Group>
   </Canvas>;
 }

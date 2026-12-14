@@ -1,11 +1,12 @@
 import React,{memo,useEffect,useRef,useState} from 'react';
-import {Animated,Image,Modal,Pressable,StyleSheet,Switch,Text,View,useWindowDimensions} from 'react-native';
+import {Animated,Image,ScrollView,Modal,Pressable,StyleSheet,Switch,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useReducedMotion} from 'react-native-reanimated';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useFonts} from 'expo-font';
 import {SvgXml} from 'react-native-svg';
-import {symbol,modeMark} from './brand.mjs';
+import {Universe,summary,monogram,num} from './Journey';
+import {modeMark} from './brand.mjs';
 import {icon} from '../src/web/icons';
 
 const ink='#f9f8ff', amber='#ffd59f';
@@ -40,7 +41,8 @@ function Artwork({source}){
     <Image source={source} style={s.image} resizeMode="stretch" fadeDuration={0}/>
   </Animated.View>;
 }
-export default function Home({start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
+export default function Home({data,levels,left,setLeft,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
+  const {done,total,complete}=summary(data);
   const [index,select]=useState(0);
   const [open,settings]=useState(false);
   const [loaded]=useFonts({Manrope:require('./art/Manrope.ttf')});
@@ -53,7 +55,7 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
   const move=n=>{const next=(n+modes.length)%modes.length;if(next!==index){play('select');select(next)}};
   return <View style={[s.page,{width:w,paddingTop:dense?4:15,paddingBottom:dense?9:19}]}>
     <View style={[s.line,s.inset]}>
-      <SvgXml xml={symbol} width={41} height={30}/>
+      <SvgXml xml={monogram} width={48} height={36}/>
       <Text style={[font,s.brand]}>FLOWY</Text>
       <Pressable accessibilityRole="button" accessibilityLabel={sound?'Sesi kapat':'Sesi aç'} onPress={()=>setSound(!sound)} style={p=>[s.circle,tap(p)]}>
         <Glyph name={sound?'sound':'silent'}/>
@@ -63,23 +65,24 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
     <View style={s.stage} onMoveShouldSetResponder={e=>Math.abs(e.nativeEvent.pageX-origin.current)>10}
       onTouchStart={e=>{origin.current=e.nativeEvent.pageX}}
       onResponderRelease={e=>{const dx=e.nativeEvent.pageX-origin.current;if(Math.abs(dx)>38)move(index+(dx<0?1:-1))}}>
-      <Artwork source={source}/>
+      {index===0?<Universe data={data}/>:<Artwork source={source}/>}
       {[-1,1].map(dir=><Pressable key={dir} accessibilityRole="button" accessibilityLabel={dir<0?'Önceki oyun':'Sonraki oyun'}
         onPress={()=>move(index+dir)} style={p=>[s.arrow,dir<0?{left:9}:{right:9},tap(p)]}><Glyph name={dir<0?'left':'right'} color="#b2afc4"/></Pressable>)}
     </View>
     <View style={[s.line,{justifyContent:'center'}]}>
-      <View style={[s.rule,{backgroundColor:tone}]}/><Text style={[font,s.category,{color:tone}]}>{category}</Text><View style={[s.rule,{backgroundColor:tone}]}/>
+      <View style={[s.rule,{backgroundColor:tone}]}/><Text style={[font,s.category,{color:tone}]}>{index?category:'EVRENİM  ·  '+done+' / 20  ·  ◆ '+total}</Text><View style={[s.rule,{backgroundColor:tone}]}/>
     </View>
     <View style={{height:title*1.4,justifyContent:'center'}}>
       <Text adjustsFontSizeToFit numberOfLines={1} style={[font,s.title,{fontSize:index===2?w*.078:title,letterSpacing:title*(index===2 ? .05 : .097)}]}>{name.toUpperCase()}</Text>
     </View>
-    <Text numberOfLines={1} adjustsFontSizeToFit style={[s.note,s.inset,{fontSize:Math.min(17,w*.038)}]}>{description}</Text>
+    <Text numberOfLines={1} adjustsFontSizeToFit style={[s.note,s.inset,{fontSize:Math.min(17,w*.038)}]}>{index?description:complete?'Yıldızın doğdu. Eksik kristalleri topla.':'Her bölümde yıldızın biraz daha parlasın.'}</Text>
     <View style={[s.line,s.inset,{height:Math.max(50,Math.min(66,h*.081)),marginTop:dense?14:27}]}>
-      {index===0?<><Pressable accessibilityRole="button" onPress={()=>start(false)} style={p=>[s.button,{flex:2},tap(p)]}>
+      {index===0?<><Pressable accessibilityRole="button" onPress={levels} style={p=>[s.button,{flex:1.65},tap(p)]}>
         <LinearGradient colors={['#ffe2b0','#ffbd96']} start={{x:0,y:0}} end={{x:1,y:.8}} style={StyleSheet.absoluteFill}/>
-        <Glyph name="play" color="#301d19"/><Text style={[font,s.btnText,{color:'#301d19'}]}>Oyna</Text>
+        <Text style={[font,s.btnText,{color:'#301d19'}]}>Yolculuk</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" onPress={()=>start(true)} style={p=>[s.button,s.dim,tap(p)]}><Glyph name="zen"/><Text style={[font,s.btnText]}>Zen</Text></Pressable></>:
+      <Pressable accessibilityRole="button" onPress={()=>start(false)} style={p=>[s.button,s.dim,tap(p)]}><Text adjustsFontSizeToFit numberOfLines={1} style={[font,s.btnText,{fontSize:15}]}>Sonsuz</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={()=>start(true)} style={p=>[s.button,s.dim,tap(p)]}><Text style={[font,s.btnText]}>Zen</Text></Pressable></>:
         <View style={[s.button,s.dim]}><Text style={s.note}>Yakında  ·  Görsel önizleme</Text></View>}
     </View>
     <View style={{height:dense?45:58,alignItems:'center',justifyContent:'center'}}>
@@ -103,15 +106,16 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
     <Modal visible={open} transparent animationType="fade" onRequestClose={()=>settings(false)}>
       <View style={s.scrim}>
         <Pressable accessibilityLabel="Kapat" style={StyleSheet.absoluteFill} onPress={()=>settings(false)}/>
-        <View style={s.sheet}>
+        <ScrollView style={[s.sheet,{maxHeight:'92%'}]} contentContainerStyle={{padding:22}}>
           <Text style={[font,s.brand,{flex:0,marginBottom:14}]}>Ayarlar</Text>
           <Toggle label="Gerçek ekran parlaklığı" value={real} set={setReal} disabled={!supported}/>
           <Text style={[s.note,{textAlign:'left',fontSize:13}]}>{!supported?'Cihaz parlaklığı kullanılamıyor.':"Açıkken kaydırma ekranı %20–65 arasında ayarlar. Molada eski parlaklığa dönülür."}</Text>
+          <Toggle label="Kontrol solda" value={left} set={setLeft}/>
           <Toggle label="Ses efektleri" value={sound} set={setSound}/>
           <Toggle label="Titreşim" value={haptic} set={setHaptic}/>
-          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>Alttaki çubuğu sağa sola veya oyun alanını yukarı aşağı kaydır. Üç kristal topla. Işık İzi’nde yolu izle, Rezonans’ta çember kapanırken hedefte ol, Kırılma’da parlayan kristalleri sırayla doldur.</Text>
+          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>Ekranda yukarı veya aşağı kaydır. Işık İzi’nde yolu izle, Rezonans’ta çember kapanırken hedefte ol, Kırılma’da parlayan kristalleri sırayla doldur.</Text>
           <Pressable accessibilityRole="button" style={[s.button,{height:50,backgroundColor:amber}]} onPress={()=>settings(false)}><Text style={[font,s.btnText,{color:'#301d19'}]}>Tamam</Text></Pressable>
-        </View>
+        </ScrollView>
       </View>
     </Modal>
   </View>;
@@ -132,5 +136,5 @@ const s=StyleSheet.create({
   tab:{alignItems:'center',width:'20%',gap:10},tile:{alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff0f'},
   rim:{position:'absolute',top:-5,bottom:-5,left:-5,right:-5,borderWidth:1},
   scrim:{flex:1,backgroundColor:'#070611bf',alignItems:'center',justifyContent:'center'},
-  sheet:{backgroundColor:'#201f31',borderRadius:26,width:'90%',maxWidth:425,padding:22,borderColor:'#ffffff14',borderWidth:1}
+  sheet:{backgroundColor:'#201f31',borderRadius:26,width:'90%',maxWidth:425,borderColor:'#ffffff14',borderWidth:1}
 });

@@ -1,4 +1,8 @@
 # FLOW · Tasarım dili
+
+## 14 Aralık 2026 · Yolculuk · mobil test dalı
+Mobil menü merkezinde LUMEN yıldızı ve 20 yörünge noktası var. Seçili bölüm altın, açık bölümler çerçeveli, kilitliler soluk. Dört sıra beşer bölüm taşır. Küçük ekranlarda harita kayar. Başlıktaki akışkan simge seçilen ikinci konseptin vektör yorumudur. Başlatıcı simgesi henüz değişmedi. Dikey parlaklık göstergesi sağda, ayarlardan sola taşınabilir. Giriş göreceli. Sahne boyunca kaydırma desteklenir, yüzde takibi gerekmez.
+
 Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 
 ## Ana ekran

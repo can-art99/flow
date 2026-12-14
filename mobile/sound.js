@@ -1,6 +1,8 @@
 import {createAudioPlayer,setAudioModeAsync} from 'expo-audio';
 
 const files={
+  chime:require('./sounds/chime.wav'),
+  finish:require('./sounds/finish.wav'),
   select:require('./sounds/select.wav'),open:require('./sounds/open.wav'),
   align:require('./sounds/align.wav'),miss:require('./sounds/miss.wav'),end:require('./sounds/end.wav'),
   crystal1:require('./sounds/crystal1.wav'),crystal2:require('./sounds/crystal2.wav'),

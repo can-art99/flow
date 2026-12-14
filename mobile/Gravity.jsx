@@ -1,3 +1,4 @@
+import ProgressStrip from './ProgressStrip';
 import React,{useEffect,useRef,useState,useCallback} from 'react';
 import {View,Text,StyleSheet,Pressable,AppState,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -69,7 +70,7 @@ function Action({label,onPress,main=false,disabled=false}){
 }
 export default function GravityGame({data,save,home,play,haptic}){
   const {width,height}=useWindowDimensions(),safe=useSafeAreaInsets();
-  const size=Math.max(160,Math.min(460,width,height-safe.top-safe.bottom-263));
+  const size=Math.max(160,Math.min(460,width,height-safe.top-safe.bottom-280));
   const still=useReducedMotion();
   const {next,total}=progress(data,'gravity',missions.length);
   const [mode,set]=useState('select'),[touch,manual]=useState(false);
@@ -87,6 +88,7 @@ export default function GravityGame({data,save,home,play,haptic}){
     const listener=AppState.addEventListener('change',state=>{if(state!=='active')set('pause')});
     let id,last=performance.now(),since=last,active=true;
     const clock=new Clock();
+    const initialGame=game.current;
     function frame(t){
       if(!active)return;
       const input=touch?axis.current:tilt.current.read(Date.now());
@@ -104,7 +106,23 @@ export default function GravityGame({data,save,home,play,haptic}){
           }
           live.events.length=0;
           if(live.done){
-            if(live.mask){save(live);play('finish')}
+            if(live.mask){
+              save(live);
+              if(live.n<missions.length){
+                const nextGame=new Gravity(live.n+1);
+                nextGame.previous=live.mask;
+                nextGame.r=live.r;
+                nextGame.angle=live.angle;
+                nextGame.velocity=live.velocity;
+                nextGame.trail=live.trail.map(p=>({...p,time:p.time-live.time}));
+                nextGame.cooldown=0;
+                game.current=nextGame;
+                choose(nextGame.n);
+                id=requestAnimationFrame(frame);
+                return;
+              }
+              play('finish');
+            }
             set('end');return;
           }
           refresh(k=>k+1);
@@ -113,7 +131,7 @@ export default function GravityGame({data,save,home,play,haptic}){
       id=requestAnimationFrame(frame);
     }
     id=requestAnimationFrame(frame);
-    return ()=>{active=false;listener.remove();cancelAnimationFrame(id);axis.current=0};
+    return ()=>{active=false;listener.remove();cancelAnimationFrame(id);if(game.current===initialGame)axis.current=0};
   },[mode,touch,play,haptic,save]);
   const running=mode==='run';
   return <View style={s.page}>
@@ -123,8 +141,10 @@ export default function GravityGame({data,save,home,play,haptic}){
       <Text style={s.brand}>GRAVITY</Text>
       <Pressable hitSlop={10} onPress={()=>running?set('pause'):mode==='select'?home():set('select')}><Text style={s.link}>{running?'Mola  Ⅱ':mode==='select'?'Ana menü':'Bölümler'}</Text></Pressable>
     </View>
+    {running&&!g.zen&&<ProgressStrip index={n} count={missions.length} title={g.spec.name}
+      previous={g.time<1.4?g.previous:0} tint={lilac} fraction={g.hits/g.stars.length}/>}
     {running?<View style={s.body}>
-      <Text style={s.title}>{g.zen?'Zen':num(n)+'  ·  '+g.spec.name}</Text>
+      {g.zen&&<Text style={s.title}>Zen</Text>}
       <Text style={s.text}>{g.zen?'Yıldızları topla':g.hits+' / '+g.stars.length+' yıldız    '+(n>1?'  '+ '◆ '.repeat(3-g.misses):'')}</Text>
       <Orbit size={size} g={g} still={still}/>
       <Text style={s.note}>{g.cooldown?'Kırmızı yaydan uzaklaş':touch?'Dokunmatik  ·  Basılı tut':'Eğim  ·  Sabit tutarak yörüngeni koru'}</Text>

@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+Ara bölüm sonuç ekranları kaldırıldı. İlerleme üst şeride taşındı. Sonraki bölüm otomatik başlıyor.
+
 ## 14 Aralık 2026 · GRAVITY ilk taslak
 LUMEN hedef bandı olmadan yatay alt kontrole döndü. Mobil GRAVITY için üç aşama, sınırsız Zen, eğim kalibrasyonu, dokunmatik seçenek, kristal kaydı ve evren gezegenleri eklendi. Sürüm 0.2.1. Dağıtım yapılmadı.
 

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+Oyun alanının üstünde bölüm numarası, adı ve 3 birim kalınlığında parçalı ilerleme çizgisi yer alır. Önceki bölümün ödülü kısa süreliğine aynı satırda görünür.
+
 ## 14 Aralık 2026 · GRAVITY ilk taslak
 Mobil LUMEN'de alttaki yatay çubuk yalnızca komut konumunu gösterir. Hedefi sahnedeki kristal, halka ve oklar anlatır. Sahnede yukarı kaydırma da çalışır. GRAVITY leylak gezegen, üç yörünge, altın yıldızlar, mercan yaylar ve hareket azaltılınca gizlenen ışık izi kullanır.
 

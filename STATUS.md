@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+LUMEN ve GRAVITY ara geçişleri mobil tarayıcı boyutunda denendi. Test adresi https://can-art99.github.io/flow/test/?v=strip1 . Fiziksel cihaz testi bekleniyor. Yeni TestFlight yüklemesi yapılmadı.
+
 ## 14 Aralık 2026 · GRAVITY ilk taslak
 Mobil dalda LUMEN alt çubuk ve GRAVITY üç bölüm + Zen denemesi hazır. GRAVITY erken erişim için LUMEN finalinden bağımsız açılır. Yerel tarayıcı uyarlamasında sanal parlaklık, dokunmatik yörünge değişimi, mola, devam, Zen ve dar ekran denendi. 30 otomatik test geçti. npm ci ve Expo kontrolü çevrimdışı, Metro paketleri iOS/Android. Fiziksel cihazda eğim yönü, nötr tutuş, mola ve parlaklık geri yükleme tekrar denenmeli. Henüz yeni TestFlight veya Pages dağıtımı yok. İkinci gezegen transferi ve ileri bölümler plan aşamasında.
 

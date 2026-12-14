@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+Yolculukta ara bölümler onay beklemeden ilerler. LUMEN parlaklığı, GRAVITY yörünge hareketini korur. Son bölümde özet gösterilir.
+
 ## 14 Aralık 2026 · GRAVITY ilk taslak
 GRAVITY taslağında sol içe, sağ dışa hareket ettirir. Nötr konumda radyal hız sönümlenir. İç yörüngeler daha hızlıdır. İlk Yörünge üç yıldız, Kızıl Geçit dört yıldız ve iki engel, Gelgit beş hareketli yıldız ve iki engel içerir. Üç çarpışmada tekrar dene. Bitirme, her yıldızın merkezine yakın geçme ve çarpışmama ayrı kristaller verir. Her tamamlanan aşama evrene bir gezegen ekler. Zen sonsuz ve engelsizdir. Dokunmatik giriş ayrı seçilir. Eğim başlangıçta ve moladan sonra yeniden ölçülür. 600 ms sinyal kaybında durur. Taslakta LUMEN'den bağımsız oynanabilir.
 

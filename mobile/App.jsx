@@ -1,3 +1,4 @@
+import ProgressStrip from './ProgressStrip';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
 import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -32,7 +33,7 @@ export default function App(){
 function Game(){
   const {width,height}=useWindowDimensions();
   const insets=useSafeAreaInsets();
-  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-303));
+  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-308));
   const [phase,setPhase]=useState('loading');
   const [data,setData]=useState({}), [tab,setTab]=useState(0);
   const pending=useRef(Promise.resolve());
@@ -188,7 +189,21 @@ function Game(){
         }
         g.events.length=0;
         draw({g:{...g,wave:{...g.wave}},value,ready:run.touched});
-        if(g.done&&g.journey){reward(g);stop('result');play(total>=35?'chime':'finish');return}
+        if(g.done&&g.journey){
+          reward(g);
+          if(g.stage.n===stages.length){
+            stop('result');play(total>=35?'chime':'finish');return;
+          }
+          // Preserve the light session and current gesture across levels.
+          const next=new Journey(g.stage.n+1);
+          next.wave={...g.wave};
+          next.previous=g.mask;
+          next.unlock=g.reward;
+          run.g=next;
+          draw({g:{...next},value,ready:true});
+          frame=requestAnimationFrame(step);
+          return;
+        }
         if(g.done){stop('over');play('end');return}
       }
       frame=requestAnimationFrame(step);
@@ -219,21 +234,22 @@ function Game(){
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>
     <View style={s.top}>
-      <Text style={[s.brand,{letterSpacing:2}]}>{phase==='play'?(g.journey?'LUMEN  /  '+num(g.stage.n):names[g.trial]):'Flowy'}</Text>
+      <Text style={[s.brand,{letterSpacing:2}]}>{phase==='play'?(g.journey?'LUMEN':names[g.trial]):'Flowy'}</Text>
       {phase==='play'?<Pressable accessibilityRole="button" onPress={()=>stop()} style={s.pause}><Text style={s.caption}>Mola  Ⅱ</Text></Pressable>:<Text style={s.caption}>LUMEN</Text>}
     </View>
     {note?<Text style={s.warn}>{note}</Text>:null}
+    {phase==='play'&&g?.journey&&<ProgressStrip index={g.stage.n} count={stages.length}
+      title={g.stage.title} tint={amber} previous={g.time<1.4?g.previous:0}
+      fraction={(g.hits+(g.trial==='pulse'||g.trial==='split'?g.part/3:0))/g.stage.steps.length}/>}
     {phase==='play' && g?<Controls key={current.current.session} initial={current.current.initial} span={Math.max(125,size*.76)}
       session={current.current.session} send={send}
       caption={<Text style={s.note}>{label}</Text>}>
-      {g.journey?<><Text style={[s.title,{fontSize:24,letterSpacing:0}]}>{g.stage.title}</Text>
-        <Text style={s.action}>{goals[g.trial]}</Text>
-        <Text style={s.caption}>{'◆ '.repeat(g.hits)+'◇ '.repeat(g.stage.steps.length-g.hits)}</Text></>:
+      {g.journey?<Text style={s.action}>{g.unlock&&g.time<1.4?'✦  '+g.unlock:goals[g.trial]}</Text>:
         <><Text style={s.caption}>{g.zen?'ZEN':('REKOR  '+best+'     ·     '+'◆ '.repeat(g.lives))}</Text>
         <Text style={s.score}>{g.zen?g.hits:g.score}</Text>
         <View style={s.timer}>{Number.isFinite(g.limit) && <View style={[s.fill,{width:(clamp(1-g.age/g.limit)*100)+'%'}]}/>}</View></>}
       <Scene size={size} game={g} crystals={total}/>
-      <Text numberOfLines={1} adjustsFontSizeToFit style={[s.action,{maxWidth:'95%'}]}>{g.journey&&g.cooldown?'Tamamlandı':g.trial==='mirror'&&!g.lock?(g.target>g.wave.x?'Aynaya doğru  ↑':'Işığı azalt  ↓'):hint}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={[s.action,{maxWidth:'95%'}]}>{g.journey&&g.cooldown?'✓':g.trial==='mirror'&&!g.lock?(g.target>g.wave.x?'Aynaya doğru  ↑':'Işığı azalt  ↓'):hint}</Text>
     </Controls>:<View style={s.center}>
       <Text style={s.title}>{{starting:'Hazırlanıyor',pause:'Mola',over:'Tur bitti',error:'Işık kesildi'}[phase]}</Text>
       {phase==='error'?<Text style={s.note}>Parlaklık okunamadı. Ana ekrandan sanal modu seçebilirsin.</Text>:

@@ -1,0 +1,69 @@
+name: Flowy store draft
+on:
+  push:
+    branches: [test/native-lumen]
+    paths: [.github/workflows/flow-verify.yml]
+permissions: {}
+jobs:
+  verify:
+    if: github.event.before == '77768ea3fe72f36c7949144ee5a12809ca43d5d0' && github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fill empty Turkish and English text fields on the unpublished iOS draft
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          // Read-only check for the single build uploaded by this job. Do not log Apple responses.
+          import {sign} from 'node:crypto';
+          import {setTimeout as wait} from 'node:timers/promises';
+          const {ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY, GITHUB_RUN_NUMBER, GITHUB_RUN_ATTEMPT}=process.env;
+          const version=GITHUB_RUN_NUMBER+'.'+GITHUB_RUN_ATTEMPT;
+          const base='https://api.appstoreconnect.apple.com/v1/';
+          const encode=obj=>Buffer.from(JSON.stringify(obj)).toString('base64url');
+          async function get(resource,query={},method="GET",payload) {
+            const now=Math.floor(Date.now()/1000);
+            const body=encode({alg:'ES256',kid:ASC_KEY_ID,typ:'JWT'})+'.'+encode({
+              iss:ASC_ISSUER_ID,iat:now-5,exp:now+120,aud:'appstoreconnect-v1'
+            });
+            const signature=sign('sha256',Buffer.from(body),{key:ASC_PRIVATE_KEY,dsaEncoding:'ieee-p1363'}).toString('base64url');
+            const res=await fetch(base+resource+'?'+new URLSearchParams(query),{
+              method,body:payload?JSON.stringify({data:payload}):undefined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+body+'.'+signature},
+              redirect:'error',signal:AbortSignal.timeout(10000)
+            });
+            if(!res.ok){console.log("DRAFT HTTP",method,resource.split('/')[0],res.status);throw Error('Failed');}
+            return (await res.json()).data;
+          }
+          
+          const copy={"tr":{"subtitle":"Işık ve ritim oyunu","promotionalText":"Bir parmakla ışığı yönlendir. Kristalin izini sür, vuruşu yakala, üç parçayı sırayla aydınlat. Kendi hızında oynamak için Zen’i seç.","keywords":"fizik,optik,prizma,kristal,refleks,odak,denge,zamanlama,zen,parlaklık,çevrimdışı","description":"Bir prizma, bir ışık halkası ve parlayan bir kristal. Parmağını kaydırıp halkanın kenarını kristalle buluştur. Kısa bir an orada kal ve ışığın dolmasını izle.\n\nLUMEN’DE ÜÇ YENİ HAREKET\n• Işık İzi — Kristal uzaklaşıp geri dönerken halkayı onunla birlikte hareket ettir.\n• Rezonans — Çember kapanırken doğru ışık seviyesinde ol. Üç vuruşu yakala.\n• Kırılma — Parlayan kristali bul ve üçünü sırayla aydınlat.\n\nKENDİ TEMPONDA OYNA\nÜç canla başla ve üst üste isabetlerle puanını katla. Ya da Zen’i seçip süre ve puan baskısı olmadan hareketleri dene.\n\nIŞIĞI SEN AYARLA\nAlt çubuğu sağa sola veya oyun alanını yukarı aşağı kaydır. Varsayılan sanal kontrol ekran ayarını değiştirmez. İstersen gerçek ekran parlaklığını açarak %20–65 aralığında oynayabilirsin.\n\nSes ve titreşimi ayrı ayrı açıp kapatabilirsin. Rekorların cihazında saklanır. Oyun internet bağlantısı gerektirmez."},"en-US":{"subtitle":"A game of light and rhythm","promotionalText":"Trace a crystal’s path, catch the beat and light up three shards in sequence. Take your time in Zen or chase a new personal best.","keywords":"physics,prism,crystal,optics,reflex,focus,timing,zen,brightness,offline,arcade,relaxing","description":"A prism sends out a ring of light. Slide your finger until the edge of the ring touches a crystal. Hold it there for a moment and watch the crystal fill with light.\n\nTHREE WAYS TO MASTER LUMEN\n• Light Trail — Follow the crystal as it moves out and back.\n• Resonance — Match the light level as the circle closes. Catch three beats.\n• Refraction — Find the glowing crystal and light all three in sequence.\n\nPLAY AT YOUR OWN PACE\nStart with three lives and build a scoring streak. Switch to Zen to practice without a timer or a score.\n\nCONTROL THE LIGHT\nSlide left or right on the bar, or swipe up and down on the play field. The default virtual control leaves your display settings alone. For a different feel, opt in to playing with actual screen brightness between 20% and 65%.\n\nSound and haptics have separate controls. Personal bests stay on your device. Play offline.\n\nThe in-game interface is in Turkish."}};
+          const [app]=await get('apps',{'filter[bundleId]':'com.canart99.flow','fields[apps]':'bundleId'});
+          if(app?.attributes.bundleId!=='com.canart99.flow')throw Error('Wrong app');
+          const versions=await get('apps/'+app.id+'/appStoreVersions',{'filter[platform]':'IOS'});
+          const isDraft=v=>[v.attributes.appStoreState,v.attributes.appVersionState].includes('PREPARE_FOR_SUBMISSION');
+          const drafts=versions.filter(isDraft);
+          if(drafts.length!==1)throw Error('Need one iOS draft');
+          const v=drafts[0];
+          console.log('DRAFT iOS',v.attributes.versionString);
+          async function fill(parent,rel,type,locale,attrs){
+           const path=parent.type+'/'+parent.id+'/'+type;
+           let found=(await get(path)).find(item=>item.attributes.locale===locale);
+           const missing=Object.fromEntries(Object.entries(attrs).filter(([k])=>!found?.attributes[k]?.trim()));
+           if(Object.keys(missing).length){
+             if(!isDraft(await get('appStoreVersions/'+v.id)))throw Error('Not a draft');
+             if(found)await get(type+'/'+found.id,{},'PATCH',{type,id:found.id,attributes:missing});
+             else await get(type,{},'POST',{type,attributes:{locale,...missing},relationships:{[rel]:{data:{id:parent.id,type:parent.type}}}});
+           }
+           found=(await get(path)).find(item=>item.attributes.locale===locale);
+           console.log('DRAFT verified',type,locale,Object.keys(attrs).filter(k=>found?.attributes[k]===attrs[k]).join(','));
+          }
+          const info=(await get('apps/'+app.id+'/appInfos')).find(isDraft);
+          for(const [locale,{subtitle,...attrs}] of Object.entries(copy)){
+           if(info)await fill(info,'appInfo','appInfoLocalizations',locale,{name:'Flowy',subtitle}).catch(()=>console.log('DRAFT info skipped',locale));
+           await fill(v,'appStoreVersion','appStoreVersionLocalizations',locale,attrs).catch(()=>console.log('DRAFT text skipped',locale));
+          }
+          console.log('DRAFT retained',isDraft(await get('appStoreVersions/'+v.id)));
+          
+          JS

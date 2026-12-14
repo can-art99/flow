@@ -1,5 +1,8 @@
 # FLOW geliştirme kuralları
 
+## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
+Yeni beş seri için mobile/LabSource.js ile mobile/Lab.jsx bağlantısını tests/lab.test.js ile sına. flow.lab.1 kaydını eski flow.journey.1 verisinden ayrı tut. ECHO mikrofonu yalnızca açık kullanıcı eylemiyle başlatılır. Ses örneklerini saklama. Yalnızca cihaz içi seviye aktar, mola ve arka planda kapat.
+
 1. Yalnızca can-art99/flow üzerinde çalış. Başka oyunlara, depolara ve yayın ayarlarına dokunma. Kullanıcı onayı olmadan Pages, hosting, mağaza, dağıtım iş akışı veya dış test linki açma.
 2. Önce STATUS.md, PROJECT.md, GAME_MODES.md, DESIGN.md ve CHANGELOG.md oku. İlk inceleme LUMEN ile sınırlı. Kullanıcı değerlendirmesinden önce GRAVITY uygulamasına geçme.
 3. Oyun mantığı src/modes, ortak fizik ve giriş src/core, tarayıcıya bağımlı kod src/web altında kalır. Saf modüller DOM, ağ, dosya sistemi ve sistem saatine erişmez. Yeni modülleri build.mjs sırasına ekle. İçe aktarımlarda tek satırlı adlandırılmış ES modülleri kullan.

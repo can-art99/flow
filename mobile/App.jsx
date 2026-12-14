@@ -16,6 +16,7 @@ import {complete,journeyKey} from '../src/core/journey';
 import {Levels,Result,num,summary} from './Journey';
 import GravityGame from './Gravity';
 import Scene from './Scene';
+import Lab from './Lab';
 import Home from './Home';
 import Controls from './Controls';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
@@ -40,13 +41,24 @@ function Game(){
   const [data,setData]=useState({}), [tab,setTab]=useState(0);
   const pending=useRef(Promise.resolve());
   const [storageIssue,issue]=useState('');
+  const lab=useRef(Array.from({length:5},()=>[]));
+  function saveLab(i,n){
+    if(!Number.isInteger(i)||!lab.current[i]||!Number.isInteger(n)||n<0||n>=10||lab.current[i].includes(n))return;
+    lab.current[i].push(n);
+    const json=JSON.stringify(lab.current);
+    pending.current=pending.current.then(()=>Storage.setItem('flow.lab.1',json)).catch(()=>issue('Bölüm kaydedilemedi.'));
+  }
   const [loaded,ready]=useState(false);
   useEffect(()=>{
     let active=true;
-    Storage.multiGet([journeyKey]).then(([[,raw]])=>{
+    Storage.multiGet([journeyKey,'flow.lab.1']).then(([[,raw],[,levels]])=>{
       if(!active)return;
       const saved=JSON.parse(raw??'{}');
       if(!saved||typeof saved!=='object'||Array.isArray(saved)||['lumen','gravity',...Object.keys(sketches)].some(k=>k in saved&&!Array.isArray(saved[k])))throw Error();
+      if(levels){
+        const list=JSON.parse(levels);
+        if(Array.isArray(list)&&list.length===5&&list.every(Array.isArray))lab.current=list;
+      }
       setData(saved);ready(true);
     }).catch(()=>{if(active)issue('Kayıt okunamadı. Yolculuk için yeniden başlat.')})
       .finally(()=>{if(active)setPhase('home')});
@@ -222,6 +234,9 @@ function Game(){
   const launch=n=>start(false,false,n);
   const note=storageIssue||warning;
   if(phase==='loading')return <SafeAreaView style={s.page}/>;
+  if(phase==='lab')return <SafeAreaView style={s.page}>
+    <Lab mode={tab-1} completed={lab.current} sound={sound} haptic={haptic} onWin={saveLab} home={home}/>
+  </SafeAreaView>;
   if(phase==='levels'||phase==='result')return <SafeAreaView style={s.page}>
     {phase==='levels'?<Levels data={data} back={home} launch={launch}/>:<Result g={g} launch={launch} back={levels} home={home}/>}
     {!!note&&<Text style={s.warn}>{note}</Text>}
@@ -236,7 +251,7 @@ function Game(){
     {!!note&&<Text style={s.warn}>{note}</Text>}
   </SafeAreaView>;
   if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
-    <Home {...{data,levels,tab,setTab,openDraft:mode=>{if(loaded)setPhase(mode)},gravity:()=>{if(loaded)setPhase('gravity')},start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
+    <Home {...{data,levels,tab,setTab,lab:lab.current,openDraft:()=>{if(loaded)setPhase('lab')},gravity:()=>{if(loaded)setPhase('gravity')},start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
     {note?<Text style={s.warn}>{note}</Text>:null}
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>

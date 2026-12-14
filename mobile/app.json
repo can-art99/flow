@@ -11,8 +11,7 @@
     "backgroundColor": "#0d0d19",
     "android": {
       "blockedPermissions": [
-        "android.permission.WRITE_SETTINGS",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.WRITE_SETTINGS"
       ]
     },
     "icon": "./flow-icon.png",
@@ -29,8 +28,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "ECHO’da küreyi sesinle hareket ettirmek için ses seviyesi cihazda ölçülür. Ses kaydedilmez veya paylaşılmaz.",
+          "recordAudioAndroid": true,
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }

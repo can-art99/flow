@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
+0.2.1 dahili test • GRAVITY düşüş, MOMENTUM, POLAR, ECHO ve LIQUID için toplam 50 bölüm, mola seçicisi, yerel kayıt, isteğe bağlı ses seviyesi ve temas titreşimi eklendi. PULSE dahil değil.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 MOMENTUM, POLAR ve ECHO için toplam dokuz oynanabilir dokunmatik bölüm eklendi. LUMEN haritası kompakt hale getirildi.
 

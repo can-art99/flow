@@ -13,14 +13,15 @@ import {icon} from '../src/web/icons';
 const ink='#f9f8ff', amber='#ffd59f';
 const modes=[
   ['Lumen','IŞIK VE OPTİK','Işık halkasını kristallerle buluştur.',amber,'#493438',require('./art/mode0.jpg')],
-  ['Gravity','YER ÇEKİMİ','Yörüngeni değiştir, yıldızları topla.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
-  ['Momentum','İVME VE HAREKET','İtki ver, ışığı parlak yayda durdur.','#ff978f','#40272f',require('./art/mode2.jpg')],
-  ['Polar','MANYETİZMA','Kutup değiştir, açık geçitlerden süzül.','#85cef9','#1e3147',require('./art/mode3.jpg')],
-  ['Echo','SES VE REZONANS','Basılı tutarak yüksel, bırakarak alçal.','#72e0cc','#173a39',require('./art/mode4.jpg')]
+  ['Gravity','YER ÇEKİMİ','Düşüşünü yavaşlat, geçitleri aş.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
+  ['Momentum','İVME VE HAREKET','Bilyeleri ger, enerjiyi aktar.','#ff978f','#40272f',require('./art/mode2.jpg')],
+  ['Polar','MANYETİZMA','İnciyi çek veya it, halkaları doldur.','#85cef9','#1e3147',require('./art/mode3.jpg')],
+  ['Echo','SES VE REZONANS','Sesinle veya dokunarak yüksel.','#72e0cc','#173a39',require('./art/mode4.jpg')],
+  ['Liquid','HÂL DEĞİŞİMİ','Suyu birleştir, buzu sektir, buharı yönlendir.','#77dfff','#16374a',null]
 ];
 
 export const Glyph=memo(function Glyph({name,size=22,color=ink}){
-  return <SvgXml xml={modeMark(name,color)??icon(name).replace(/currentColor/g,color)} width={size} height={size}/>;
+  return <SvgXml xml={name==='Liquid'?'<svg viewBox="0 0 32 32"><path d="M16 3Q6 14 6 20a10 10 0 0 0 20 0Q26 14 16 3ZM11 20Q11 25 16 25" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round"/></svg>':modeMark(name,color)??icon(name).replace(/currentColor/g,color)} width={size} height={size}/>;
 });
 const tap=({pressed})=>({opacity:pressed ? .68 : 1,transform:[{scale:pressed ? .97 : 1}]});
 function Toggle({label,value,set,disabled}){
@@ -42,7 +43,7 @@ function Artwork({source}){
     <Image source={source} style={s.image} resizeMode="stretch" fadeDuration={0}/>
   </Animated.View>;
 }
-export default function Home({data,levels,tab,setTab,openDraft,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
+export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
   const {done,total,complete}=summary(data);
   const index=tab,select=setTab;
   const [open,settings]=useState(false);
@@ -51,7 +52,7 @@ export default function Home({data,levels,tab,setTab,openDraft,gravity,start,rea
   const origin=useRef(0);
   const screen=useWindowDimensions(), safe=useSafeAreaInsets();
   const h=screen.height-safe.top-safe.bottom,w=Math.min(510,screen.width);
-  const dense=h<645, tile=Math.min(w*.137,h*.081,66),title=Math.min(w*.136,h*.079,66);
+  const dense=h<645, tile=Math.min(w*.12,h*.081,66),title=Math.min(w*.136,h*.079,66);
   const [name,category,description,tone,,source]=modes[index];
   const move=n=>{const next=(n+modes.length)%modes.length;if(next!==index){play('select');select(next)}};
   return <View style={[s.page,{width:w,paddingTop:dense?4:15,paddingBottom:dense?9:19}]}>
@@ -66,7 +67,7 @@ export default function Home({data,levels,tab,setTab,openDraft,gravity,start,rea
     <View style={s.stage} onMoveShouldSetResponder={e=>Math.abs(e.nativeEvent.pageX-origin.current)>10}
       onTouchStart={e=>{origin.current=e.nativeEvent.pageX}}
       onResponderRelease={e=>{const dx=e.nativeEvent.pageX-origin.current;if(Math.abs(dx)>38)move(index+(dx<0?1:-1))}}>
-      {index===0?<Universe data={data}/>:<Artwork source={source}/>}
+      {index===0?<Universe data={data}/>:index===5?<SvgXml width="100%" height="100%" xml={'<svg viewBox="0 0 360 300"><defs><radialGradient id="a" cx=".34" cy=".32" r=".75"><stop stop-color="#efffff"/><stop offset=".25" stop-color="#65efff"/><stop offset=".72" stop-color="#254385"/><stop offset="1" stop-color="#a9ffff"/></radialGradient></defs><g stroke="#72deff" fill="none"><ellipse cx="180" cy="246" rx="108" ry="20" opacity=".24"/><ellipse cx="180" cy="246" rx="70" ry="12" opacity=".6"/><path d="M180 39C159 81 111 111 111 157a69 69 0 1 0 138 0C249 111 201 81 180 39Z" fill="url(#a)"/><circle cx="87" cy="106" r="11" fill="url(#a)"/><circle cx="268" cy="188" r="7" fill="url(#a)"/><path d="M132 173Q142 205 176 207" stroke-width="4"/></g></svg>'}/>:<Artwork source={source}/>}
       {[-1,1].map(dir=><Pressable key={dir} accessibilityRole="button" accessibilityLabel={dir<0?'Önceki oyun':'Sonraki oyun'}
         onPress={()=>move(index+dir)} style={p=>[s.arrow,dir<0?{left:9}:{right:9},tap(p)]}><Glyph name={dir<0?'left':'right'} color="#b2afc4"/></Pressable>)}
     </View>
@@ -84,14 +85,14 @@ export default function Home({data,levels,tab,setTab,openDraft,gravity,start,rea
       </Pressable>
       <Pressable accessibilityRole="button" onPress={()=>start(false)} style={p=>[s.button,s.dim,tap(p)]}><Text adjustsFontSizeToFit numberOfLines={1} style={[font,s.btnText,{fontSize:15}]}>Sonsuz</Text></Pressable>
       <Pressable accessibilityRole="button" onPress={()=>start(true)} style={p=>[s.button,s.dim,tap(p)]}><Text style={[font,s.btnText]}>Zen</Text></Pressable></>:
-        index===1?<Pressable accessibilityRole="button" onPress={gravity} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
-          <Text style={[font,s.btnText,{color:'#251a39'}]}>Yörünge yolu</Text>
-        </Pressable>:<Pressable accessibilityRole="button" onPress={()=>openDraft(name.toLowerCase())} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
-          <Text style={[font,s.btnText,{color:'#141323'}]}>Bölümler</Text>
-        </Pressable>}
+        <><Pressable accessibilityRole="button" onPress={openDraft} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
+          <Text style={[font,s.btnText,{color:'#141323'}]}>Oyna</Text>
+        </Pressable>{index===1&&<Pressable accessibilityRole="button" onPress={gravity} style={p=>[s.button,s.dim,tap(p)]}>
+          <Text style={[font,s.btnText]}>Yörünge</Text>
+        </Pressable>}</>}
     </View>
     <View style={{height:dense?45:58,alignItems:'center',justifyContent:'center'}}>
-      {index>0&&<Text style={s.note}>{progress(data,name.toLowerCase(),3).done} / 3 bölüm  ·  {index===1?'Eğim veya dokunmatik':'Dokunmatik taslak'}</Text>}
+      {index>0&&<Text style={s.note}>{lab[index-1].length} / 10 bölüm  ·  Mola ile bölüm seç</Text>}
       {!index&&<Pressable accessibilityRole="switch" accessibilityState={{checked:real,disabled:!supported}} disabled={!supported}
         onPress={()=>setReal(!real)} style={p=>[s.light,tap(p)]}>
         <Glyph name={real?'sun':'dim'} size={16} color={real?amber:'#b7b5ca'}/>
@@ -139,7 +140,7 @@ const s=StyleSheet.create({
   light:{height:44,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,paddingHorizontal:12},
   toggle:{width:26,height:15,borderRadius:10,backgroundColor:'#424257',padding:2},pip:{width:11,height:11,borderRadius:6,backgroundColor:'#fff'},
   tabs:{width:'92%',alignSelf:'center',flexDirection:'row',justifyContent:'space-between'},
-  tab:{alignItems:'center',width:'20%',gap:10},tile:{alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff0f'},
+  tab:{alignItems:'center',width:'16.6%',gap:10},tile:{alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff0f'},
   rim:{position:'absolute',top:-5,bottom:-5,left:-5,right:-5,borderWidth:1},
   scrim:{flex:1,backgroundColor:'#070611bf',alignItems:'center',justifyContent:'center'},
   sheet:{backgroundColor:'#201f31',borderRadius:26,width:'90%',maxWidth:425,borderColor:'#ffffff14',borderWidth:1}

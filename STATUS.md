@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
+TestFlight dahili derlemesi istendi. LUMEN 20 + beş seri × 10, ayrıca Yörünge. 34 test, 50 bölümün simülasyonla bitişi, Chromium 320×535 seçim, npm ci, Expo kontrolü ve iOS/Android JS paketleri geçti. Gerçek iPhone mikrofonu, titreşim, performans ve bölüm dengesi cihaz testi bekliyor. Web dağıtımı değişmedi.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 Ön test https://can-art99.github.io/flow/test/?v=worlds32 bağlantısında. 33 test geçti. Mobil Chromium boyutlarında seçim, dokunma, mola ve otomatik geçişler kontrol edildi. iOS ve Android paketleri üretildi. Gerçek cihaz doğrulaması ve yeni modların sensörleri bekliyor. TestFlight değişmedi.
 

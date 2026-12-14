@@ -1,5 +1,14 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
+Her seride 10 bölüm. Sıralar ve parametreler mobile/LabSource.js içindedir.
+
+- GRAVITY • Düşüşü dokunarak başlat, basılı tutarak frenle. Bir ile beş arasında hareketli geçit, değişken ivme ve son geçitte yeniden deneme. Eski Yörünge korunur.
+- MOMENTUM • Sola çekip bırak. Çift bilyede doğru anda dokun. Geri tepmede ikinci atışı sağdan yap. Hareketli hedefte zamanı ayarla.
+- POLAR • Mıknatısı sürükle, dokunarak kutbu değiştir. Bir ile altı hedefi doğru kutupta sırayla doldur.
+- ECHO • Dokunarak veya isteğe bağlı mikrofonla yüksel, sessizlikte alçal. 1,2 saniye ortam ölçümü ve hassasiyet ayarı. Üç ile sekiz arası kapı.
+- LIQUID • Akıntı çizerek suyu birleştir, buzu gerip kristallere sektir veya basılı tutup buharlaş ve bulutta bırak. Son akıntılarda yatay kuvvet değişir.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 MOMENTUM tek dokunuşla açısal hız kazanır, sürtünmeyle yavaşlar. Küreyi daralan hedef yaylarında durdur. POLAR dokununca üst ve alt çekim noktalarını değiştirir. Üç, dört ve altı geçidi aş. ECHO basılı tutunca yükselir, bırakınca alçalır. Üç, dört ve altı geçitten süzül. Kaçırılan geçit tekrarlanır. Tamamlama, en az %65 merkez isabeti ve hatasız oyun ayrı kazanımlardır. Bu üç taslak mikrofon veya hareket sensörü kullanmaz.
 

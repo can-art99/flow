@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
+Yeni beş seride sahneye doğrudan dokunulur. Üstte 10 ince bölüm işareti, ses ve mola bulunur. ECHO’da isteğe bağlı mikrofon ve hassasiyet vardır. Mola ekranında iki sıra bölüm seçici yer alır. POLAR yakalama ve MOMENTUM çarpışma anında kısa titreşim kullanır.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 LUMEN dört satırda beşer bölüm gösterir. Yeni taslaklarda mercan renkli hedef yayı, mavi manyetik alan ve nane yeşili ses dalgası bulunur. Her mod kendi ilerlemesini gösterir.
 

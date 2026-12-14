@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · Fizik atölyesi
+Atölyede renkli cam küreler ve harekete göre değişen yörünge, alan, dalga ve akış çizimleri kullanılır. Üstteki üç çizgi bölüm seçer, alttan mod değişir.
+
 ## 14 Aralık 2026 · Optik bulmacalar
 Su sınırı turkuaz, karışım kaynakları harfli ve renkli, aynalar lavanta kenarlı. Hedef kristal veya renk örneği oyun alanında gösterilir.
 

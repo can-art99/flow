@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Fizik atölyesi
+test/lab/ içine üçer aşamalı GRAVITY, MOMENTUM, POLAR, ECHO ve LIQUID denemeleri eklendi.
+
 ## 14 Aralık 2026 · Optik bulmacalar
 Web testinde 05–07 su, renk karışımı ve ayna bulmacalarına dönüştü. Kilitli 05 bağlantı üzerinden kayıtsız denenebilir.
 

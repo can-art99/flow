@@ -1,5 +1,8 @@
 # FLOW · Mobil fizik oyunları
 
+## 14 Aralık 2026 · Fizik atölyesi
+Atölye ön testi mevcut yolculuktan bağımsızdır. GRAVITY özgün yörünge modu ana testte korunur. Atölyede kalıcı ilerleme yok.
+
 ## 14 Aralık 2026 · Beş mod, 32 bölüm
 Kullanıcının talebiyle beş mod aynı ön testte bağımsız açılır. 20 LUMEN ve diğer modlarda üçer bölüm var. Son üç mod dokunmatik taslaktır.
 

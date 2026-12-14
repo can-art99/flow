@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Fizik atölyesi
+Atölyede GRAVITY teğet uçuşla gezegen yakalama, MOMENTUM sarkaçtan enerji aktarma, POLAR sürüklenen mıknatısla denge, ECHO ses şiddeti veya basılı tutmayla kapılardan geçme, LIQUID akışı erken keserek hedef hacme ulaşma sunar. ECHO izinli mikrofonun anlık seviyesini yerelde işler. Ses kaydı ve gönderimi yok. Diğer kontroller dokunmatik.
+
 ## 14 Aralık 2026 · Optik bulmacalar
 05 Su Altında ışının suya giriş noktasını kaydır. Kırılma açısı Snell yasasıyla hesaplanır. 06 Renk Örgüsü üç ışık kaynağını açıp kapatarak dört hedef rengi oluştur. 07 Ayna Geçidi aynalara dokunarak ışını sol üst kristale ulaştır. 08 önceki ritim oyununa döner.
 

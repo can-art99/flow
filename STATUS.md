@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Fizik atölyesi
+[Fizik atölyesi](https://can-art99.github.io/flow/test/lab/) beş bağımsız web taslağı içeriyor. 15 bölüm seçimi, mola, mikrofon yokluğu ve MOMENTUM ilk geçişi Chromium üzerinde denendi. 33 mevcut test geçti. Gerçek iPhone ses kalibrasyonu ve tüm zorluk dengeleri bekliyor. Kayıt ve TestFlight değişmedi.
+
 ## 14 Aralık 2026 · Optik bulmacalar
 [LUMEN 05–07 ön testi](https://can-art99.github.io/flow/test/?prism=5&v=tide7). Mobil Chromium görünümünde hem kilitli ön izleme hem kayıtlı geçiş ve 08 açılışı denendi. 33 ortak ve 7 prizma testi geçti. iPhone denemesi bekleniyor. TestFlight değişmedi.
 

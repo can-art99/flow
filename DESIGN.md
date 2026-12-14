@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+Başlatıcı ve menü artık aynı ikinci monogramı kullanır. mobile/scripts/icon.mjs, Journey.jsx çizgisini gece moru zemine yerleştirir. Opak 1024 × 1024 RGB PNG kullanılır.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 Yeni beş seride sahneye doğrudan dokunulur. Üstte 10 ince bölüm işareti, ses ve mola bulunur. ECHO’da isteğe bağlı mikrofon ve hassasiyet vardır. Mola ekranında iki sıra bölüm seçici yer alır. POLAR yakalama ve MOMENTUM çarpışma anında kısa titreşim kullanır.
 

@@ -1,5 +1,8 @@
 # FLOW geliştirme kuralları
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+Şifreleme bağımlılıkları değişirse beyanı yeniden değerlendir. TestFlight yükleme sonrası kontrol hatası otomatik yeniden yükleme gerekçesi değildir.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 Yeni beş seri için mobile/LabSource.js ile mobile/Lab.jsx bağlantısını tests/lab.test.js ile sına. flow.lab.1 kaydını eski flow.journey.1 verisinden ayrı tut. ECHO mikrofonu yalnızca açık kullanıcı eylemiyle başlatılır. Ses örneklerini saklama. Yalnızca cihaz içi seviye aktar, mola ve arka planda kapat.
 

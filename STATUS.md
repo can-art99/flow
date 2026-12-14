@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+Yeni simge ve dahili test isteği hazır. 39 test, mobil paketler ve Expo ayar kontrolü geçti. Apple sonucu bekleniyor.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 [0.2.1 (7.1) dahili TestFlight yüklemesi](https://github.com/can-art99/flow/actions/runs/49379932096) başarılı. Apple işleme ve test grubu onayı otomatik kontrol süresi içinde alınamadı. Yeniden yüklemeden önce Flowy 7.1 durumunu kontrol et. LUMEN 20 + beş seri × 10, ayrıca Yörünge. 34 test, 50 bölümün simülasyonla bitişi, Chromium 320×535 seçim, npm ci, Expo kontrolü ve iOS/Android JS paketleri geçti. Gerçek iPhone mikrofonu, titreşim, performans ve bölüm dengesi cihaz testi bekliyor. Web dağıtımı değişmedi.
 

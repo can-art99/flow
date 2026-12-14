@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+0.2.1 • Seçilen ikinci monogram iPhone simgesine taşındı. Şifreleme beyanı ve dahili test grubu denetimi eklendi.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 0.2.1 dahili test • GRAVITY düşüş, MOMENTUM, POLAR, ECHO ve LIQUID için toplam 50 bölüm, mola seçicisi, yerel kayıt, isteğe bağlı ses seviyesi ve temas titreşimi eklendi. PULSE dahil değil.
 

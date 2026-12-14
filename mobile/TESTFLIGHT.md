@@ -1,5 +1,8 @@
 # FLOW · iPhone'da TestFlight
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+7.1 salt okunur sorgulanır. Güncel dahili build için yalnızca tek dahili grup varsa ve 5.1 bu gruba bağlıysa bekleyen atama tamamlanabilir. Yeni grup veya kullanıcı eklenmez. Başarı için IN_BETA_TESTING ve grup üyeliği aranır. İşleme beklemede kalırsa aynı yüklemeyi tekrarlama.
+
 Yalnızca `can-art99/flow` deposundaki `test/native-lumen` dalı kullanılır. Mac, Expo Go ve bilgisayarda Node kurulumu gerekmez. GitHub Actions, Apple için iOS uygulamasını macOS üzerinde derler. Test sayfası ve diğer oyunlar etkilenmez.
 
 ## 1. Apple kaydı

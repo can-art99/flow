@@ -1,5 +1,8 @@
 # FLOW · Mobil fizik oyunları
 
+## 15 Aralık 2026 · Flowy simgesi ve TestFlight
+Dahili yükleme, Apple işleme ve test grubuna erişim ayrı izlenir. Bu çevrimdışı sürüm muafiyet dışı şifreleme uygulamaz.
+
 ## 14 Aralık 2026 · Mobil 0.2.1 · Altı mod
 Mobil testte LUMEN 20 ve beş modda onar bölüm var. GRAVITY Yörünge ayrı kalır. Yeni beş seri çevrimdışı, uygulama içindeki yerel WebView katmanında çalışır. Cihaz izinlerini ve kaydı React Native yönetir. PULSE sonraya bırakıldı.
 

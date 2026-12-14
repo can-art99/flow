@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · GitHub Pages ön testi
+Onaylı test dizinine LUMEN Yolculuk, Sonsuz, Zen ve GRAVITY üç bölüm ile Zen eklendi. Kök index.html ve mobil dağıtım aynı kaldı.
+
 ## 0.1.0 · 13 Aralık 2026 · Web testine erişim
 - Kullanıcının onayıyla LUMEN testinin bağımsız index.html dosyası GitHub Pages kaynağına eklendi. Telefon bağlantısı README ve STATUS belgelerinde yer alıyor. Oyun mekaniği değişmedi.
 

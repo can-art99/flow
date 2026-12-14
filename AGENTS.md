@@ -9,3 +9,5 @@
 7. Aşama sonunda altı belgeyi gözden geçir, değişen kararları yaz ve STATUS.md ile CHANGELOG.md dosyalarını güncelle. Tamamlananları, önerileri, doğrulama ortamını ve eksikleri ayır. Önizlemeyi kullanıcıya göster. Mevcut kullanıcı değişikliklerini koru.
 
 8. GitHub Pages, main dalının kökünden yayın yapıyor. Bu nedenle web testini değiştiren index.html güncellemesini kullanıcı onayı olmadan gönderme. Onaylı yenilemede önce node --test ve node build.mjs çalıştır, dist/index.html çıktısını test et, köke kopyala ve dosyaları karşılaştır. Kaynak dosyaları doğrudan prod girişine bağlama. Yayın sonrası oyun bağlantısını telefona uygun bir tarayıcıda doğrula.
+
+9. /flow/test/ bağımsız test çıktısıdır. Bu dizin yenilendiğinde kök index.html dosyasını değiştirme. Ön testte gerçek ekran parlaklığı ve titreşim sunulmaz. Eğim izinli ve güncel veri gerektirir.

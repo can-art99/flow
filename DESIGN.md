@@ -1,4 +1,7 @@
 # FLOW · Tasarım dili
+
+## 14 Aralık 2026 · GitHub Pages ön testi
+Ön testte ana menü bulutsu ve yörünge haritası kullanır. LUMEN hedefleri sahnede görünür. GRAVITY leylak yörüngeler, altın yıldızlar ve kırmızı engellerle gösterilir.
 Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 
 ## Ana ekran

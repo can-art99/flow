@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · GitHub Pages ön testi
+Sadece /flow/test/ içinde LUMEN 20 bölüm, sanal parlaklık, yatay alt kontrol ve dikey saha hareketi bulunur. GRAVITY üç bölüm ve Zen sunar. Eğim için Başla ile izin ver, telefonu hafif yatık ve sabit tut. İçeri sola, dışarı sağa eğ. Veri alınamıyorsa dokunmatik kontrol seçilebilir.
+
 ## 01 · LUMEN — Işık ve optik
 **0.1.0 web testi oynanabilir.** Oyuncu bir prizmanın yaydığı ışık alanını genişletir veya daraltır. Halkanın kenarı kristale ulaştığında kristal enerji toplar. Bu, ışık şiddetinden esinlenen bir oyun kuralıdır. Optik bir ölçüm yapmaz.
 

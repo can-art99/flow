@@ -37,7 +37,7 @@ Ekip anahtarları başka uygulamalara da yetki verebilir. Gereken en dar yetkile
 
 Apple build'i işledikten sonra App Store Connect → Flowy → TestFlight altında varsa ihracat uyumluluğu sorularını yanıtla. Internal Testing grubuna kendi yetkili hesabını ve build'i ekle. iPhone'da [TestFlight](https://apps.apple.com/tr/app/testflight/id899247664) uygulamasında daveti kabul edip Flowy'yi yükle. Bu iş akışında testFlightInternalTestingOnly açıktır. Dış test veya App Store dağıtımı yapılmaz.
 
-İlk denemede gerçek ekran parlaklığını aç, Zen'i seç ve dikey kaydır. Mola ve ana ekrana dönüşte seviyenin geri yüklenmesini kontrol et. Bu sürüm yalnızca LUMEN odaklıdır.
+İlk denemede gerçek ekran parlaklığını aç, Zen'i seç, çubuğu yatay ve oyun alanını dikey kaydır. Mola ve ana ekrana dönüşte seviyenin geri yüklenmesini kontrol et. Bu sürüm yalnızca LUMEN odaklıdır.
 
 ## Başvuru
 [App ID](https://developer.apple.com/help/account/identifiers/register-an-app-id/) · [Uygulama kaydı](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app) · [Apple API](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api) · [Dahili test](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers)

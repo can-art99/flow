@@ -12,10 +12,13 @@ Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 - Sesler kısa, seriyle yükselen tonlardır. Dokunsal geri bildirim destek varsa kısa darbelerle verilir. İkisi ayrı kapatılır. Azaltılmış hareket tercihinde süs hareketleri kısılır.
 - Öncelik dikey telefon. Güvenli kenarlar, tek el erişimi, 320 piksel genişlik ve yüksek piksel yoğunluğunda okunabilirlik kontrol edilir. Yatay görünüm henüz ayrı bir tasarım değildir.
 
-## Native LUMEN 0.2.0
-İlk cihaz testi için prizma ve renk tayfı Skia ile çizilir. Gerçek parlaklık anahtarı varsayılan olarak kapalıdır. Oyun alanında dikey sürükleme yapılır. Seviye ve hedef aynı ölçekte gösterilir. Web kontrolü yatay kalır. Native cihaz denemesi yalnızca LUMEN ekranını içerir.
+## Native LUMEN 0.2.1
+İlk cihaz testi için prizma ve renk tayfı Skia ile çizilir. Gerçek parlaklık anahtarı varsayılan olarak kapalıdır. Oyun alanında dikey sürükleme yapılır. Seviye ve hedef aynı ölçekte gösterilir. Web kontrolü yatay kalır. Alt kontrol 64 birim yüksekliğinde yatay dokunma alanı ve 28 birimlik düğme kullanır.
 
 ## TestFlight uygulama simgesi
 İlk cihaz testinin simgesi LUMEN sahnesindeki özgün ışık prizmasından üretildi. mobile/flow-icon.png, opak 1024 × 1024 RGB kaynaktır. Nihai marka seçimi bekliyor.
 
 iOS simge etiketi ve native oyun başlığı Flowy olarak seçildi. Web başlığı bu test sırasında değişmez.
+
+## Flowy menüsü ve sesler
+Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir. Başlıktaki üç çizgi ve mevcut simgeler korunuyor. Yeni logo önerisi henüz onaylanmadı. Kristal sesleri beş kademede yükselir. Hedefe yaklaşma ve isabet farklı cam tınıları kullanır. Sürekli kaydırma sesi yoktur. iPhone sessiz modu gözetilir.

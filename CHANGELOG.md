@@ -1,5 +1,10 @@
 # FLOW · Sürüm geçmişi
 
+## 0.2.1 (5.1) · 14 Aralık 2026 · Dahili TestFlight
+- Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.
+- Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir.
+- 15 test geçti. Dahili grup dağıtımı doğrulandı. GitHub Pages ve App Store değişmedi.
+
 ## 0.2.0 (4.1) · 14 Aralık 2026 · Dahili TestFlight
 - Flowy iPhone sürümü imzalandı ve dahili test için Apple’a yüklendi. Apple işlemenin tamamlandığını ve sürümün yalnızca dahili test için geçerli olduğunu doğruladı.
 - GitHub Actions, Apple kimliklerini değerlerini göstermeden kontrol ediyor. Arşiv dışa aktarılırken imzalanıyor. Yükleme sonrası App Store Connect işlem durumu ayrıca sorgulanıyor.

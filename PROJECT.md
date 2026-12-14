@@ -12,7 +12,7 @@ FLOW, günlük nesnelerle ve telefonun özellikleriyle hissedilebilen kısa fizi
 2. Ortak giriş yöneticisi bir defada bir kaynak çalıştırır. Aralık, kalibrasyon, geçersiz/verisi kesilen kaynak, durdurma ve kullanıcıya görünen kaynak ayrımı tek yerde tutulur. Elle kontrol her zaman seçilebilir. Native LUMEN için kullanıcı tercihiyle ekran parlaklığı geçici olarak ayarlanır, fizik girdisi cihazdan geri okunur. Sistem genelindeki Android parlaklığına yazılmaz.
 3. Her mod kendi durumunu ve kurallarını yönetir. Ev sahibi sabit adımları yürütür. Görüntü katmanı aynı durumu okur, ses ve dokunsal geri bildirim oyun olaylarını tüketir.
 4. Web denemesi Canvas 2D, erişilebilir HTML kontrolleri, Web Audio ve desteklenen cihazlarda titreşim. Yerel çalışabilen tek dosya derlemesi. Görünmeyen oyun durur, piksel yoğunluğu ve kare sıklığı sınırlıdır.
-5. Native hedef React Native + Skia. Paylaşılan JS çekirdeği aynı kalır. iOS ve Android tarafında gerçek girişler ve dokunsal geri bildirim adaptörlerle bağlanacak. Web görünümü taşınmayacak. İlk native LUMEN prototipi test/native-lumen dalındaki mobile klasöründedir. Gerçek cihaz testi sıradadır.
+5. Native hedef React Native + Skia. Paylaşılan JS çekirdeği aynı kalır. iOS ve Android tarafında gerçek girişler ve dokunsal geri bildirim adaptörlerle bağlanacak. Web görünümü taşınmayacak. İlk native LUMEN prototipi test/native-lumen dalındaki mobile klasöründedir. İlk iPhone denemesinde gerçek parlaklık doğrulandı. 5.1 ile kaydırma kontrolü güncellendi.
 
 ## Ürün yol haritası
 Kişisel rekorlar oyun, kural ve giriş türüne göre ayrılır. Zen süresiz ve kayıpsız pratik sunar. Sonsuz mod giderek zorlaşır. Günlük mücadelede aynı gün ve sürüm için ortak tohum kullanılır. Daily Fusion iki doğrulanmış mekaniği tek rotada birleştirir. En az iki oyun tamamlanana dek Fusion açılmaz. İzin ve erişilebilirlik alternatifleri günlük oyunlarda da geçerlidir.
@@ -24,3 +24,6 @@ Yeni konuşmada önce STATUS.md, ardından bu dosya, GAME_MODES.md ve DESIGN.md 
 14 Aralık 2026 itibarıyla kullanıcı iPhone denemelerini GitHub Actions üzerinden dahili TestFlight ile yapmayı seçti. İmzalı uygulama için ayrı FLOW kimliği gerekir. Yerel Expo Go isteğe bağlıdır. Bu karar App Store dağıtımı veya web sürümünün güncellenmesi için izin içermez.
 
 iOS uygulama adı Flowy. GitHub deposu ve proje kod adı FLOW, iOS Bundle ID com.canart99.flow olarak korunur.
+
+## Giriş kararı · 003
+Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.

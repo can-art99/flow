@@ -8,7 +8,7 @@
 - İlk hedef %67 ve süresiz. İkincisi %31. Sonrasında farklı uzaklıklar gelir. Dördüncü isabetten itibaren kristaller radyal olarak süzülür. Açı, dar ekranda kristal ve süre halkasını görünür tutacak şekilde seçilir.
 - **Oyna** üç canla başlar. Ardışık isabetler 10, 20, 30, 40, sonra 50 puan getirir. Süre dolunca bir can gider ve seri sıfırlanır. Tolerans ±8,4 puandan ±4,5 puana, süre 3 saniyeye kadar düşer. Üç hata turu bitirir.
 - **Zen** yalnızca toplanan kristalleri sayar. Süre ve can kaybı yoktur. Rekoru etkilemez.
-- Native 0.2.0 testinde kullanıcı gerçek parlaklığı seçerse dikey sürükleme ekran parlaklığını %20–65 arasında ayarlar. Fizik çekirdeğine okunan değer bu aralıkta normalize edilerek verilir. İlk %67 oyun hedefi yaklaşık %50 ekran parlaklığına karşılık gelir. Mola ve çıkışta önceki seviye geri yüklenmeye çalışılır. Kesinti veya geçersiz veride oyun durur. Cihaz denemesi bekleniyor.
+- Native 0.2.1 testinde kullanıcı gerçek parlaklığı seçerse dikey sürükleme ekran parlaklığını %20–65 arasında ayarlar. Fizik çekirdeğine okunan değer bu aralıkta normalize edilerek verilir. İlk %67 oyun hedefi yaklaşık %50 ekran parlaklığına karşılık gelir. Mola ve çıkışta önceki seviye geri yüklenmeye çalışılır. Kesinti veya geçersiz veride oyun durur. Alt çubuğa dokunabilir veya yatay sürükleyebilirsin. Sağ artırır, sol azaltır. Gerçek modda düğme komutu, halka cihaz verisini izler.
 
 ## Sonraki dört prototip
 Aşağıdaki kurallar tasarım önerileridir. Ana ekrandaki sahneler yalnızca görsel önizlemedir. Hiçbiri sensör veya mikrofon açmaz.
@@ -41,5 +41,7 @@ Mikrofon yalnızca oyuncu seçerse ve izin verirse açılır. Önce sessiz ortam
 ## Ortak sistemler
 LUMEN'de sonsuz oyun, Zen ve yerel rekor deneniyor. Günlük mücadele ve Daily Fusion sonraki sürümlere ayrıldı. İlk Fusion adayı GRAVITY ile ışık halkasının konumunu, LUMEN ile yarıçapını yönetmek. İki mekaniğin birlikte rahatça oynanabildiği doğrulanmadan açılmayacak.
 
-## İlk TestFlight denemesi
+## TestFlight 5.1 denemesi
 Kapsam LUMEN ile sınırlı. Zen modunda gerçek parlaklık açıldıktan sonra ilk kaydırmaya kadar cihaz ayarının korunmasını, %20–65 bandını ve mola ile arka planda geri yüklemeyi doğrula. Oyna modunda seri ve rekoru test et. Oyun kuralları bu aşamada değişmedi.
+
+Çubuğu çapraz sürükle ve hızlı yön değiştir. Parmak hareketinin dikey bileşeni çubuğu ters çevirmemeli. Zen ve normal turda hizalama, isabet ve seri seslerini kontrol et.

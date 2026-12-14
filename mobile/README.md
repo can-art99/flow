@@ -9,7 +9,7 @@ Bu test, FLOW'un gerçek ekran parlaklığı ile çalışan girişini denemek i�
 2. Bilgisayara [Node.js LTS](https://nodejs.org/) kur. [Test dalının ZIP dosyasını](https://github.com/can-art99/flow/archive/refs/heads/test/native-lumen.zip) indir. Arşivin **tamamını** kısa bir yola çıkar. mobile klasörü üst dizindeki src dosyalarını da kullanır.
 3. Ana klasörde **FLOW-iPhone.cmd** dosyasını aç. İlk çalıştırma bağımlılıkları kurar. Açılan Expo oturum sayfasında telefondaki hesapla giriş yap. Şifre, token veya QR kodunu başkalarıyla paylaşma.
 4. Telefonla bilgisayarı aynı güvenilir Wi-Fi ağına bağla. Bilgisayar ekranındaki QR kodunu iPhone'un Kamera uygulamasıyla okut. Expo Go'da aç ve sorulursa yerel ağ erişimine izin ver. Test boyunca bilgisayardaki pencere açık kalsın. Bittiğinde Ctrl+C ile durdur.
-5. LUMEN ekranında **Gerçek ekran parlaklığı** anahtarını aç, önce **Zen** seç. Oyun alanında parmağını yukarı kaydırarak ekranı aydınlat, aşağı kaydırarak kıs. İlk hedef yaklaşık %50 cihaz parlaklığıdır. Halkanın kenarını kristalde yaklaşık yarım saniye tut.
+5. LUMEN ekranında **Gerçek ekran parlaklığı** anahtarını aç, önce **Zen** seç. Çubuğu sağa sola sürükle. Oyun alanında parmağını yukarı kaydırarak ekranı aydınlat, aşağı kaydırarak kıs. İlk hedef yaklaşık %50 cihaz parlaklığıdır. Halkanın kenarını kristalde yaklaşık yarım saniye tut.
 
 ## Elle başlatma
 Windows, macOS veya Linux üzerinde proje ana dizininden çalıştır. Windows PowerShell betik engeli varsa npm.cmd ve npx.cmd kullanılabilir.
@@ -33,3 +33,6 @@ Uygulama bağlanmazsa önce aynı Expo hesabını, aynı yerel ağı, Expo Go s�
 Node 24 ile ana dizinde `node --test`, ardından `node build.mjs`. mobile altında `npm ci`, `npm run check`, `npm run bundle` kullan. Son komut iki platform için Metro/Hermes çıktısı üretir. Bu çıktı IPA veya APK değildir. İmzalama ve mağaza işlemleri bu aşamanın dışında.
 
 [Expo Go](https://expo.dev/go) · [Ekran parlaklığı](https://docs.expo.dev/versions/latest/sdk/brightness/) · [Skia](https://docs.expo.dev/versions/latest/sdk/skia/)
+
+## Menü ve efektler
+Dahil edilen çizimler scripts/menu-art.py ile web kodundan üretildi. Yenileme için Chromium, Playwright ve fontTools gerekir. Sesler npm ci ile otomatik üretilir. Yazı tipi lisansı [OFL](../assets/OFL.txt).

@@ -6,9 +6,9 @@ Telefonun fiziksel özellikleriyle kontrol edilen kısa oyunlar. İlk inceleme s
 ## iPhone için öncelikli test yolu
 [FLOW TestFlight kurulumu](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions/workflows/flow-ios.yml)
 
-Bu dalda iOS testleri için TestFlight seçildi. Apple uygulama kaydı ve imzalama ayarları gerekir. Aşağıdaki Expo Go seçeneği yerel geliştirme için korunuyor.
+Bu dalda iOS testleri için TestFlight seçildi. 5.1 dahili test grubunda aktif. Aşağıdaki Expo Go seçeneği yerel geliştirme için korunuyor.
 
-## Native iPhone ve Android testi · 0.2.0
+## Native iPhone ve Android testi · 0.2.1
 [Expo Go ile başlat](mobile/README.md) · [Test dalını ZIP olarak indir](https://github.com/can-art99/flow/archive/refs/heads/test/native-lumen.zip)
 
 Windows için ZIP klasörünü çıkarıp FLOW-iPhone.cmd dosyasını çalıştır. Native LUMEN denemesi gerçek parlaklığı destekler. Web sürümüyle fizik motoru ve oyun kuralları ortaktır. Native kaynaklar bu test dalındadır. GitHub Pages main dalındaki önceki web sürümünü sunmaya devam eder.

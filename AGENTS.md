@@ -15,3 +15,5 @@
 10. TestFlight için mobile/TESTFLIGHT.md dosyasını izle. Sadece test/native-lumen dalında işlem yap. mobile/ios-request.txt değişimi GitHub Actions çalıştırır. check ile imzasız doğrula. testflight-N yalnızca kullanıcı tarafından istenen dahili test için kullanılabilir. Gerçek Bundle ID değişirse mobile/app.json ile mobile/scripts/testflight.sh içindeki kontrolü birlikte güncelle. Özel anahtar, imzalama dosyası veya erişim bilgilerini kaydetme. TestFlight yüklemesini ve Apple işlem sonucunu ayrı doğrula.
 
 11. Çubuk konumunu cihazın geri okumasıyla sürükleme sırasında değiştirme. Komutu gerçek sensör verisi olarak puanlama. Yatay ve dikey kontrolü ayrı sınayıp gecikmeli sürücü testini koru. mobile/scripts/sounds.mjs, npm ci sırasında WAV dosyalarını oluşturur. Oynatma için mikrofon veya arka plan izni ekleme.
+
+12. Mobil test döngüsünde sürümü 0.2.1 olarak sabit tut. Yalnızca build numarası Actions ile artsın. Logoları tek başına dağıtma. Sonraki yüklemeyi kullanıcıyla kararlaştırılan LUMEN değişikliğiyle birleştir.

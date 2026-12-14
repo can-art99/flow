@@ -45,3 +45,6 @@ LUMEN'de sonsuz oyun, Zen ve yerel rekor deneniyor. Günlük mücadele ve Daily 
 Kapsam LUMEN ile sınırlı. Zen modunda gerçek parlaklık açıldıktan sonra ilk kaydırmaya kadar cihaz ayarının korunmasını, %20–65 bandını ve mola ile arka planda geri yüklemeyi doğrula. Oyna modunda seri ve rekoru test et. Oyun kuralları bu aşamada değişmedi.
 
 Çubuğu çapraz sürükle ve hızlı yön değiştir. Parmak hareketinin dikey bileşeni çubuğu ters çevirmemeli. Zen ve normal turda hizalama, isabet ve seri seslerini kontrol et.
+
+## LUMEN önerisi · Işık izi (henüz uygulanmadı)
+İlk üç kristal mevcut sabit hedeflerle öğretir. Ardından her üçüncü kristal ilk temasta 1,2 saniyelik ışıklı bir iz açar. İz önce dışarı kıvrılır, sonra içeri döner. Oyuncu parlaklığı değiştirerek halkanın kenarını hareketli uçla eşler. Sürenin en az %75’ini hedefte geçirmek yeterlidir. Kısa kopuşlarda ilerleme silinmez. Zen modunda cezasız tekrar edilir. Gerçek parlaklık %20–65 sınırında kalır. Önce kullanıcıyla değerlendir.

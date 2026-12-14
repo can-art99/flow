@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 0.2.1 · Sıradaki build · 14 Aralık 2026
+- Mobil uygulama simgesi, menü amblemi ve beş mod simgesi yenilendi. TestFlight yüklemesi LUMEN revizyonu ile birleştirilecek. Mevcut oynanış ve web sürümü değişmedi.
+
 ## 0.2.1 (5.1) · 14 Aralık 2026 · Dahili TestFlight
 - Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.
 - Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir.

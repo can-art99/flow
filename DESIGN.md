@@ -16,9 +16,9 @@ Sürüm 0.1.0. Tasarım değerlendirmesi için ilk aday.
 İlk cihaz testi için prizma ve renk tayfı Skia ile çizilir. Gerçek parlaklık anahtarı varsayılan olarak kapalıdır. Oyun alanında dikey sürükleme yapılır. Seviye ve hedef aynı ölçekte gösterilir. Web kontrolü yatay kalır. Alt kontrol 64 birim yüksekliğinde yatay dokunma alanı ve 28 birimlik düğme kullanır.
 
 ## TestFlight uygulama simgesi
-İlk cihaz testinin simgesi LUMEN sahnesindeki özgün ışık prizmasından üretildi. mobile/flow-icon.png, opak 1024 × 1024 RGB kaynaktır. Nihai marka seçimi bekliyor.
+İlk cihaz testinin simgesi LUMEN sahnesindeki özgün ışık prizmasından üretildi. mobile/flow-icon.png, opak 1024 × 1024 RGB kaynaktır. 5.1 sonrası simge, gece moru zemin üstünde yazısız üç şeritli Flow amblemi olarak değişti.
 
 iOS simge etiketi ve native oyun başlığı Flowy olarak seçildi. Web başlığı bu test sırasında değişmez.
 
 ## Flowy menüsü ve sesler
-Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir. Başlıktaki üç çizgi ve mevcut simgeler korunuyor. Yeni logo önerisi henüz onaylanmadı. Kristal sesleri beş kademede yükselir. Hedefe yaklaşma ve isabet farklı cam tınıları kullanır. Sürekli kaydırma sesi yoktur. iPhone sessiz modu gözetilir.
+Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir. Başlık ve beş mod simgesi onaylanan tasarımdan vektörel olarak çizildi. Kaynak mobile/brand.mjs. Menüde Flowy adı korunur. [Sembol seti](previews/Flow-symbols.png). Kristal sesleri beş kademede yükselir. Hedefe yaklaşma ve isabet farklı cam tınıları kullanır. Sürekli kaydırma sesi yoktur. iPhone sessiz modu gözetilir.

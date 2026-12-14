@@ -5,6 +5,7 @@ import {useReducedMotion} from 'react-native-reanimated';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useFonts} from 'expo-font';
 import {SvgXml} from 'react-native-svg';
+import {symbol,modeMark} from './brand.mjs';
 import {icon} from '../src/web/icons';
 
 const ink='#f9f8ff', amber='#ffd59f';
@@ -15,9 +16,9 @@ const modes=[
   ['Polar','MANYETİZMA','Kutupları değiştir, parçacıkları yönlendir.','#85cef9','#1e3147',require('./art/mode3.jpg')],
   ['Echo','SES VE REZONANS','Sesinle yüksel, sessizlikle alçal.','#72e0cc','#173a39',require('./art/mode4.jpg')]
 ];
-const logo='<svg viewBox="0 0 44 34" fill="none" stroke="#faf8ff" stroke-width="4.2" stroke-linecap="round"><path d="M3 13C14 13 13 3 24 3H40M3 22C16 22 15 12 26 12H35M3 31C17 31 17 21 28 21H30"/></svg>';
+
 export const Glyph=memo(function Glyph({name,size=22,color=ink}){
-  return <SvgXml xml={icon(name).replace(/currentColor/g,color)} width={size} height={size}/>;
+  return <SvgXml xml={modeMark(name,color)??icon(name).replace(/currentColor/g,color)} width={size} height={size}/>;
 });
 const tap=({pressed})=>({opacity:pressed ? .68 : 1,transform:[{scale:pressed ? .97 : 1}]});
 function Toggle({label,value,set,disabled}){
@@ -52,7 +53,7 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
   const move=n=>{const next=(n+modes.length)%modes.length;if(next!==index){play('select');select(next)}};
   return <View style={[s.page,{width:w,paddingTop:dense?4:15,paddingBottom:dense?9:19}]}>
     <View style={[s.line,s.inset]}>
-      <SvgXml xml={logo} width={35} height={29}/>
+      <SvgXml xml={symbol} width={41} height={30}/>
       <Text style={[font,s.brand]}>FLOWY</Text>
       <Pressable accessibilityRole="button" accessibilityLabel={sound?'Sesi kapat':'Sesi aç'} onPress={()=>setSound(!sound)} style={p=>[s.circle,tap(p)]}>
         <Glyph name={sound?'sound':'silent'}/>
@@ -94,7 +95,7 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
         accessibilityRole="tab" accessibilityState={{selected:i===index}} style={p=>[s.tab,tap(p)]}>
         <View style={[s.tile,{width:tile,height:tile,backgroundColor:i===index?color:bg,borderRadius:tile*.3}]}>
           {i===index&&<View style={[s.rim,{borderColor:color,borderRadius:tile*.3+4}]}/>}
-          <Glyph name={label} size={tile*.6} color={i===index?'#231d2a':color}/>
+          <Glyph name={label} size={tile*.69} color={i===index?'#231d2a':color}/>
         </View>
         <Text numberOfLines={1} adjustsFontSizeToFit style={[font,{fontSize:Math.min(12,w*.026),color:i===index?color:'#aaa8bf'}]}>{label}</Text>
       </Pressable>)}

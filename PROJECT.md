@@ -27,3 +27,6 @@ iOS uygulama adı Flowy. GitHub deposu ve proje kod adı FLOW, iOS Bundle ID com
 
 ## Giriş kararı · 003
 Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.
+
+## Mobil kimlik · 004
+Yazısız Flow sembolü uygulama simgesidir. Flowy uygulama adı korunur. Mevcut TestFlight döngüsünde sürüm 0.2.1 olarak sabit kalır.

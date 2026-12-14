@@ -8,7 +8,7 @@
 - 4.1'de kullanıcı parlaklığın çalıştığını, alt kontrolün ters gittiğini ve geciktiğini bildirdi. Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.
 - Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir.
 - 15 test geçti. Gecikmeli sahte sürücü ile yön değişimi ve son komut sınandı. iOS ve Android Metro paketleri, iOS arşivi ve üç boyutta tarayıcı menü önizlemesi kontrol edildi. Gerçek cihazda yeni sürümün dokunma gecikmesi, ses, ısı ve mola davranışı bekleniyor.
-- Yeni logo konsepti yalnızca sohbet önizlemesi. Kullanıcı onayı olmadan entegre etme. GRAVITY için önce LUMEN geri bildirimini bekle.
+- 5.1 sonrasında onaylı yazısız Flow amblemi ve beş mod simgesi mobil dala eklendi. [Önizleme](previews/Flow-symbols.png). Mevcut 5.1 paketi değişmedi. Kullanıcı LUMEN revizyonuyla birlikte tek yükleme istedi. Mekanik kararı bekleniyor. GRAVITY için önce LUMEN geri bildirimini bekle.
 
 ## TestFlight · 14 Aralık 2026
 iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Kullanıcının Apple formunda seçtiği Bundle ID `com.canart99.flow`. Uygulama adı Flowy. Üretilen Info.plist içinde bu ad doğrulandı. GitHub Actions, Team ID ve Key ID değerlerinin farklı olduğunu doğruladı. İmzalama ve dahili TestFlight yüklemesi başarılı. Kullanıcının diğer projelerinde değişiklik yok.

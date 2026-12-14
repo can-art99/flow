@@ -41,3 +41,6 @@ Apple build'i işledikten sonra App Store Connect → Flowy → TestFlight altı
 
 ## Başvuru
 [App ID](https://developer.apple.com/help/account/identifiers/register-an-app-id/) · [Uygulama kaydı](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app) · [Apple API](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api) · [Dahili test](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers)
+
+## Sürüm gruplaması
+Aynı sürüm başlığında kalmak için mobile/app.json içindeki expo.version değeri 0.2.1 olarak kalır. GitHub Actions her derlemede CFBundleVersion değerini otomatik artırır. 0.2.0 eski sürüm başlığıdır. Uygulama kimliği değişmez.

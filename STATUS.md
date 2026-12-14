@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+LUMEN ve GRAVITY ara geçişleri mobil tarayıcı boyutunda denendi. Test adresi https://can-art99.github.io/flow/test/?v=strip1 . Fiziksel cihaz testi bekleniyor. Yeni TestFlight yüklemesi yapılmadı.
+
 ## 14 Aralık 2026 · GitHub Pages ön testi
 Ayrı ön test [flow/test/](https://can-art99.github.io/flow/test/) yolunda. Kaynak test/native-lumen f7fd64c. Ana giriş eski LUMEN sürümünde. Tarayıcı uyarlamasında yerel 30 test, ilk bölümün kaydı, Zen, izin reddi, sentetik eğim ve veri kesintisi kontrol edildi. Gerçek iPhone testi bekleniyor.
 13 Aralık 2026 · 0.1.0 · main · İlk değerlendirme

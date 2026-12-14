@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+Ara bölüm sonuç ekranları kaldırıldı. İlerleme üst şeride taşındı. Sonraki bölüm otomatik başlıyor.
+
 ## 14 Aralık 2026 · GitHub Pages ön testi
 Onaylı test dizinine LUMEN Yolculuk, Sonsuz, Zen ve GRAVITY üç bölüm ile Zen eklendi. Kök index.html ve mobil dağıtım aynı kaldı.
 

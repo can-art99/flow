@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Kesintisiz geçiş
+Yolculukta ara bölümler onay beklemeden ilerler. LUMEN parlaklığı, GRAVITY yörünge hareketini korur. Son bölümde özet gösterilir.
+
 ## 14 Aralık 2026 · GitHub Pages ön testi
 Sadece /flow/test/ içinde LUMEN 20 bölüm, sanal parlaklık, yatay alt kontrol ve dikey saha hareketi bulunur. GRAVITY üç bölüm ve Zen sunar. Eğim için Başla ile izin ver, telefonu hafif yatık ve sabit tut. İçeri sola, dışarı sağa eğ. Veri alınamıyorsa dokunmatik kontrol seçilebilir.
 

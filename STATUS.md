@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · Beş mod, 32 bölüm
+Ön test https://can-art99.github.io/flow/test/?v=worlds32 bağlantısında. 33 test geçti. Mobil Chromium boyutlarında seçim, dokunma, mola ve otomatik geçişler kontrol edildi. iOS ve Android paketleri üretildi. Gerçek cihaz doğrulaması ve yeni modların sensörleri bekliyor. TestFlight değişmedi.
+
 ## 14 Aralık 2026 · Kesintisiz geçiş
 LUMEN ve GRAVITY ara geçişleri mobil tarayıcı boyutunda denendi. Test adresi https://can-art99.github.io/flow/test/?v=strip1 . Fiziksel cihaz testi bekleniyor. Yeni TestFlight yüklemesi yapılmadı.
 

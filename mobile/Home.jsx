@@ -5,6 +5,7 @@ import {useReducedMotion} from 'react-native-reanimated';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useFonts} from 'expo-font';
 import {SvgXml} from 'react-native-svg';
+import {progress} from '../src/core/journey';
 import {Universe,summary,monogram,num} from './Journey';
 import {modeMark} from './brand.mjs';
 import {icon} from '../src/web/icons';
@@ -13,9 +14,9 @@ const ink='#f9f8ff', amber='#ffd59f';
 const modes=[
   ['Lumen','IŞIK VE OPTİK','Işık halkasını kristallerle buluştur.',amber,'#493438',require('./art/mode0.jpg')],
   ['Gravity','YER ÇEKİMİ','Yörüngeni değiştir, yıldızları topla.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
-  ['Momentum','İVME VE HAREKET','Küçük hareketlerle hızını ayarla.','#ff978f','#40272f',require('./art/mode2.jpg')],
-  ['Polar','MANYETİZMA','Kutupları değiştir, parçacıkları yönlendir.','#85cef9','#1e3147',require('./art/mode3.jpg')],
-  ['Echo','SES VE REZONANS','Sesinle yüksel, sessizlikle alçal.','#72e0cc','#173a39',require('./art/mode4.jpg')]
+  ['Momentum','İVME VE HAREKET','İtki ver, ışığı parlak yayda durdur.','#ff978f','#40272f',require('./art/mode2.jpg')],
+  ['Polar','MANYETİZMA','Kutup değiştir, açık geçitlerden süzül.','#85cef9','#1e3147',require('./art/mode3.jpg')],
+  ['Echo','SES VE REZONANS','Basılı tutarak yüksel, bırakarak alçal.','#72e0cc','#173a39',require('./art/mode4.jpg')]
 ];
 
 export const Glyph=memo(function Glyph({name,size=22,color=ink}){
@@ -41,7 +42,7 @@ function Artwork({source}){
     <Image source={source} style={s.image} resizeMode="stretch" fadeDuration={0}/>
   </Animated.View>;
 }
-export default function Home({data,levels,tab,setTab,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
+export default function Home({data,levels,tab,setTab,openDraft,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
   const {done,total,complete}=summary(data);
   const index=tab,select=setTab;
   const [open,settings]=useState(false);
@@ -85,10 +86,12 @@ export default function Home({data,levels,tab,setTab,gravity,start,real,setReal,
       <Pressable accessibilityRole="button" onPress={()=>start(true)} style={p=>[s.button,s.dim,tap(p)]}><Text style={[font,s.btnText]}>Zen</Text></Pressable></>:
         index===1?<Pressable accessibilityRole="button" onPress={gravity} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
           <Text style={[font,s.btnText,{color:'#251a39'}]}>Yörünge yolu</Text>
-        </Pressable>:<View style={[s.button,s.dim]}><Text style={s.note}>Yakında  ·  Görsel önizleme</Text></View>}
+        </Pressable>:<Pressable accessibilityRole="button" onPress={()=>openDraft(name.toLowerCase())} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
+          <Text style={[font,s.btnText,{color:'#141323'}]}>Bölümler</Text>
+        </Pressable>}
     </View>
     <View style={{height:dense?45:58,alignItems:'center',justifyContent:'center'}}>
-      {index===1&&<Text style={s.note}>3 bölüm  ·  Eğim veya dokunmatik</Text>}
+      {index>0&&<Text style={s.note}>{progress(data,name.toLowerCase(),3).done} / 3 bölüm  ·  {index===1?'Eğim veya dokunmatik':'Dokunmatik taslak'}</Text>}
       {!index&&<Pressable accessibilityRole="switch" accessibilityState={{checked:real,disabled:!supported}} disabled={!supported}
         onPress={()=>setReal(!real)} style={p=>[s.light,tap(p)]}>
         <Glyph name={real?'sun':'dim'} size={16} color={real?amber:'#b7b5ca'}/>

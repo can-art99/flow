@@ -56,7 +56,9 @@ export function Levels({data,back,launch}){
   const {total,done,next}=summary(data);
   const [pick,set]=useState(next);
   const {width}=useWindowDimensions(),w=Math.min(width-36,426);
-  const row=116;
+  const [space,measure]=useState(360);
+  const row=Math.min(116,Math.max(68,Math.floor((space-8)/4)));
+  const band=row-18;
   const reward=[[10,'Ay ışığı teması'],[20,'Kutup ışığı izi'],[35,'Cam akoru'],[50,'Yıldız tacı']].find(([k])=>total<k);
   return <View style={s.page}>
     <Sky opacity={.38}/>
@@ -67,19 +69,19 @@ export function Levels({data,back,launch}){
     </View>
     <Text style={s.title}>Işık yolculuğu</Text>
     <Text style={s.sub}>{done} / 20 bölüm  ·  {done===20?'Yıldız doğdu':'Yıldızı aydınlat'}</Text>
-    <ScrollView style={{flex:1,width:w,alignSelf:'center'}} contentOffset={{x:0,y:Math.max(0,(Math.floor((next-1)/5)-1)*row)}}
-      showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:12}}>
+    <ScrollView style={{flex:1,width:w,alignSelf:'center'}} onLayout={e=>measure(e.nativeEvent.layout.height)}
+      showsVerticalScrollIndicator contentContainerStyle={{paddingTop:4}}>
       {groups.map((title,i)=>{
-        const coords=[0,1,2,3,4].map(j=>[27+(w-54)*j/4,48-17*Math.sin(j*1.57+i*1.7)]);
+        const coords=[0,1,2,3,4].map(j=>[27+(w-54)*j/4,band/2-Math.max(0,(band-60)/2)*Math.sin(j*1.57+i*1.7)]);
         return <View key={title} style={{height:row}}>
           <Text style={s.group}>{num(i+1)}    {title}</Text>
-          <View style={{height:94}}>
-            <SvgXml width={w} height={94} xml={wrap(defs+'<path d="M'+coords.map(p=>p.join(' ')).join(' L')+'" fill="none" stroke="#8580ab" stroke-dasharray="3 4"/>'+coords.map(([x,y],j)=>(i*5+j<done||i*5+j+1===pick)?'<circle cx="'+x+'" cy="'+y+'" r="29" fill="url(#b)" opacity=".58"/>':'').join(''),w,94)}/>
+          <View style={{height:band}}>
+            <SvgXml width={w} height={band} xml={wrap(defs+'<path d="M'+coords.map(p=>p.join(' ')).join(' L')+'" fill="none" stroke="#8580ab" stroke-dasharray="3 4"/>'+coords.map(([x,y],j)=>(i*5+j<done||i*5+j+1===pick)?'<circle cx="'+x+'" cy="'+y+'" r="29" fill="url(#b)" opacity=".58"/>':'').join(''),w,band)}/>
             {coords.map(([x,y],j)=>{
               const n=i*5+j+1,locked=n>next,active=n===pick;
               return <Pressable key={j} accessibilityRole="button" accessibilityLabel={num(n)+' '+stages[n-1].title} disabled={locked} onPress={()=>set(n)}
-                style={{position:'absolute',left:x-24,top:y-24,width:48,height:62,alignItems:'center',justifyContent:'center'}}>
-                <View style={[s.node,active?s.active:locked?s.locked:null]}><Text style={{fontWeight:'700',fontSize:15,color:active?'#321d24':locked?'#89859e':gold}}>{num(n)}</Text></View>
+                style={{position:'absolute',left:x-24,top:y-band/2,width:48,height:band,alignItems:'center',justifyContent:'center'}}>
+                <View style={[s.node,band<60&&{width:32,height:32},active?s.active:locked?s.locked:null]}><Text style={{fontWeight:'700',fontSize:15,color:active?'#321d24':locked?'#89859e':gold}}>{num(n)}</Text></View>
                 <Text style={{color:gold,fontSize:9,height:14,marginTop:3}}>{'◆'.repeat(awards(data.lumen?.[n-1]))}</Text>
               </Pressable>
             })}
@@ -115,7 +117,7 @@ const s=StyleSheet.create({
   page:{flex:1,backgroundColor:'#0b0b19'},sky:{flex:1,width:'100%',justifyContent:'center',alignItems:'center'},
   title:{color:white,fontSize:28,fontWeight:'700',textAlign:'center',marginVertical:5},
   cap:{letterSpacing:2,color:gold,fontSize:13,fontWeight:'700'},text:{color:white,fontWeight:'600',fontSize:16},
-  group:{color:'#e5e0f6',letterSpacing:1,fontSize:14,fontWeight:'600',marginLeft:5},
+  group:{color:'#e5e0f6',letterSpacing:1,fontSize:13,lineHeight:18,fontWeight:'600',marginLeft:5},
   sub:{fontSize:13,textAlign:'center',color:dim},top:{paddingHorizontal:20,flexDirection:'row',alignItems:'center',justifyContent:'space-between',height:56},
   back:{minWidth:44,minHeight:44,justifyContent:'center'},node:{width:39,height:39,borderRadius:20,borderWidth:1,borderColor:gold,backgroundColor:'#392837',alignItems:'center',justifyContent:'center'},
   active:{backgroundColor:gold,borderColor:white,borderWidth:2},locked:{backgroundColor:'#191828',borderColor:'#393750'},

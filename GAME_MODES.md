@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · Beş mod, 32 bölüm
+MOMENTUM tek dokunuşla açısal hız kazanır, sürtünmeyle yavaşlar. Küreyi daralan hedef yaylarında durdur. POLAR dokununca üst ve alt çekim noktalarını değiştirir. Üç, dört ve altı geçidi aş. ECHO basılı tutunca yükselir, bırakınca alçalır. Üç, dört ve altı geçitten süzül. Kaçırılan geçit tekrarlanır. Tamamlama, en az %65 merkez isabeti ve hatasız oyun ayrı kazanımlardır. Bu üç taslak mikrofon veya hareket sensörü kullanmaz.
+
 ## 14 Aralık 2026 · Kesintisiz geçiş
 Yolculukta ara bölümler onay beklemeden ilerler. LUMEN parlaklığı, GRAVITY yörünge hareketini korur. Son bölümde özet gösterilir.
 

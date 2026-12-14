@@ -1,3 +1,5 @@
+import SketchGame from './SketchGame';
+import {sketches} from '../src/modes/sketches';
 import ProgressStrip from './ProgressStrip';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
@@ -44,7 +46,7 @@ function Game(){
     Storage.multiGet([journeyKey]).then(([[,raw]])=>{
       if(!active)return;
       const saved=JSON.parse(raw??'{}');
-      if(!saved||typeof saved!=='object'||Array.isArray(saved)||['lumen','gravity'].some(k=>k in saved&&!Array.isArray(saved[k])))throw Error();
+      if(!saved||typeof saved!=='object'||Array.isArray(saved)||['lumen','gravity',...Object.keys(sketches)].some(k=>k in saved&&!Array.isArray(saved[k])))throw Error();
       setData(saved);ready(true);
     }).catch(()=>{if(active)issue('Kayıt okunamadı. Yolculuk için yeniden başlat.')})
       .finally(()=>{if(active)setPhase('home')});
@@ -62,6 +64,7 @@ function Game(){
     pending.current=pending.current.then(()=>Storage.setItem(journeyKey,JSON.stringify(updated)))
       .then(()=>issue('')).catch(()=>issue('İlerleme yalnızca bu oturumda saklandı.'));
   }
+  const saveSketch=useCallback(g=>persist(complete(data,g.mode,sketches[g.mode].length,g.n,g.mask)),[data]);
   const saveOrbit=useCallback(g=>persist(complete(data,'gravity',3,g.n,g.mask)),[data]);
   const [real,setReal]=useState(false);
   const [best,setBest]=useState(0);
@@ -224,12 +227,16 @@ function Game(){
     {!!note&&<Text style={s.warn}>{note}</Text>}
   </SafeAreaView>;
   const hint=!view?.ready?'Halkayı kristale doğru kaydır':instruction(g).replaceAll('→','↑').replaceAll('←','↓');
+  if(Object.keys(sketches).includes(phase))return <SafeAreaView style={s.page}>
+    <SketchGame mode={phase} data={data} save={saveSketch} home={home} play={play} haptic={haptic}/>
+    {!!note&&<Text style={s.warn}>{note}</Text>}
+  </SafeAreaView>;
   if(phase==='gravity')return <SafeAreaView style={s.page}>
     <GravityGame data={data} save={saveOrbit} home={home} play={play} haptic={haptic}/>
     {!!note&&<Text style={s.warn}>{note}</Text>}
   </SafeAreaView>;
   if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
-    <Home {...{data,levels,tab,setTab,gravity:()=>{if(loaded)setPhase('gravity')},start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
+    <Home {...{data,levels,tab,setTab,openDraft:mode=>{if(loaded)setPhase(mode)},gravity:()=>{if(loaded)setPhase('gravity')},start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
     {note?<Text style={s.warn}>{note}</Text>:null}
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>

@@ -16,4 +16,4 @@
 
 11. Çubuk konumunu cihazın geri okumasıyla sürükleme sırasında değiştirme. Komutu gerçek sensör verisi olarak puanlama. Yatay ve dikey kontrolü ayrı sınayıp gecikmeli sürücü testini koru. mobile/scripts/sounds.mjs, npm ci sırasında WAV dosyalarını oluşturur. Oynatma için mikrofon veya arka plan izni ekleme.
 
-12. Mobil test döngüsünde sürümü 0.2.1 olarak sabit tut. Yalnızca build numarası Actions ile artsın. Logoları tek başına dağıtma. Sonraki yüklemeyi kullanıcıyla kararlaştırılan LUMEN değişikliğiyle birleştir.
+12. Mobil test döngüsünde sürümü 0.2.1 olarak sabit tut. Yalnızca build numarası Actions ile artsın. Mobil görevler src/modes/lumenTrials.js içinde. Web girişini değiştirmeden tests/trials.test.js ile görev sırasını, Zen ve gecikmeli örneklemeyi doğrula.

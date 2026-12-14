@@ -22,3 +22,9 @@ iOS simge etiketi ve native oyun başlığı Flowy olarak seçildi. Web başlı�
 
 ## Flowy menüsü ve sesler
 Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir. Başlık ve beş mod simgesi onaylanan tasarımdan vektörel olarak çizildi. Kaynak mobile/brand.mjs. Menüde Flowy adı korunur. [Sembol seti](previews/Flow-symbols.png). Kristal sesleri beş kademede yükselir. Hedefe yaklaşma ve isabet farklı cam tınıları kullanır. Sürekli kaydırma sesi yoktur. iPhone sessiz modu gözetilir.
+
+## LUMEN görev işaretleri · 6.1
+Işık İzi mavi noktalar, Rezonans mor daralan halka ve üç vuruş noktası, Kırılma kehribar kristal dizisi kullanır. Sıradaki hedef parlaktır. Ses kapalıyken görev adı, görsel ve yönlendirme metni kalır.
+
+## Mağaza ve ses çalışması
+TR ve en-US başlıklı 1320 × 2868 iPhone taslakları koddan üretilmiştir. Türkçe arayüzü yayından önce cihazla karşılaştır. 16 saniyelik ses denemesinde iz boyunca kayan tını, üç rezonans darbesi ve kırılmada katmanlı cam akoru bulunur. Uygulamaya eklenmedi.

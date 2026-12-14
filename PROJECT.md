@@ -30,3 +30,6 @@ Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dik
 
 ## Mobil kimlik · 004
 Yazısız Flow sembolü uygulama simgesidir. Flowy uygulama adı korunur. Mevcut TestFlight döngüsünde sürüm 0.2.1 olarak sabit kalır.
+
+## Mobil LUMEN · 005
+LUMEN içindeki görevler kademeli açılır. Ortak fizik motorunda mevcut Lumen sınıfını genişleten LumenTrials yalnızca mobil uygulamada etkin. Ayrı oyun modlarına geçiş kullanıcı değerlendirmesine bağlı.

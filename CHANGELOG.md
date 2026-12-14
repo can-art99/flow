@@ -1,7 +1,10 @@
 # FLOW · Sürüm geçmişi
 
-## 0.2.1 · Sıradaki build · 14 Aralık 2026
-- Mobil uygulama simgesi, menü amblemi ve beş mod simgesi yenilendi. TestFlight yüklemesi LUMEN revizyonu ile birleştirilecek. Mevcut oynanış ve web sürümü değişmedi.
+## 0.2.1 · Build 6.1 · 14 Aralık 2026
+- Mobil uygulama simgesi, menü amblemi ve beş mod simgesi yenilendi. Işık İzi, Rezonans ve Kırılma görevleriyle birlikte mobil pakete eklendi. Web sürümü değişmedi.
+- 6 görev testi eklendi. Yükleme sonrası dahili test durumu ve grup ataması da kontrol ediliyor.
+
+- App Store Connect 1.0 için TR ve en-US metin taslakları kaydedildi. Yayın işlemi yapılmadı.
 
 ## 0.2.1 (5.1) · 14 Aralık 2026 · Dahili TestFlight
 - Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.

@@ -46,5 +46,14 @@ Kapsam LUMEN ile sınırlı. Zen modunda gerçek parlaklık açıldıktan sonra 
 
 Çubuğu çapraz sürükle ve hızlı yön değiştir. Parmak hareketinin dikey bileşeni çubuğu ters çevirmemeli. Zen ve normal turda hizalama, isabet ve seri seslerini kontrol et.
 
-## LUMEN önerisi · Işık izi (henüz uygulanmadı)
-İlk üç kristal mevcut sabit hedeflerle öğretir. Ardından her üçüncü kristal ilk temasta 1,2 saniyelik ışıklı bir iz açar. İz önce dışarı kıvrılır, sonra içeri döner. Oyuncu parlaklığı değiştirerek halkanın kenarını hareketli uçla eşler. Sürenin en az %75’ini hedefte geçirmek yeterlidir. Kısa kopuşlarda ilerleme silinmez. Zen modunda cezasız tekrar edilir. Gerçek parlaklık %20–65 sınırında kalır. Önce kullanıcıyla değerlendir.
+## Mobil LUMEN · 0.2.1 (6.1)
+
+İlk üç kristal sabit hedefleri öğretir. Yeni görevleri açmak için tur içinde başarılı olmak gerekir. Hata görevi atlatmaz. Zen modunda süre baskısı ve can kaybı yoktur. Gerçek parlaklık komutları %20–65 aralığında kalır.
+
+| Görev | İlk karşılaşma | Kural |
+| --- | --- | --- |
+| Işık İzi | 4. | İlk teması 0,22 sn koru. Noktalı yolun ucunu izleyerek gidiş ve dönüşün toplam süresinin %75’inde halkayı hedefte tut. Normal turda 2 sn ile başlar, en az 1,8 sn sürer. Zen’de 2,2 sn. |
+| Rezonans | 6. | İlk hedefte 0,22 sn bekle. Çember kapandıkça iki seviye arasında geçiş yap. Üç vuruş gerekir. Son 240 ms içinde en az 100 ms eşleş. Kaçan vuruş aynı seviyede yinelenir. |
+| Kırılma | 8. | Üç kristalden parlak olanı 0,32 sn doldur. Dolu olanlar tamamlanmıştır. Hedef değişince sıradakine git. Üçü birlikte bir görev puanı verir. |
+
+5. görev klasik, 7. görev yeniden Işık İzi. 8. görevden itibaren Kırılma, Işık İzi, Rezonans ve klasik hedefler döngüye girer. İlk geçişte normal modda iz için 10 sn, ritim ve sıralama için 13 sn verilir. Görevler ilerledikçe toplam süre en fazla 3 sn kısalır. Tur süresi tükenen görev bir can götürür. Başarı puanı 10–50 ve seri kuralı korunur.

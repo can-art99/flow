@@ -44,3 +44,5 @@ Apple build'i işledikten sonra App Store Connect → Flowy → TestFlight altı
 
 ## Sürüm gruplaması
 Aynı sürüm başlığında kalmak için mobile/app.json içindeki expo.version değeri 0.2.1 olarak kalır. GitHub Actions her derlemede CFBundleVersion değerini otomatik artırır. 0.2.0 eski sürüm başlığıdır. Uygulama kimliği değişmez.
+
+6.1 ile işlem sonucu, dahili test durumu ve grup ataması ayrı sorgulanır. Kontrol yalnızca okur. Bir doğrulama uyarısında tekrar yüklemeden önce App Store Connect üzerinde aynı build numarasını kontrol et.

@@ -1,5 +1,15 @@
 # FLOW · Durum
-14 Aralık 2026 · 0.2.1 (5.1) · test/native-lumen · Dahili TestFlight aktif
+14 Aralık 2026 · 0.2.1 (6.1) · test/native-lumen
+
+## LUMEN 6.1
+[GitHub Actions](https://github.com/can-art99/flow/actions/runs/49216677379) · [Görevler](GAME_MODES.md) · [Simgeler](previews/Flow-symbols.png)
+
+- [Apple kontrolü](https://github.com/can-art99/flow/actions/runs/49219805179) VALID, INTERNAL_ONLY. MISSING_EXPORT_COMPLIANCE nedeniyle grup bağlantısı bekliyor. Hesap sahibi 6.1 için beyanı tamamladıktan sonra otomatik grup atamasını kontrol et.
+- App Store 1.0 taslağına Türkçe Flowy ve İngilizce Flowy: Light & Rhythm için alt başlık, tanıtım metni, açıklama ve anahtar kelimeler kaydedilip doğrulandı. Görseller yüklenmedi. İncelemeye gönderilmedi. Destek, gizlilik ve iletişim bilgileri yayın öncesi kontrol edilmeli.
+- 16 saniyelik ses ve ışık denemesi ayrı konsepttir. 6.1 mevcut sesleri kullanır.
+- Yazısız Flow simgesi, beş mod simgesi ve üç LUMEN görevi aynı pakette. Web sürümü değişmedi. Diğer oyunlar önizleme aşamasında.
+- 21 test geçti. iOS ve Android Metro paketlendi. 40 farklı başlangıç değeriyle Oyna ve Zen için toplam 80 otomatik izleme denemesi yapıldı. Gecikmeli sanal sürücüyle her denemede üç görev de tamamlandı. Fiziksel iPhone’da kullanıcı denemesi bekleniyor.
+- Önce Zen modunda 4, 6 ve 8. görevi dene. Özellikle iz dönüşünü, vuruş zamanlamasını ve sıradaki kristalin anlaşılırlığını değerlendir. Sonra Oyna modunda can, zaman ve seri dengesini dene. GRAVITY için kullanıcı değerlendirmesini bekle.
 
 ## LUMEN 5.1
 [Derleme ve yükleme](https://github.com/can-art99/flow/actions/runs/49172707796) · [Apple durum kontrolü](https://github.com/can-art99/flow/actions/runs/49215517540)
@@ -8,7 +18,6 @@
 - 4.1'de kullanıcı parlaklığın çalıştığını, alt kontrolün ters gittiğini ve geciktiğini bildirdi. Alt çubukta yatay sürükleme ve dokunarak konum seçimi eklendi. Sahnedeki dikey kontrol korunuyor. Düğme parmağı izlerken gerçek modda halka ve puanlama cihazdan okunan parlaklığa bağlı kalıyor.
 - Beş modun yer aldığı Flowy ana ekranı, Oyna ve Zen, isteğe bağlı gerçek parlaklık anahtarı, ses ve titreşim ayarları ve on özgün ses eklendi. Yalnızca LUMEN oynanabilir.
 - 15 test geçti. Gecikmeli sahte sürücü ile yön değişimi ve son komut sınandı. iOS ve Android Metro paketleri, iOS arşivi ve üç boyutta tarayıcı menü önizlemesi kontrol edildi. Gerçek cihazda yeni sürümün dokunma gecikmesi, ses, ısı ve mola davranışı bekleniyor.
-- 5.1 sonrasında onaylı yazısız Flow amblemi ve beş mod simgesi mobil dala eklendi. [Önizleme](previews/Flow-symbols.png). Mevcut 5.1 paketi değişmedi. Kullanıcı LUMEN revizyonuyla birlikte tek yükleme istedi. Mekanik kararı bekleniyor. GRAVITY için önce LUMEN geri bildirimini bekle.
 
 ## TestFlight · 14 Aralık 2026
 iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzalama](mobile/TESTFLIGHT.md) · [GitHub Actions](https://github.com/can-art99/flow/actions). Kullanıcının Apple formunda seçtiği Bundle ID `com.canart99.flow`. Uygulama adı Flowy. Üretilen Info.plist içinde bu ad doğrulandı. GitHub Actions, Team ID ve Key ID değerlerinin farklı olduğunu doğruladı. İmzalama ve dahili TestFlight yüklemesi başarılı. Kullanıcının diğer projelerinde değişiklik yok.
@@ -24,7 +33,7 @@ iPhone testleri için tercih edilen yöntem dahili TestFlight. [Kurulum ve imzal
 
 React Native, Skia, Expo Go SDK 58 ile LUMEN normal ve Zen denemeleri oluşturuldu. Kaydırma ile gerçek cihaz parlaklığı veya sanal giriş seçilebilir. Başlangıç parlaklığının geri yüklenmesi, isabet titreşimi ve ayrı yerel rekorlar eklendi. 5.1 mod seçim ekranıyla açılır.
 
-Node ile 15 test geçti. Cihaz katmanı sahte sürücüyle sınandı. iOS ve Android Metro paketleri üretildi. Windows başlatıcısı Windows üzerinde, Expo Go ise fiziksel cihazda henüz denenmedi.
+Node ile 21 test geçti. Cihaz katmanı sahte sürücüyle sınandı. iOS ve Android Metro paketleri üretildi. Windows başlatıcısı Windows üzerinde, Expo Go ise fiziksel cihazda henüz denenmedi.
 
 **Sıradaki karar** Kullanıcıyla LUMEN tasarımını ve oyun hissini değerlendir. Bu noktada dur. Diğer dört mod menüde hareketli birer önizlemedir.
 
@@ -38,7 +47,7 @@ Node ile 15 test geçti. Cihaz katmanı sahte sürücüyle sınandı. iOS ve And
 [FLOW LUMEN web testi](https://can-art99.github.io/flow/) · GitHub Pages kaynağı main dalının kök dizini. Daha önce README görünüyordu. Kök index.html dosyası, test edilen dist/index.html ile birebir aynı. gh-pages dalında da test kopyası var ancak Pages onu kullanmıyor. Kaynak koddan yeni test sürümüne geçiş ayrı bir karardır.
 
 ## Doğrulama
-Node 24 ile node --test ve node build.mjs başarılı. Altı çekirdek ve dokuz mobil test geçiyor. Kapsamda sensör yokluğu, kalibrasyon, veri zaman aşımı, abonelik kapatma, eşdeğer fizik adımları, seri, sınırlar, kaybetme ve Zen var. Sensör testleri sahte sürücüyle yürütüldü.
+Node 24 ile node --test ve node build.mjs başarılı. Altı çekirdek, altı görev ve dokuz mobil test geçiyor. Kapsamda sensör yokluğu, kalibrasyon, veri zaman aşımı, abonelik kapatma, eşdeğer fizik adımları, seri, sınırlar, kaybetme ve Zen var. Sensör testleri sahte sürücüyle yürütüldü.
 
 Chrome masaüstünde normal oyunda ilk iki kristalin 10 ve toplam 30 puan getirmesi, mola ve devam, yeni açılışta rekorun korunması gözlendi. Zen açıldı. 390 × 844 ve 320 × 568 tarayıcı alanlarında dikey ana ekran ve oyun görüntüsü incelendi.
 

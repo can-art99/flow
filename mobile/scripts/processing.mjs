@@ -25,10 +25,23 @@ async function check(){
   for(let attempt=0;attempt<24;attempt++){
     const builds=await get('builds',{'filter[app]':app.id,'filter[version]':version,
       'fields[builds]':'version,processingState,buildAudienceType'});
-    const build=builds.find(b=>b.attributes.version===version)?.attributes;
+    const record=builds.find(b=>b.attributes.version===version);
+    const build=record?.attributes;
     if(build?.processingState==='VALID'){
       console.log('Apple processing complete for Flowy build '+version);
       if(build.buildAudienceType==='INTERNAL_ONLY')console.log('Internal-only audience confirmed.');
+      const detail=await get('builds/'+record.id+'/buildBetaDetail',{'fields[buildBetaDetails]':'internalBuildState'});
+      const state=detail?.attributes?.internalBuildState;
+      if(/^[A-Z_]+$/.test(state))console.log('Internal test status: '+state);
+      const groups=await get('apps/'+app.id+'/betaGroups',{'fields[betaGroups]':'isInternalGroup',limit:'100'});
+      for(const group of groups.filter(g=>g.attributes.isInternalGroup)){
+        const ids=await get('betaGroups/'+group.id+'/relationships/builds',{limit:'100'});
+        if(ids.some(item=>item.id===record.id)){
+          console.log('Internal group assignment confirmed.');
+          return;
+        }
+      }
+      console.log('::warning::Internal group assignment not confirmed.');
       return;
     }
     if(['FAILED','INVALID'].includes(build?.processingState)){

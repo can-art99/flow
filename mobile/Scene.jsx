@@ -43,11 +43,40 @@ function arc(radius) {
   return `M ${195-radius} 319 A ${radius} ${radius} 0 0 1 ${195+radius} 319`;
 }
 const guides=Array.from({length:6},(_,i)=><Path key={i} path={arc(80+42.2*i)} style="stroke" strokeWidth={1} color="#faf0ff18"/>);
+function TrialGuide({g,color,x,y}){
+  if(g.trial==='trace'){
+    const u=g.elapsed/g.duration;
+    return <Group>{Array.from({length:21},(_,i)=>{
+      const v=i/20, a=g.sign*(.33-.72*v);
+      const r=80+211*(g.base+g.sign*.24*Math.sin(v*Math.PI)**2);
+      return <Circle key={i} cx={195+r*Math.sin(a)} cy={319-r*Math.cos(a)}
+        r={i===20?5:2.4} color={v<u?color:color+'77'}/>;
+    })}</Group>;
+  }
+  if(g.trial==='pulse'){
+    return <Group>
+      <Circle cx={x} cy={y} r={29+35*(1-g.beat)} style="stroke" strokeWidth={2}
+        color={g.beat>.78?'#ffffff':color+'99'}/>
+      {[0,1,2].map(i=><Circle key={i} cx={175+20*i} cy={30} r={5} color={i<g.part?color:'#ffffff38'}/>)}
+      <Path path={arc(80+211*(1-g.target))} style="stroke" strokeWidth={2} color={color+'44'}/>
+    </Group>;
+  }
+  if(g.trial==='split')return <Group>{g.nodes.map(({value,angle},i)=>{
+    if(i===g.part)return null;
+    const r=80+211*value, px=195+r*Math.sin(angle), py=319-r*Math.cos(angle);
+    return <Group key={i}>
+      <Path path={`M${px} ${py-15} l11 15 -11 15 -11 -15Z`} color={i<g.part?color:color+'99'}
+        style={i<g.part?'fill':'stroke'} strokeWidth={2}/>
+      {Array.from({length:i+1},(_,j)=><Circle key={j} cx={px+8*(j-i/2)} cy={py+24} r={2.5} color={color}/>)}
+    </Group>;
+  })}</Group>;
+  return null;
+}
 function Field({g}) {
   const t=80+211*g.target,r=80+211*g.wave.x;
   const dx=Math.sin(g.angle),dy=-Math.cos(g.angle);
   const x=195+t*dx,y=319+t*dy;
-  const color=colors[g.hits%5];
+  const color=({trace:'#86e8ff',pulse:'#d7afff',split:'#ffb493'})[g.trial]??colors[g.hits%5];
   return <Group>
     {guides}
     <Path path={arc(t)} color={color+'59'} style="stroke" strokeWidth={1.2}/>
@@ -57,6 +86,7 @@ function Field({g}) {
     <Path path={arc(r)} style="stroke" strokeWidth={9} color="#ffbf9829"/>
     <Path path={arc(r)} style="stroke" strokeWidth={2.5} color={g.lock?color:amber}/>
     {!g.cooldown && <Group>
+      <TrialGuide g={g} color={color} x={x} y={y}/>
       {spectrum.map((col,i)=><Path key={i} path={`M195 305 L${195+r*dx+(i-3)*1.1} ${319+r*dy}`} color={col} style="stroke" strokeWidth={1.35}/>)}
       <Glow x={195+r*dx} y={319+r*dy} r={18} color="#fff1db"/>
       <Glow x={x} y={y} r={38+g.charge*17} color={color}/>

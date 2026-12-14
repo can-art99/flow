@@ -109,7 +109,7 @@ export default function Home({start,real,setReal,supported,sound,setSound,haptic
           <Text style={[s.note,{textAlign:'left',fontSize:13}]}>{!supported?'Cihaz parlaklığı kullanılamıyor.':"Açıkken kaydırma ekranı %20–65 arasında ayarlar. Molada eski parlaklığa dönülür."}</Text>
           <Toggle label="Ses efektleri" value={sound} set={setSound}/>
           <Toggle label="Titreşim" value={haptic} set={setHaptic}/>
-          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>Alttaki çubuğu sağa sola veya oyun alanını yukarı aşağı kaydır. Halkayı kristalin üzerinde yarım saniye tut.</Text>
+          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>Alttaki çubuğu sağa sola veya oyun alanını yukarı aşağı kaydır. Üç kristal topla. Işık İzi’nde yolu izle, Rezonans’ta çember kapanırken hedefte ol, Kırılma’da parlayan kristalleri sırayla doldur.</Text>
           <Pressable accessibilityRole="button" style={[s.button,{height:50,backgroundColor:amber}]} onPress={()=>settings(false)}><Text style={[font,s.btnText,{color:'#301d19'}]}>Tamam</Text></Pressable>
         </View>
       </View>

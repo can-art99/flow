@@ -4,7 +4,7 @@ import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-sa
 import * as Brightness from 'expo-brightness';
 import * as Haptics from 'expo-haptics';
 import Storage from '@react-native-async-storage/async-storage';
-import {Lumen} from '../src/modes/lumen.js';
+import {LumenTrials, names, instruction} from '../src/modes/lumenTrials.js';
 import {Clock} from '../src/core/physics.js';
 import {clamp} from '../src/core/input.js';
 import {LightSession} from './light.mjs';
@@ -101,7 +101,7 @@ function Game(){
     if(light.run || AppState.currentState!=='active')return;
     const id=++token.current;
     setWarning('');setPhase('starting');
-    if(!resuming)current.current={g:new Lumen(zen,Date.now()),level:.26,clock:new Clock()};
+    if(!resuming)current.current={g:new LumenTrials(zen,Date.now()),level:.26,clock:new Clock()};
     const run=current.current;
     try {
       if(!await light.begin(real,run.level) || id!==token.current)return;
@@ -135,10 +135,15 @@ function Game(){
         const wasLocked=g.lock;
         if(run.touched)clock.advance(elapsed/1000,dt=>g.step(dt,value));
         else {g.wave.x=value;run.level=value}
-        if(!wasLocked && g.lock && !g.cooldown && now-run.lastTone>320){
+        if(g.trial!=='pulse' && !wasLocked && g.lock && !g.cooldown && now-run.lastTone>320){
           play('align');run.lastTone=now;
         }
         for(const event of g.events){
+          if(event.type==='cue'||event.type==='facet'){
+            play(event.type==='cue'?'select':'crystal'+g.part);
+            if(haptic)Haptics.selectionAsync().catch(()=>{});
+          }
+          if(event.type==='retry')play('miss');
           if(event.type==='miss'&&!g.done)play('miss');
           if(event.type==='hit'){
             play('crystal'+g.combo);
@@ -163,14 +168,14 @@ function Game(){
   const g=view?.g;
   const label=real?'Ekran parlaklığı':'Sanal parlaklık';
   const displayed=v=>Math.round(real?20+v*45:v*100);
-  const hint=!view?.ready?'Çubuğu sağa veya sola kaydır':g?.cooldown?'✦':g?.lock?'Biraz tut…':g?.wave.x<g?.target?'Işığı artır  →':'←  Işığı azalt';
+  const hint=!view?.ready?'Çubuğu sağa veya sola kaydır':instruction(g);
   if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
     <Home {...{start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
     {warning?<Text style={s.warn}>{warning}</Text>:null}
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>
     <View style={s.top}>
-      <Text style={s.brand}>Flowy</Text>
+      <Text style={[s.brand,{letterSpacing:2}]}>{phase==='play'?names[g.trial]:'Flowy'}</Text>
       {phase==='play'?<Pressable accessibilityRole="button" onPress={()=>stop()} style={s.pause}><Text style={s.caption}>Mola  Ⅱ</Text></Pressable>:<Text style={s.caption}>LUMEN</Text>}
     </View>
     {warning?<Text style={s.warn}>{warning}</Text>:null}
@@ -181,7 +186,7 @@ function Game(){
       <Text style={s.score}>{g.zen?g.hits:g.score}</Text>
       <View style={s.timer}>{Number.isFinite(g.limit) && <View style={[s.fill,{width:(clamp(1-g.age/g.limit)*100)+'%'}]}/>}</View>
       <Scene size={size} game={g}/>
-      <Text style={s.action}>{hint}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={[s.action,{maxWidth:'94%'}]}>{hint}</Text>
     </Controls>:<View style={s.center}>
       <Text style={s.title}>{{starting:'Hazırlanıyor',pause:'Mola',over:'Tur bitti',error:'Işık kesildi'}[phase]}</Text>
       {phase==='error'?<Text style={s.note}>Parlaklık okunamadı. Ana ekrandan sanal modu seçebilirsin.</Text>:

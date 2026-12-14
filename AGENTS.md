@@ -19,3 +19,5 @@
 12. Mobil test döngüsünde sürümü 0.2.1 olarak sabit tut. Yalnızca build numarası Actions ile artsın. Mobil görevler src/modes/lumenTrials.js içinde. Web girişini değiştirmeden tests/trials.test.js ile görev sırasını, Zen ve gecikmeli örneklemeyi doğrula.
 
 13. Yolculuk verisini flow.journey.1 anahtarında, dünya bazında tut. Kayıt yüklenmeden yeni kayıt yazma. Sonsuz rekorları ve Zen akışını koru. Mobil kontrol yukarı artar ve aşağı azalır. Her iki el yerleşimini, ödül birleştirmeyi ve tüm bölümleri gecikmeli girişle doğrula. Yeni mobil modülleri mobil girişten içe aktar. Bağımsız web derlemesine yalnızca web girişinin kullandığı modüller eklenir.
+
+14. GRAVITY taslağını test/native-lumen dalında tut. Eğim ölçümünde geçerli ve güncel veri, kalibrasyon ve mola/çıkış temizliği zorunlu. GRAVITY kaydını LUMEN ile birleştirme. LUMEN için varsayılan kontrol altta yatay, sahnede dikey sürükleme korunur.

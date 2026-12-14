@@ -11,6 +11,7 @@ import {LightSession} from './light.mjs';
 import {Journey,goals,stages} from '../src/modes/journey';
 import {complete,journeyKey} from '../src/core/journey';
 import {Levels,Result,num,summary} from './Journey';
+import GravityGame from './Gravity';
 import Scene from './Scene';
 import Home from './Home';
 import Controls from './Controls';
@@ -31,35 +32,36 @@ export default function App(){
 function Game(){
   const {width,height}=useWindowDimensions();
   const insets=useSafeAreaInsets();
-  const size=Math.max(120,Math.min(width-52,460,height-insets.top-insets.bottom-265));
+  const size=Math.max(120,Math.min(width,460,height-insets.top-insets.bottom-303));
   const [phase,setPhase]=useState('loading');
-  const [data,setData]=useState({}),[left,hand]=useState(false);
+  const [data,setData]=useState({}), [tab,setTab]=useState(0);
   const pending=useRef(Promise.resolve());
   const [storageIssue,issue]=useState('');
   const [loaded,ready]=useState(false);
   useEffect(()=>{
     let active=true;
-    Storage.multiGet([journeyKey,'flow.left']).then(([[,raw],[,side]])=>{
+    Storage.multiGet([journeyKey]).then(([[,raw]])=>{
       if(!active)return;
       const saved=JSON.parse(raw??'{}');
-      if(!saved||typeof saved!=='object'||Array.isArray(saved)||('lumen' in saved&&!Array.isArray(saved.lumen)))throw Error();
-      setData(saved);hand(side==='yes');ready(true);
+      if(!saved||typeof saved!=='object'||Array.isArray(saved)||['lumen','gravity'].some(k=>k in saved&&!Array.isArray(saved[k])))throw Error();
+      setData(saved);ready(true);
     }).catch(()=>{if(active)issue('Kayıt okunamadı. Yolculuk için yeniden başlat.')})
       .finally(()=>{if(active)setPhase('home')});
     return ()=>{active=false};
   },[]);
-  function setLeft(on){
-    hand(on);Storage.setItem('flow.left',on?'yes':'no').catch(()=>issue('El tercihi kaydedilemedi.'));
-  }
   const total=summary(data).total;
   function reward(g){
     const updated=complete(data,'lumen',stages.length,g.stage.n,g.mask);
     const after=summary(updated).total;
     g.reward=[[10,'Ay ışığı teması'],[20,'Kutup ışığı izi'],[35,'Cam akoru'],[50,'Yıldız tacı']].find(([k])=>total<k&&k<=after)?.[1];
+    persist(updated);
+  }
+  function persist(updated){
     setData(updated);
     pending.current=pending.current.then(()=>Storage.setItem(journeyKey,JSON.stringify(updated)))
       .then(()=>issue('')).catch(()=>issue('İlerleme yalnızca bu oturumda saklandı.'));
   }
+  const saveOrbit=useCallback(g=>persist(complete(data,'gravity',3,g.n,g.mask)),[data]);
   const [real,setReal]=useState(false);
   const [best,setBest]=useState(0);
   const [warning,setWarning]=useState('');
@@ -206,9 +208,13 @@ function Game(){
     {phase==='levels'?<Levels data={data} back={home} launch={launch}/>:<Result g={g} launch={launch} back={levels} home={home}/>}
     {!!note&&<Text style={s.warn}>{note}</Text>}
   </SafeAreaView>;
-  const hint=!view?.ready?'Yukarı veya aşağı kaydır':instruction(g).replaceAll('→','↑').replaceAll('←','↓');
+  const hint=!view?.ready?'Halkayı kristale doğru kaydır':instruction(g).replaceAll('→','↑').replaceAll('←','↓');
+  if(phase==='gravity')return <SafeAreaView style={s.page}>
+    <GravityGame data={data} save={saveOrbit} home={home} play={play} haptic={haptic}/>
+    {!!note&&<Text style={s.warn}>{note}</Text>}
+  </SafeAreaView>;
   if(phase==='home')return <SafeAreaView style={[s.page,{backgroundColor:'#10101d'}]}>
-    <Home {...{data,levels,left,setLeft,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
+    <Home {...{data,levels,tab,setTab,gravity:()=>{if(loaded)setPhase('gravity')},start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}}/>
     {note?<Text style={s.warn}>{note}</Text>:null}
   </SafeAreaView>;
   return <SafeAreaView style={s.page}>
@@ -218,7 +224,7 @@ function Game(){
     </View>
     {note?<Text style={s.warn}>{note}</Text>:null}
     {phase==='play' && g?<Controls key={current.current.session} initial={current.current.initial} span={Math.max(125,size*.76)}
-      session={current.current.session} send={send} left={left}
+      session={current.current.session} send={send}
       caption={<Text style={s.note}>{label}</Text>}>
       {g.journey?<><Text style={[s.title,{fontSize:24,letterSpacing:0}]}>{g.stage.title}</Text>
         <Text style={s.action}>{goals[g.trial]}</Text>

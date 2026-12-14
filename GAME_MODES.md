@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 14 Aralık 2026 · GRAVITY ilk taslak
+GRAVITY taslağında sol içe, sağ dışa hareket ettirir. Nötr konumda radyal hız sönümlenir. İç yörüngeler daha hızlıdır. İlk Yörünge üç yıldız, Kızıl Geçit dört yıldız ve iki engel, Gelgit beş hareketli yıldız ve iki engel içerir. Üç çarpışmada tekrar dene. Bitirme, her yıldızın merkezine yakın geçme ve çarpışmama ayrı kristaller verir. Her tamamlanan aşama evrene bir gezegen ekler. Zen sonsuz ve engelsizdir. Dokunmatik giriş ayrı seçilir. Eğim başlangıçta ve moladan sonra yeniden ölçülür. 600 ms sinyal kaybında durur. Taslakta LUMEN'den bağımsız oynanabilir.
+
 ## 14 Aralık 2026 · Yolculuk · mobil test dalı
 LUMEN 01–03 sabit hedefler, 04–06 iz, 07–09 üç vuruş, 10–12 sıralı kırılma, 13–15 yatay ayna ve dönüş, 16–19 birleşik diziler, 20 beş aşamalı yıldız finali. Her aşamanın bir sonraki adıma geçişi zorunlu. Can ve süre sınırı yok. İzde zamanın en az %75'ini hedefte geçir. Vuruşta son 240 ms içinde 100 ms eşleşme gerekir. Aynada sabit açılı ışın aynadan sekip başka bir yönde ilerler.
 

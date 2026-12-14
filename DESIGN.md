@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 14 Aralık 2026 · GRAVITY ilk taslak
+Mobil LUMEN'de alttaki yatay çubuk yalnızca komut konumunu gösterir. Hedefi sahnedeki kristal, halka ve oklar anlatır. Sahnede yukarı kaydırma da çalışır. GRAVITY leylak gezegen, üç yörünge, altın yıldızlar, mercan yaylar ve hareket azaltılınca gizlenen ışık izi kullanır.
+
 ## 14 Aralık 2026 · Yolculuk · mobil test dalı
 Mobil menü merkezinde LUMEN yıldızı ve 20 yörünge noktası var. Seçili bölüm altın, açık bölümler çerçeveli, kilitliler soluk. Dört sıra beşer bölüm taşır. Küçük ekranlarda harita kayar. Başlıktaki akışkan simge seçilen ikinci konseptin vektör yorumudur. Başlatıcı simgesi henüz değişmedi. Dikey parlaklık göstergesi sağda, ayarlardan sola taşınabilir. Giriş göreceli. Sahne boyunca kaydırma desteklenir, yüzde takibi gerekmez.
 

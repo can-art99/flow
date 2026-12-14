@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 14 Aralık 2026 · GRAVITY ilk taslak
+LUMEN hedef bandı olmadan yatay alt kontrole döndü. Mobil GRAVITY için üç aşama, sınırsız Zen, eğim kalibrasyonu, dokunmatik seçenek, kristal kaydı ve evren gezegenleri eklendi. Sürüm 0.2.1. Dağıtım yapılmadı.
+
 ## 14 Aralık 2026 · Yolculuk · mobil test dalı
 Mobil Yolculuk motoru, LUMEN haritası, 20 görev, ayna yansıması, yıldız, dört kozmetik ödül, iki bitiş sesi, dikey sağ/sol kontrol ve kayıt testleri eklendi. Pages ve TestFlight değişmedi.
 

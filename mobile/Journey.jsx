@@ -39,6 +39,13 @@ export function Universe({data}){
     }
   }
   body+='<circle cx="180" cy="150" r="'+(r*3+38)+'" fill="url(#b)"/><circle cx="180" cy="150" r="'+r+'" fill="url(#a)"/>'+star(180,150,r*1.82);
+  // Prototype milestones add planets without depending on Lumen completion.
+  const planets=progress(data,'gravity',3).done;
+  for(let i=0;i<planets;i++){
+    const angle=.7+2.4*i, radius=105+i*19;
+    const x=180+radius*Math.cos(angle), y=150+radius*.52*Math.sin(angle);
+    body+='<circle cx="'+x+'" cy="'+y+'" r="'+(7+i*2)+'" fill="'+['#bba4ff','#9cdeff','#ffc2ad'][i]+'"/><circle cx="'+(x-2)+'" cy="'+(y-2)+'" r="2" fill="#fff"/>';
+  }
   if(total>=50)for(let i=0;i<8;i++)body+=star(180+52*Math.cos(i*Math.PI/4),150+52*Math.sin(i*Math.PI/4),4);
   return <View style={s.sky} onLayout={e=>{const {width,height}=e.nativeEvent.layout;resize(Math.min(width,height*1.2))}}>
     <Sky/><LinearGradient pointerEvents="none" colors={['#10101d','#10101d00','#10101d00','#10101d']} locations={[0,.18,.82,1]} style={StyleSheet.absoluteFill}/><SvgXml xml={wrap(body)} width={size} height={size/1.2}/>

@@ -21,7 +21,8 @@
       "buildNumber": "1",
       "supportsTablet": false,
       "infoPlist": {
-        "CFBundleDisplayName": "Flowy"
+        "CFBundleDisplayName": "Flowy",
+        "NSMotionUsageDescription": "GRAVITY modunda yörüngeyi telefonun eğimiyle kontrol etmeni sağlar."
       }
     },
     "plugins": [

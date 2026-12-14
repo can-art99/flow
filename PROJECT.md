@@ -1,5 +1,8 @@
 # FLOW · Mobil fizik oyunları
 
+## 14 Aralık 2026 · GRAVITY ilk taslak
+LUMEN ve GRAVITY ortak ilerleme ile birlikte denenebilir. GRAVITY taslağı deneme sırasında baştan açıktır. Başka modları etkinleştirmeden önce her ikisini birlikte gerçek cihazda doğrula.
+
 ## 14 Aralık 2026 · Yolculuk · mobil test dalı
 Yolculuk her dünyaya bağımsız ilerleme, bölüm seçimi ve evrene kalıcı katkı sağlar. İlk uygulama LUMEN. Yıldızı oluşturduktan sonra GRAVITY ile gezegenler eklemek hedefleniyor. Zen ve Sonsuz bağımsız kalır. Günlük ve Fusion sonraki aşamalarda.
 

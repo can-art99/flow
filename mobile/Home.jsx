@@ -12,7 +12,7 @@ import {icon} from '../src/web/icons';
 const ink='#f9f8ff', amber='#ffd59f';
 const modes=[
   ['Lumen','IŞIK VE OPTİK','Işık halkasını kristallerle buluştur.',amber,'#493438',require('./art/mode0.jpg')],
-  ['Gravity','YER ÇEKİMİ','Telefonu eğ, küreyi yörüngede tut.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
+  ['Gravity','YER ÇEKİMİ','Yörüngeni değiştir, yıldızları topla.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
   ['Momentum','İVME VE HAREKET','Küçük hareketlerle hızını ayarla.','#ff978f','#40272f',require('./art/mode2.jpg')],
   ['Polar','MANYETİZMA','Kutupları değiştir, parçacıkları yönlendir.','#85cef9','#1e3147',require('./art/mode3.jpg')],
   ['Echo','SES VE REZONANS','Sesinle yüksel, sessizlikle alçal.','#72e0cc','#173a39',require('./art/mode4.jpg')]
@@ -41,9 +41,9 @@ function Artwork({source}){
     <Image source={source} style={s.image} resizeMode="stretch" fadeDuration={0}/>
   </Animated.View>;
 }
-export default function Home({data,levels,left,setLeft,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
+export default function Home({data,levels,tab,setTab,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
   const {done,total,complete}=summary(data);
-  const [index,select]=useState(0);
+  const index=tab,select=setTab;
   const [open,settings]=useState(false);
   const [loaded]=useFonts({Manrope:require('./art/Manrope.ttf')});
   const font=loaded?{fontFamily:'Manrope'}:{fontWeight:'700'};
@@ -83,9 +83,12 @@ export default function Home({data,levels,left,setLeft,start,real,setReal,suppor
       </Pressable>
       <Pressable accessibilityRole="button" onPress={()=>start(false)} style={p=>[s.button,s.dim,tap(p)]}><Text adjustsFontSizeToFit numberOfLines={1} style={[font,s.btnText,{fontSize:15}]}>Sonsuz</Text></Pressable>
       <Pressable accessibilityRole="button" onPress={()=>start(true)} style={p=>[s.button,s.dim,tap(p)]}><Text style={[font,s.btnText]}>Zen</Text></Pressable></>:
-        <View style={[s.button,s.dim]}><Text style={s.note}>Yakında  ·  Görsel önizleme</Text></View>}
+        index===1?<Pressable accessibilityRole="button" onPress={gravity} style={p=>[s.button,{flex:1,backgroundColor:tone},tap(p)]}>
+          <Text style={[font,s.btnText,{color:'#251a39'}]}>Yörünge yolu</Text>
+        </Pressable>:<View style={[s.button,s.dim]}><Text style={s.note}>Yakında  ·  Görsel önizleme</Text></View>}
     </View>
     <View style={{height:dense?45:58,alignItems:'center',justifyContent:'center'}}>
+      {index===1&&<Text style={s.note}>3 bölüm  ·  Eğim veya dokunmatik</Text>}
       {!index&&<Pressable accessibilityRole="switch" accessibilityState={{checked:real,disabled:!supported}} disabled={!supported}
         onPress={()=>setReal(!real)} style={p=>[s.light,tap(p)]}>
         <Glyph name={real?'sun':'dim'} size={16} color={real?amber:'#b7b5ca'}/>
@@ -110,10 +113,10 @@ export default function Home({data,levels,left,setLeft,start,real,setReal,suppor
           <Text style={[font,s.brand,{flex:0,marginBottom:14}]}>Ayarlar</Text>
           <Toggle label="Gerçek ekran parlaklığı" value={real} set={setReal} disabled={!supported}/>
           <Text style={[s.note,{textAlign:'left',fontSize:13}]}>{!supported?'Cihaz parlaklığı kullanılamıyor.':"Açıkken kaydırma ekranı %20–65 arasında ayarlar. Molada eski parlaklığa dönülür."}</Text>
-          <Toggle label="Kontrol solda" value={left} set={setLeft}/>
+
           <Toggle label="Ses efektleri" value={sound} set={setSound}/>
           <Toggle label="Titreşim" value={haptic} set={setHaptic}/>
-          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>Ekranda yukarı veya aşağı kaydır. Işık İzi’nde yolu izle, Rezonans’ta çember kapanırken hedefte ol, Kırılma’da parlayan kristalleri sırayla doldur.</Text>
+          <Text style={[s.note,{textAlign:'left',marginVertical:14}]}>LUMEN’de alttaki çubuğu sağa sola ya da sahneyi yukarı aşağı kaydır. Işık İzi’nde yolu izle, Rezonans’ta çember kapanırken hedefte ol, Kırılma’da parlayan kristalleri sırayla doldur.</Text>
           <Pressable accessibilityRole="button" style={[s.button,{height:50,backgroundColor:amber}]} onPress={()=>settings(false)}><Text style={[font,s.btnText,{color:'#301d19'}]}>Tamam</Text></Pressable>
         </ScrollView>
       </View>

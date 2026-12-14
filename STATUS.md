@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 14 Aralık 2026 · GRAVITY ilk taslak
+Mobil dalda LUMEN alt çubuk ve GRAVITY üç bölüm + Zen denemesi hazır. GRAVITY erken erişim için LUMEN finalinden bağımsız açılır. Yerel tarayıcı uyarlamasında sanal parlaklık, dokunmatik yörünge değişimi, mola, devam, Zen ve dar ekran denendi. 30 otomatik test geçti. npm ci ve Expo kontrolü çevrimdışı, Metro paketleri iOS/Android. Fiziksel cihazda eğim yönü, nötr tutuş, mola ve parlaklık geri yükleme tekrar denenmeli. Henüz yeni TestFlight veya Pages dağıtımı yok. İkinci gezegen transferi ve ileri bölümler plan aşamasında.
+
 ## 14 Aralık 2026 · Yolculuk · mobil test dalı
 0.2.1 kaynak değişikliği, henüz dağıtılmadı. LUMEN 20 bölüm, 60 kristal, evren, bölüm haritası ve sağ/sol kontrol test dalında. Zen ve Sonsuz korunuyor. 26 Node testi geçti, 20 bölüm sabit ve gecikmeli sürücüyle tamamlandı. npm ci ve Expo bağımlılık denetimi çevrimdışı çalıştı. Android ve iOS Metro dışa aktarımı tamamlandı. Mobil ekranlar yerel React Native Web uyarlaması ve SVG ile görsel kontrolden geçti. Web dist derlemesinde oyun, mola, devam ve Zen açıldı. Fiziksel cihazda doğrulanmadı. Sonraki adım gerçek parlaklığı, parmak hassasiyetini, kalıcı kaydı ve ayna okunabilirliğini cihazda denemek. GRAVITY ve diğer dünyalar henüz oynanamaz. Yeni mağaza metni ve ekran görüntüleri dağıtım öncesinde güncellenmeli.
 

@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   verify:
-    if: github.event.before == '71a7b8c5a323ce3e14bd7a3b94f207b7519f0575' && github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
+    if: github.event.before == '6f56a69c7eddafdb577b05f9f1324be68907e888' && github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -61,7 +61,7 @@ jobs:
           }
           const info=(await get('apps/'+app.id+'/appInfos')).find(isDraft);
           for(const [locale,{subtitle,...attrs}] of Object.entries(copy)){
-           if(locale==="tr")continue; if(info)await fill(info,'appInfo','appInfoLocalizations',locale,{name:'Flowy',subtitle}).catch(()=>console.log('DRAFT info skipped',locale));
+           if(locale==="tr")continue; if(info)await fill(info,'appInfo','appInfoLocalizations',locale,{name:'Flowy: Light & Rhythm',subtitle}).catch(()=>console.log('DRAFT info skipped',locale));
            await fill(v,'appStoreVersion','appStoreVersionLocalizations',locale,attrs).catch(()=>console.log('DRAFT text skipped',locale));
           }
           console.log('DRAFT retained',isDraft(await get('appStoreVersions/'+v.id)));

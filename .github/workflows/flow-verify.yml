@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   verify:
-    if: github.event.before == '77768ea3fe72f36c7949144ee5a12809ca43d5d0' && github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
+    if: github.event.before == '71a7b8c5a323ce3e14bd7a3b94f207b7519f0575' && github.repository == 'can-art99/flow' && github.ref == 'refs/heads/test/native-lumen'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -34,7 +34,7 @@ jobs:
               method,body:payload?JSON.stringify({data:payload}):undefined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+body+'.'+signature},
               redirect:'error',signal:AbortSignal.timeout(10000)
             });
-            if(!res.ok){console.log("DRAFT HTTP",method,resource.split('/')[0],res.status);throw Error('Failed');}
+            if(!res.ok){for(const e of (await res.json()).errors||[]) console.log("DRAFT HTTP",e.code,e.source?.pointer,(e.detail||'').replace(/[^a-zA-Z .-]/g,'').slice(0,160));throw Error('Failed');}
             return (await res.json()).data;
           }
           
@@ -61,7 +61,7 @@ jobs:
           }
           const info=(await get('apps/'+app.id+'/appInfos')).find(isDraft);
           for(const [locale,{subtitle,...attrs}] of Object.entries(copy)){
-           if(info)await fill(info,'appInfo','appInfoLocalizations',locale,{name:'Flowy',subtitle}).catch(()=>console.log('DRAFT info skipped',locale));
+           if(locale==="tr")continue; if(info)await fill(info,'appInfo','appInfoLocalizations',locale,{name:'Flowy',subtitle}).catch(()=>console.log('DRAFT info skipped',locale));
            await fill(v,'appStoreVersion','appStoreVersionLocalizations',locale,attrs).catch(()=>console.log('DRAFT text skipped',locale));
           }
           console.log('DRAFT retained',isDraft(await get('appStoreVersions/'+v.id)));

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Liquid 10
+Akıntı okları, mor geçit işaretleri ve sıra bekleyen hazne için soluk mor ağız kullanılır. Aktif hazne turkuazdır.
+
 ## 15 Aralık 2026 · Buhar geçitleri
 Pembe prizmatik engellerin uçları parlar. Turkuaz oklar güvenli açıklıkları, aşağı bakan ok cam hazneyi gösterir.
 

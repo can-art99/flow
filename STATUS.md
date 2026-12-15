@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Liquid 10
+test/cam.html üzerinden yeni test/liquid.html açılır. Altı mod ve 70 bölüm. Chromium’da menü, dönüş ve bölüm sayıları doğrulandı. Liquid 01–10 iki rota seçimiyle simülasyonda tamamlandı. Gerçek cihaz dengesi ve mobil entegrasyon bekliyor.
+
 ## 15 Aralık 2026 · Buhar geçitleri
 Chromium simülasyonunda beş tam rota, her bölümde çarpışma ve geri dönüş, 250 otomatik yükseliş kontrol edildi. Cihazda zorluk dengesi bekliyor.
 

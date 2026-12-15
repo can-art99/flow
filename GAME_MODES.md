@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Liquid 10
+Liquid 06 ters akıntı, 07 iki camdan birini kırarak rota seçme, 08 daralan geçit, 09 ikinci haznede aynalanan geçiş, 10 birleşik final. İlk beş bölümün liquid.phase.1 kayıtları korunur.
+
 ## 15 Aralık 2026 · Buhar geçitleri
 Liquid web testinde pembe cama temas edince buhar aşaması yeniden başlar. Kırılan cam ve tamamlanan donma korunur. Son bölümde açıklıklar hareketlidir.
 

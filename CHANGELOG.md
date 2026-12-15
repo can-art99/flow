@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Liquid 10
+Liquid web deneyi 10 bölüme ulaştı ve altı modlu test menüsüne bağlandı. TestFlight değişmedi.
+
 ## 15 Aralık 2026 · Buhar geçitleri
 Liquid üst alanı yenilendi. Pembe cama değince yükseliş yeniden başlıyor.
 

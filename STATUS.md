@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Hareketli damla
+Chromium’da fare sürüklemesi, hareketsiz durumda donmama ve beş rotanın simülasyonu kontrol edildi. iPhone hissi değerlendirme bekliyor.
+
 ## 15 Aralık 2026 · Kaydırarak dondurma
 Chromium’da yavaş kaydırma, hızlı yön değişimleri ve beş rotanın simülasyonu denendi. iPhone hassasiyeti değerlendirme bekliyor.
 

@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Hareketli damla
+Liquid web denemesinde sabit kristal yerine ataletli, serbestçe sallanan damla eklendi.
+
 ## 15 Aralık 2026 · Kaydırarak dondurma
 test/liquid.html içinde anlık donma yerine üç hareketli kristalleşme eklendi.
 

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Hareketli damla
+Damla hızla esner, ardından iz bırakır. Kristal yüzeyleri ilerleme oranında büyür. Üç nokta kaldırıldı.
+
 ## 15 Aralık 2026 · Kaydırarak dondurma
 Kar tanesinde kademeli kristal, üç nokta ve sonraki yön oku görünür.
 

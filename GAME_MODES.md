@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Hareketli damla
+Önceki üç hareket kuralı kaldırıldı. Donmayı damlanın iki yönde hızla aldığı eşleşen mesafe belirler. Buz son konumdan atılır.
+
 ## 15 Aralık 2026 · Kaydırarak dondurma
 Kar tanesi soğumayı başlatır. Ters yönlerde art arda üç hızlı yatay hareket suyu dondurur. Buzu fırlatmak için yeni dokunuş gerekir.
 

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Buhar geçitleri
+Pembe prizmatik engellerin uçları parlar. Turkuaz oklar güvenli açıklıkları, aşağı bakan ok cam hazneyi gösterir.
+
 ## 15 Aralık 2026 · Hareketli damla
 Damla hızla esner, ardından iz bırakır. Kristal yüzeyleri ilerleme oranında büyür. Üç nokta kaldırıldı.
 

@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Buhar geçitleri
+Liquid üst alanı yenilendi. Pembe cama değince yükseliş yeniden başlıyor.
+
 ## 15 Aralık 2026 · Hareketli damla
 Liquid web denemesinde sabit kristal yerine ataletli, serbestçe sallanan damla eklendi.
 

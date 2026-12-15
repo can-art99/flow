@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Buhar geçitleri
+Chromium simülasyonunda beş tam rota, her bölümde çarpışma ve geri dönüş, 250 otomatik yükseliş kontrol edildi. Cihazda zorluk dengesi bekliyor.
+
 ## 15 Aralık 2026 · Hareketli damla
 Chromium’da fare sürüklemesi, hareketsiz durumda donmama ve beş rotanın simülasyonu kontrol edildi. iPhone hissi değerlendirme bekliyor.
 

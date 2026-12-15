@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Buhar geçitleri
+Liquid web testinde pembe cama temas edince buhar aşaması yeniden başlar. Kırılan cam ve tamamlanan donma korunur. Son bölümde açıklıklar hareketlidir.
+
 ## 15 Aralık 2026 · Hareketli damla
 Önceki üç hareket kuralı kaldırıldı. Donmayı damlanın iki yönde hızla aldığı eşleşen mesafe belirler. Buz son konumdan atılır.
 

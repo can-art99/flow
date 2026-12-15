@@ -69,7 +69,19 @@ function ping(f){
  g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.048/k,a+.015);g.gain.exponentialRampToValueAtTime(.0001,a+.82/k);
  o.connect(g);g.connect(audio.destination);o.start();o.stop(a+1)}
 }
+let chilling=false,beats=0,dir=0,frost=0,trail=[];
+function swipe(a,b,ms){
+ trail=trail.filter(v=>ms-v.ms<=175);
+ for(const v of trail){
+  const dx=a-v.a,dist=Math.abs(dx),dt=ms-v.ms;
+  if(dist<39||Math.abs(b-v.b)>dist*.62||dist<dt*.3||Math.sign(dx)===dir)continue;
+  dir=Math.sign(dx);beats++;trail=[];burst(violet,350+beats*96);
+  break
+ }
+ trail.push({a,b,ms})
+}
 function reset(n){
+ chilling=false;beats=dir=frost=0;trail=[];
  id=n;let label;[label,ice,gate,filters,cup,drops]=maps[n];drops=drops.map(v=>[...v]);
  phase=0;t=0;held=paused=false;aim=flash=null;vx=vy=won=expires=0;x=id===0?84:180;y=407;
  $('#level').textContent='0'+(n+1)+'　'+label;$('#bar').innerHTML=maps.map((_,i)=>'<i class="'+(results.includes(i)||i===id?'on':'')+'"></i>').join('');
@@ -79,11 +91,11 @@ function say(str){msg=str;expires=t+1.2}
 function burst(col,f){flash={x,y,col,at:t};ping(f);expires=0}
 function hud(){
  const last=phase===2&&y<filters.at(-1)[0];
- const hint=phase===0?drops.length?'Suyu sürükle, küçük damlaları birleştir.':'Damlayı kar tanesine götür ve dondur.':phase===1?id===3?'Buzu gerip yan duvardan sektir. Camı kır.':'Aşağı doğru ger ve bırak. Buzla parlayan camı kır.':phase===3?'Su hazneye doldu.':last?'Haznenin üzerine gelince bırak, suya dönüş.':'Basılı tutarak buharlaş. Parmağınla sağa sola yön ver.';
- const status=phase===3?(id===4?'Döngü tamamlandı':'Bölüm tamamlandı'):t<expires?msg:phase===0?(drops.length?'Kalan damla · '+drops.length:'Donma'):phase===1?'Katı · '+(aim?Math.round(aim.speed/590*100)+'%':'Çek ve bırak'):held?'Buhar · Yükseliyor':'Su · Yoğunlaşma';
+ const hint=chilling?'Oyun alanında hızlıca sağa sola kaydır.':phase===0?drops.length?'Suyu sürükle, küçük damlaları birleştir.':'Damlayı kar tanesine götür.':phase===1?id===3?'Buzu gerip yan duvardan sektir. Camı kır.':'Aşağı doğru ger ve bırak. Buzla parlayan camı kır.':phase===3?'Su hazneye doldu.':last?'Haznenin üzerine gelince bırak, suya dönüş.':'Basılı tutarak buharlaş. Parmağınla sağa sola yön ver.';
+ const status=chilling?'Donma   '+beats+' / 3    '+(beats===3?'✦':dir===1?'←':dir===-1?'→':'↔'):phase===3?(id===4?'Döngü tamamlandı':'Bölüm tamamlandı'):t<expires?msg:phase===0?(drops.length?'Kalan damla · '+drops.length:'Donma'):phase===1?'Katı · '+(aim?Math.round(aim.speed/590*100)+'%':'Çek ve bırak'):held?'Buhar · Yükseliyor':'Su · Yoğunlaşma';
  if($('p').textContent!==hint)$('p').textContent=hint;
  if($('#status').textContent!==status)$('#status').textContent=status;
- $('#counter').textContent=['Su','Buz',held?'Buhar':'Su','Denge'][phase];
+ $('#counter').textContent=chilling?'Kristalleşme':['Su','Buz',held?'Buhar':'Su','Denge'][phase];
 }
 function menu(end=false){
  paused=true;held=false;aim=null;$('section').hidden=false;
@@ -103,6 +115,7 @@ function point(e){
 function move(e){
  if(held!==e.pointerId)return;
  const [a,b]=point(e);
+ if(chilling){if(beats<3)swipe(a,b,e.timeStamp);return}
  tx=clamp(a,17,343);ty=clamp(b,287,432);
  if(phase===1&&origin){
  const u=origin[0]-a,v=origin[1]-b,d=max(1,hypot(u,v)),speed=min(590,d*7);
@@ -112,7 +125,7 @@ function move(e){
 canvas.onpointerdown=e=>{
  if(paused||held||phase===3)return;
  try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
- held=e.pointerId;canvas.setPointerCapture(held);origin=point(e);move(e)
+ trail=[];held=e.pointerId;canvas.setPointerCapture(held);origin=point(e);move(e)
 };
 canvas.onpointermove=move;
 canvas.onpointerup=e=>{
@@ -125,6 +138,11 @@ function hole(i){return filters[i][1]+(id===4?36*sin(1.3*t+i):0)}
 function step(dt){
  t+=dt;
  if(phase===3){if(t-won>1){if(id===4)menu(true);else reset(id+1)}return}
+ if(chilling){
+ frost=min(beats/3,frost+dt*2.5);
+ if(frost>=1){chilling=false;phase=1;held=false;aim=null;burst(violet,790)}
+ return
+ }
  if(phase===0){
  const r=14+3*(maps[id][5].length-drops.length);
  if(held){vx+=((tx-x)*69-vx*14)*dt;vy+=((ty-y)*69-vy*14)*dt}
@@ -133,7 +151,7 @@ function step(dt){
  drops=drops.filter(([a,b])=>{if(hypot(a-x,b-y)>r+10)return true;burst(aqua,530);return false});
  if(hypot(x-ice,y-346)<32){
  if(drops.length){say('Önce tüm damlaları topla');return}
- phase=1;held=false;x=ice;y=346;vx=vy=0;burst(violet,672)
+ chilling=true;trail=[];x=ice;y=346;vx=vy=0;burst(violet,309)
  }
  }else if(phase===1){
  if(aim)return;
@@ -190,7 +208,7 @@ function draw(){
  flare(gate,260,10+3*sin(q*3),hot);
  }else for(let j=0;j<5;j++)ellipse(gate,257+j*3,39+j,4,hot,.65-j*.1);
  if(id===3)rail(83,127,310,'#eb9cf9');
- if(phase===0){
+ if(phase===0&&!chilling){
  sheen(ice,346,30,30,violet);
  for(let i=0;i<6;i++){const a=i*tau/6;line(ice,346,ice+19*cos(a),346+19*sin(a),'#f9edff',.95,1.7);
  for(const b of [-.46,.46])line(ice+11*cos(a),346+11*sin(a),ice+16*cos(a+b),346+16*sin(a+b),violet,1,1.6)}
@@ -210,6 +228,24 @@ function draw(){
  for(let i=0;i<17;i++){const a=x+sin(i*2.4+q)*15,b=y+((q*24+i*11)%37)-18;glow(a,b,16,'#aeeeff',.31);disc(a,b,1.35,'#ffffff',.58)}
  }else if(phase===3){for(let j=0;j<5;j++)sheen(cup,75+j*2,29-j*2,4,aqua)}
  else{pearl(x,y,phase===0?14+3*(maps[id][5].length-drops.length):13,aqua);ellipse(x,y+22,24,4,aqua,.44)}
+ if(chilling){
+ const k=frost,span=still?0:sin(q*5)*3;
+ glow(x,y,65,violet,.3+.48*k);
+ ellipse(x,y,32,32,violet,.33,1.6);
+ if(k>0)ellipse(x,y,32,32,'#e5eeff',1,2.4,-Math.PI/2,0,tau*k);
+ for(let i=0;i<6;i++){
+  const a=i*tau/6-Math.PI/2,r=21*min(1,max(0,k*3-Math.floor(i/2)));
+  if(!r)continue;
+  c.beginPath();c.moveTo(x,y);c.lineTo(x+r*cos(a),y+r*sin(a));c.lineTo(x+r*cos(a+tau/6),y+r*sin(a+tau/6));c.closePath();
+  c.fillStyle=['#c1f5ff','#9a77ff','#e1f9ff'][i%3];c.globalAlpha=.87;c.fill();c.strokeStyle='#fff';c.lineWidth=.9;c.stroke()
+ }
+ for(const u of [-1,1])if(dir!==u){
+  const a=x+u*(52+span);
+  line(a-u*12,y,a,y,aqua,.95,1.8);
+  for(const v of [-1,1])line(a-u*6,y+v*6,a,y,aqua,1,2)
+ }
+ for(let i=0;i<3;i++)disc(x+(i-1)*13,y-48,3.4,i<beats?'#ffffff':'#63557d')
+ }
  if(flash&&t-flash.at<.55){
  const a=(t-flash.at)/.55;ellipse(flash.x,flash.y,16+a*51,16+a*51,flash.col,1-a,2);
  if(!still)for(let i=0;i<19;i++)disc(flash.x+cos(i*4)*a*51,flash.y+sin(i*4)*a*51+a*a*22,2-a,flash.col,1-a)}

@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Kaydırarak dondurma
+Kar tanesi soğumayı başlatır. Ters yönlerde art arda üç hızlı yatay hareket suyu dondurur. Buzu fırlatmak için yeni dokunuş gerekir.
+
 ## 15 Aralık 2026 · Liquid ön testi
 Liquid deneyinde sürükleme damlaları birleştirir. Kar tanesi suyu buza çevirir. Buzu gerip bırakmak camı kırar. Basılı tutma buharı yükseltir, bırakma suyu hazneye düşürür. Filtreler ve sekme rotayı değiştirir.
 

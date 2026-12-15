@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Kaydırarak dondurma
+Chromium’da yavaş kaydırma, hızlı yön değişimleri ve beş rotanın simülasyonu denendi. iPhone hassasiyeti değerlendirme bekliyor.
+
 ## 15 Aralık 2026 · Liquid ön testi
 main/test/liquid.html bağımsız ön testtir. Chromium’da beş rota sabit adımlı simülasyonda tamamlandı. Cihaz hissi ve zorluk dengesi değerlendirme bekliyor. Mobil on bölüm değişmedi.
 

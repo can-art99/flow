@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Kaydırarak dondurma
+test/liquid.html içinde anlık donma yerine üç hareketli kristalleşme eklendi.
+
 ## 15 Aralık 2026 · Liquid ön testi
 Liquid için ayrı web deneyi eklendi. İlk dönüşüm, Yan akıntı, Çifte filtre, Seken buz ve Su döngüsü.
 

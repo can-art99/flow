@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Kaydırarak dondurma
+Kar tanesinde kademeli kristal, üç nokta ve sonraki yön oku görünür.
+
 ## 15 Aralık 2026 · Liquid ön testi
 Liquid deneyinde mor kar tanesi donmayı, kehribar parça kırılacak camı, turkuaz elipsler buhar geçitlerini gösterir.
 

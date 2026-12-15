@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Liquid ön testi
+Liquid deneyinde mor kar tanesi donmayı, kehribar parça kırılacak camı, turkuaz elipsler buhar geçitlerini gösterir.
+
 ## 15 Aralık 2026 · Oyun içi cam testi
 Cam kürelerde koyu çekirdek, renkli iç yansıma ve üst solda beyaz parlama kullanılır. Geçit çizgileri hedefleri, kılcal ışıklar malzemeyi gösterir.
 

@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Liquid ön testi
+Liquid için ayrı web deneyi eklendi. İlk dönüşüm, Yan akıntı, Çifte filtre, Seken buz ve Su döngüsü.
+
 ## 15 Aralık 2026 · Oyun içi cam testi
 Lumen prizması, Gravity halkaları, Momentum bilyeleri, Polar alanları, Echo geçitleri ve Liquid dalgaları yenilendi. Mobil bölüm kuralları korundu.
 

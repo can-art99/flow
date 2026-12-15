@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Liquid ön testi
+main/test/liquid.html bağımsız ön testtir. Chromium’da beş rota sabit adımlı simülasyonda tamamlandı. Cihaz hissi ve zorluk dengesi değerlendirme bekliyor. Mobil on bölüm değişmedi.
+
 ## 15 Aralık 2026 · Oyun içi cam testi
 test/cam.html için Chromium’da altı mod, 70 bölümün açılışı, sürükleme, mola ve Lumen 01 → 02 geçişi denendi. Tüm bölümlerin bitirilebilirliği, gerçek mikrofon, iPhone performansı ve yerel paket henüz doğrulanmadı. TestFlight isteği yok.
 

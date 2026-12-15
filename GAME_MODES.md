@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Mobil Liquid
+Mobil Liquid oyununda çevrimdışı 10 bölüm bulunur. Eski bölüm işaretleri korunur. Mola menüsünden her bölüm seçilebilir.
+
 ## 15 Aralık 2026 · Liquid 10
 Liquid 06 ters akıntı, 07 iki camdan birini kırarak rota seçme, 08 daralan geçit, 09 ikinci haznede aynalanan geçiş, 10 birleşik final. İlk beş bölümün liquid.phase.1 kayıtları korunur.
 

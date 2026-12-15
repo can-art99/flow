@@ -155,6 +155,7 @@ function ui(){
  vibeUI()
 }
 function select(i){
+ if(i===4&&cfg.nativeLiquid){stopMic();paused=true;send('liquid');return}
  stopMic();paused=false;m=i;tint=modes[m][1];$('main').style.setProperty('--c',tint);$('main').style.setProperty('--wash',tint+'15');
  document.querySelectorAll('nav button').forEach((e,j)=>e.classList.toggle('selected',i===j));reset(max(0,chapters[m].findIndex((_,i)=>!complete[m].includes(i))));
 }

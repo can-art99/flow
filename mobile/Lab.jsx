@@ -1,3 +1,4 @@
+import liquid from './LiquidSource';
 import {tiles} from './glass.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {AppState} from 'react-native';
@@ -6,9 +7,9 @@ import {useAudioStream,setAudioModeAsync,requestRecordingPermissionsAsync} from 
 import * as Haptics from 'expo-haptics';
 import template from './LabSource';
 
-export default function Lab({mode,completed,sound,haptic,onWin,home}){
+export default function Lab({mode,openLiquid,completed,sound,haptic,onWin,home}){
   // Freeze the document across save callbacks and microphone state updates.
-  const [source]=useState(()=>({html:template.replace('__CONFIG__',JSON.stringify({mode,completed,sound,haptic,icons:tiles.slice(1)}))}));
+  const [source]=useState(()=>({html:(mode===4?liquid:template).replace('__CONFIG__',JSON.stringify({mode,completed,sound,haptic,nativeLiquid:true,icons:tiles.slice(1)}))}));
   const view=useRef(null), epoch=useRef(0), live=useRef(false), last=useRef(0), queue=useRef(Promise.resolve());
   function level(v){view.current?.injectJavaScript('window.flowLevel?.('+v+');true;')}
   const {stream}=useAudioStream({channels:1,encoding:'float32',onBuffer:({data})=>{
@@ -53,6 +54,7 @@ export default function Lab({mode,completed,sound,haptic,onWin,home}){
     try{msg=JSON.parse(nativeEvent.data)}catch{return}
     const {type,value}=msg||{};
     if(type==='home')home();
+    if(type==='liquid'){stop();openLiquid()}
     if(type==='start')start();
     if(type==='stop')stop();
     if(type==='win'&&Array.isArray(value))onWin(...value);

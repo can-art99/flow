@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Mobil Liquid
+Yeni Liquid serisi, cam oyun sahneleri ve eşit başlıklı menü 0.2.1 dahili test paketinde.
+
 ## 15 Aralık 2026 · Liquid 10
 Liquid web deneyi 10 bölüme ulaştı ve altı modlu test menüsüne bağlandı. TestFlight değişmedi.
 

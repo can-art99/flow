@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Mobil Liquid
+Liquid 10 mobil derlemeye eklendi. İki rota, mola, dönüş ve kayıt mesajları simülasyonda doğrulandı. Apple işlem ve cihaz doğrulaması bekleniyor.
+
 ## 15 Aralık 2026 · Liquid 10
 test/cam.html üzerinden yeni test/liquid.html açılır. Altı mod ve 70 bölüm. Chromium’da menü, dönüş ve bölüm sayıları doğrulandı. Liquid 01–10 iki rota seçimiyle simülasyonda tamamlandı. Gerçek cihaz dengesi ve mobil entegrasyon bekliyor.
 

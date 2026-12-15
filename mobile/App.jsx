@@ -235,7 +235,7 @@ function Game(){
   const note=storageIssue||warning;
   if(phase==='loading')return <SafeAreaView style={s.page}/>;
   if(phase==='lab')return <SafeAreaView style={s.page}>
-    <Lab mode={tab-1} completed={lab.current} sound={sound} haptic={haptic} onWin={saveLab} home={home}/>
+    <Lab key={tab} openLiquid={()=>setTab(5)} mode={tab-1} completed={lab.current} sound={sound} haptic={haptic} onWin={saveLab} home={home}/>
   </SafeAreaView>;
   if(phase==='levels'||phase==='result')return <SafeAreaView style={s.page}>
     {phase==='levels'?<Levels data={data} back={home} launch={launch}/>:<Result g={g} launch={launch} back={levels} home={home}/>}

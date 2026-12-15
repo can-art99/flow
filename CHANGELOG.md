@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · 0.2.1 (11.1)
+GitHub Actions 49621586794 başarılı. Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. App Store yayını yapılmadı.
+
 ## 15 Aralık 2026 · Mobil Liquid
 Yeni Liquid serisi, cam oyun sahneleri ve eşit başlıklı menü 0.2.1 dahili test paketinde.
 

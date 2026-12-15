@@ -1,7 +1,10 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · 0.2.1 (11.1)
+GitHub Actions 49621586794 başarılı. Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. App Store yayını yapılmadı.
+
 ## 15 Aralık 2026 · Mobil Liquid
-Liquid 10 mobil derlemeye eklendi. İki rota, mola, dönüş ve kayıt mesajları simülasyonda doğrulandı. Apple işlem ve cihaz doğrulaması bekleniyor.
+Liquid 10 mobil derlemeye eklendi. İki rota, mola, dönüş ve kayıt mesajları simülasyonda doğrulandı. Fiziksel cihaz testi bekleniyor.
 
 ## 15 Aralık 2026 · Liquid 10
 test/cam.html üzerinden yeni test/liquid.html açılır. Altı mod ve 70 bölüm. Chromium’da menü, dönüş ve bölüm sayıları doğrulandı. Liquid 01–10 iki rota seçimiyle simülasyonda tamamlandı. Gerçek cihaz dengesi ve mobil entegrasyon bekliyor.

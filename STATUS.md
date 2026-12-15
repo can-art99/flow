@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Oyun içi cam testi
+test/cam.html için Chromium’da altı mod, 70 bölümün açılışı, sürükleme, mola ve Lumen 01 → 02 geçişi denendi. Tüm bölümlerin bitirilebilirliği, gerçek mikrofon, iPhone performansı ve yerel paket henüz doğrulanmadı. TestFlight isteği yok.
+
 ## 15 Aralık 2026 · Menü önizlemesi
 Ana menü görsel testi main dalında test/galeri.html adresinde. Oynanış içermez. Chromium’da 320×540, 375×660 ve 402×790 ölçülerinde altı başlık, sekmeler ve büyütme kontrol edildi. Mobil JSX ayrıştırıldı. Tam mobil paket, cihaz testi ve kullanıcı değerlendirmesi bekleniyor. TestFlight tetiklenmedi.
 

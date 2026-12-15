@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Oyun içi cam testi
+Cam kürelerde koyu çekirdek, renkli iç yansıma ve üst solda beyaz parlama kullanılır. Geçit çizgileri hedefleri, kılcal ışıklar malzemeyi gösterir.
+
 ## 15 Aralık 2026 · Menü önizlemesi
 Altı modda aynı ekran için tek Manrope başlık ölçüsü ve 0,052 em harf aralığı kullanılır. Ana sahneler kare oranlı cam kompozisyonlardır. Hareketi azalt açıkken süzülme durur.
 

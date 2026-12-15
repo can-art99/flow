@@ -2,7 +2,7 @@ import React, {memo} from 'react';
 import {Canvas, Circle, Group, LinearGradient, Path, RadialGradient, Rect, vec} from '@shopify/react-native-skia';
 
 import {reflection} from '../src/modes/journey';
-const amber='#ffd29f', sky='#18172c';
+const amber='#ffd29f', sky='#1c1630';
 const spectrum=['#ff9080','#ffbc8d','#ffefae','#98f2c3','#86dffb','#9398ff','#c897fc'];
 const colors=[amber,'#a3e5ff','#ff9fb1','#a8ffdd','#c6adff'];
 const stars=Array.from({length:60},(_,i)=>(
@@ -19,10 +19,20 @@ const Prism=memo(function Prism({hero}){
     <Group opacity={.18}><Glow x={195} y={hero?205:320} r={hero?180:68} color="#ffb689"/></Group>
     <Path path={`M195 ${top} L${left} ${bottom} H${right}Z`}>
       <LinearGradient start={vec(left,top)} end={vec(right,bottom)}
-        colors={['#fff6dd','#ffab75','#593951','#211e3b','#b6a5fd']}/>
+        colors={['#fff6dd','#ffab75','#593951','#160e26','#b6a5fd']}/>
     </Path>
     <Path path={`M195 ${top} L${left} ${bottom} H${right}Z`} color="#ffedce" style="stroke" strokeWidth={2.6}/>
     <Path path={`M195 ${top+11} L${left+10} ${bottom-5} H${right-10}Z`} color="#ffefda88" style="stroke" strokeWidth={1.3}/>
+    {!hero && <Group>
+      <Path path="M195 287 L206 286 L242 343 L233 351Z">
+        <LinearGradient start={vec(195,287)} end={vec(233,351)} colors={['#fff9dc','#ffaf71','#bf91fc','#fff2dd']}/>
+      </Path>
+      <Path path="M195 299 L167 346 H223Z">
+        <LinearGradient start={vec(167,346)} end={vec(223,346)} colors={['#ffc26b','#683650','#160d27','#9576bd']}/>
+      </Path>
+      <Glow x={162} y={348} r={11} color="#ffcd94"/>
+      <Path path="M149 348 H175 M162 341 V355" color="#fff5dc" style="stroke" strokeWidth={1}/>
+    </Group>}
     {hero && <Group>
       <Path path="M195 82 L220 75 L336 256 L314 277 Z">
         <LinearGradient start={vec(195,82)} end={vec(314,277)} colors={['#fff3c2','#f6b991','#826ea4','#fcddc9','#aea6f5']}/>
@@ -86,6 +96,7 @@ function Field({g,crystals}) {
   const reflected=mirror&&r>157;
   const color=({mirror:'#84f8da',trace:'#86e8ff',pulse:'#d7afff',split:'#ffb493'})[g.trial]??colors[g.hits%5];
   return <Group>
+    <Group opacity={.17}><Glow x={195} y={319} r={180} color="#ff945b"/></Group>
     {guides}
     {!mirror&&<Path path={arc(t)} color={color+'59'} style="stroke" strokeWidth={1.2}/>}
     {mirror&&<Group>
@@ -109,7 +120,9 @@ function Field({g,crystals}) {
         <LinearGradient start={vec(x-15,y)} end={vec(x+15,y)} colors={['#ffffff',color,'#fff6d9',color]}/>
       </Path>
       <Path path={`M${x} ${y-21} v42 l15 -21Z`} color="#392b4955"/>
-      <Circle cx={x} cy={y} r={29} color={color+'65'} style="stroke" strokeWidth={1.3}/>
+      <Path path={`M${x-15} ${y} l15 21 15 -21Z`} color="#ff986633"/>
+      <Circle cx={x} cy={y} r={28} color={color+'28'} style="stroke" strokeWidth={7}/>
+      <Circle cx={x} cy={y} r={29} color={color+'ce'} style="stroke" strokeWidth={1.3}/>
       {g.charge>0 && <Circle cx={x} cy={y} r={25+g.charge*4} style="stroke" color="#fff9ef" strokeWidth={g.charge*4}/>}
     </Group>}
     <Prism hero={false}/>

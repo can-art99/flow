@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Oyun içi cam testi
+Cam ön testinde Lumen sanal parlaklıkla 20 bölüm, diğer beş seri dokunmayla 10’ar bölüm içerir. Echo mikrofonu isteğe bağlıdır. Web test kaydı cihazdaki uygulamadan ayrıdır.
+
 ## 15 Aralık 2026 · Cam simgeler
 Beş yeni seride son bölümden sonra eksik bölüm varsa ilk eksik bölüm açılabilir. Serinin tamamlanması için on ayrı bölümün bitmesi gerekir.
 

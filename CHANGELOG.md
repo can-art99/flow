@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Oyun içi cam testi
+Lumen prizması, Gravity halkaları, Momentum bilyeleri, Polar alanları, Echo geçitleri ve Liquid dalgaları yenilendi. Mobil bölüm kuralları korundu.
+
 ## 15 Aralık 2026 · Menü önizlemesi
 Altı menü başlığı eşitlendi. Prizma, gezegen, Newton beşiği, kutuplar, ses dalgaları ve su damlası sahneleri eklendi. Lumen’de Evrenim görünümü düğmeyle açılır. Oynanış ve kayıtlar değişmedi.
 

@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · ECHO mikrofon
+ECHO izin, oturum, akış ve sinyal hatalarını ayrı gösterir. Kayıt dosyası üretilmez. Arka plan kaydı kapalıdır.
+
 ## 15 Aralık 2026 · Mobil Liquid
 Mobil Liquid oyununda çevrimdışı 10 bölüm bulunur. Eski bölüm işaretleri korunur. Mola menüsünden her bölüm seçilebilir.
 

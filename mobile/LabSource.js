@@ -79,7 +79,17 @@ function listen(){
 }
 window.flowLevel=v=>{
  if(!mic)return;
- if(v<0){stopMic();ui();note.textContent='Mikrofon kullanılamıyor · Dokunarak oyna';return}
+ if(v<0){
+  stopMic();ui();
+  note.textContent=({
+   '-2':'Ayarlar → Uygulamalar → Flowy → Mikrofon iznini aç.',
+   '-3':'Oyuna dönüp mikrofona tekrar dokun.',
+   '-4':'Ses ayarı açılamadı. Tekrar dene.',
+   '-5':'Mikrofon başlatılamadı. Tekrar dene.',
+   '-6':'Ses sinyali kesildi. Mikrofonu yeniden aç.'
+  })[v]||'Mikrofon kullanılamıyor · Dokunarak oyna';
+  return
+ }
  if(!mic.count){mic.until=performance.now()+1200;ui();$('#tools').hidden=false}
  mic.last=performance.now();
  if(mic.last<mic.until){mic.floor+=v;mic.count++}
@@ -87,7 +97,7 @@ window.flowLevel=v=>{
 };
 function voice(){
  if(!mic)return 0;if(s.win)return 0;
- if(performance.now()-mic.last>(mic.count?950:15000)){window.flowLevel(-1);return 0}
+ if(performance.now()-mic.last>(mic.count?950:15000)){window.flowLevel(-6);return 0}
  if(!mic.count)return 0;
  if(performance.now()<mic.until){note.textContent='Sessiz kal · Kalibrasyon';return 0}
  const p=clamp((mic.value-mic.floor/mic.count*1.25-.001)*Number($('input').value),0,1);

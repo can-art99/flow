@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · ECHO mikrofon
+11.1 ECHO başlatma hatası için ses oturumu düzeltildi. Dokuz yerel test geçti. Chromium’da yapay seviye, mola ve hatalar denendi. Fiziksel iOS testi gerekiyor.
+
 ## 15 Aralık 2026 · 0.2.1 (11.1)
 GitHub Actions 49621586794 başarılı. Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. App Store yayını yapılmadı.
 

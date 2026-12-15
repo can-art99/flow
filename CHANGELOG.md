@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · ECHO mikrofon
+Mikrofon girişinde expo-audio 58.0.12 iOS ayarları uyumlu hâle getirildi. İzin penceresi kapanırken uygulamanın etkinleşmesi beklenir.
+
 ## 15 Aralık 2026 · 0.2.1 (11.1)
 GitHub Actions 49621586794 başarılı. Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. App Store yayını yapılmadı.
 

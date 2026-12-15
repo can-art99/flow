@@ -1,3 +1,4 @@
+import {beginEcho,playbackMode} from './echo.mjs';
 import liquid from './LiquidSource';
 import {tiles} from './glass.mjs';
 import React,{useEffect,useRef,useState} from 'react';
@@ -25,19 +26,20 @@ export default function Lab({mode,openLiquid,completed,sound,haptic,onWin,home})
     epoch.current++;
     live.current=false;
     try{stream.stop()}catch{}
-    queue.current=queue.current.then(()=>setAudioModeAsync({allowsRecording:false})).catch(()=>{});
+    queue.current=queue.current.then(()=>setAudioModeAsync(playbackMode)).catch(()=>{});
   }
   function start(){
     const id=++epoch.current;
     queue.current=queue.current.then(async()=>{
       if(id!==epoch.current)return;
-      const permission=await requestRecordingPermissionsAsync();
+      const result=await beginEcho({
+        permission:requestRecordingPermissionsAsync,
+        active:()=>AppState.currentState==='active',
+        valid:()=>id===epoch.current,configure:setAudioModeAsync,stream
+      });
       if(id!==epoch.current)return;
-      if(!permission.granted||AppState.currentState==='background')throw Error();
-      await setAudioModeAsync({allowsRecording:true,allowsBackgroundRecording:false});
-      if(id!==epoch.current)return;
-      await stream.start();
-      if(id!==epoch.current){stream.stop();return}
+      if(result!==1){level(result??-1);stop();return}
+      last.current=0;
       live.current=true;
     }).catch(()=>{if(id===epoch.current){level(-1);stop()}});
   }

@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Menü önizlemesi
+Altı modda aynı ekran için tek Manrope başlık ölçüsü ve 0,052 em harf aralığı kullanılır. Ana sahneler kare oranlı cam kompozisyonlardır. Hareketi azalt açıkken süzülme durur.
+
 ## 15 Aralık 2026 · Cam simgeler
 İkinci Flowy monogramının sağ üstünde sıcak beyaz ışık noktası var. Ana menü ve mola ekranındaki cam simgeler mobile/glass.mjs kaynağını paylaşır. Seçili simge ince bir çerçeveyle ayrılır.
 

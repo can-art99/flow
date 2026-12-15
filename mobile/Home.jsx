@@ -13,12 +13,12 @@ import {icon} from '../src/web/icons';
 
 const ink='#f9f8ff', amber='#ffd59f';
 const modes=[
-  ['Lumen','IŞIK VE OPTİK','Işık halkasını kristallerle buluştur.',amber,'#493438',require('./art/mode0.jpg')],
-  ['Gravity','YER ÇEKİMİ','Düşüşünü yavaşlat, geçitleri aş.','#b9a6ff','#2b2548',require('./art/mode1.jpg')],
-  ['Momentum','İVME VE HAREKET','Bilyeleri ger, enerjiyi aktar.','#ff978f','#40272f',require('./art/mode2.jpg')],
-  ['Polar','MANYETİZMA','İnciyi çek veya it, halkaları doldur.','#85cef9','#1e3147',require('./art/mode3.jpg')],
-  ['Echo','SES VE REZONANS','Sesinle veya dokunarak yüksel.','#72e0cc','#173a39',require('./art/mode4.jpg')],
-  ['Liquid','HÂL DEĞİŞİMİ','Suyu birleştir, buzu sektir, buharı yönlendir.','#77dfff','#16374a',null]
+  ['Lumen','IŞIK VE OPTİK','Işık halkasını kristallerle buluştur.',amber,'#493438',require('./art/scene0.jpg')],
+  ['Gravity','YER ÇEKİMİ','Düşüşünü yavaşlat, geçitleri aş.','#b9a6ff','#2b2548',require('./art/scene1.jpg')],
+  ['Momentum','İVME VE HAREKET','Bilyeleri ger, enerjiyi aktar.','#ff978f','#40272f',require('./art/scene2.jpg')],
+  ['Polar','MANYETİZMA','İnciyi çek veya it, halkaları doldur.','#85cef9','#1e3147',require('./art/scene3.jpg')],
+  ['Echo','SES VE REZONANS','Sesinle veya dokunarak yüksel.','#72e0cc','#173a39',require('./art/scene4.jpg')],
+  ['Liquid','HÂL DEĞİŞİMİ','Suyu birleştir, buzu sektir, buharı yönlendir.','#77dfff','#16374a',require('./art/scene5.jpg')]
 ];
 
 export const Glyph=memo(function Glyph({name,size=22,color=ink}){
@@ -33,6 +33,7 @@ function Toggle({label,value,set,disabled}){
 }
 function Artwork({source}){
   const still=useReducedMotion();
+  const [side,setSide]=useState(0);
   const drift=useRef(new Animated.Value(0)).current;
   useEffect(()=>{
     if(still)return;
@@ -40,20 +41,25 @@ function Artwork({source}){
     motion.start();
     return ()=>motion.stop();
   },[still,drift]);
-  return <Animated.View pointerEvents="none" style={[s.art,{transform:[{translateY:drift.interpolate({inputRange:[0,1],outputRange:[-3,3]})}]}]}>
-    <Image source={source} style={s.image} resizeMode="stretch" fadeDuration={0}/>
-  </Animated.View>;
+  return <View pointerEvents="none" style={s.art} onLayout={({nativeEvent:{layout:{width,height}}})=>setSide(Math.min(width,height*1.19))}>
+    <Animated.View style={{width:side,height:side,transform:[{translateY:drift.interpolate({inputRange:[0,1],outputRange:[-3,3]})}]}}>
+      <Image source={source} style={s.image} resizeMode="contain" fadeDuration={0}/>
+      {[false,true].map(horizontal=><LinearGradient key={String(horizontal)} start={{x:0,y:0}} end={horizontal?{x:1,y:0}:{x:0,y:1}}
+        colors={['#10101d','#10101d00','#10101d00','#10101d']} locations={horizontal?[0,.12,.88,1]:[.085,.22,.78,.915]} style={StyleSheet.absoluteFill}/>)}
+    </Animated.View>
+  </View>;
 }
 export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start,real,setReal,supported,sound,setSound,haptic,setHaptic,play}){
   const {done,total,complete}=summary(data);
   const index=tab,select=setTab;
+  const [universe,showUniverse]=useState(false);
   const [open,settings]=useState(false);
   const [loaded]=useFonts({Manrope:require('./art/Manrope.ttf')});
   const font=loaded?{fontFamily:'Manrope'}:{fontWeight:'700'};
   const origin=useRef(0);
   const screen=useWindowDimensions(), safe=useSafeAreaInsets();
   const h=screen.height-safe.top-safe.bottom,w=Math.min(510,screen.width);
-  const dense=h<645, tile=Math.min(w*.125,h*.081,66),title=Math.min(w*.136,h*.079,66);
+  const dense=h<645, tile=Math.min(w*.125,h*.081,66),title=Math.floor(Math.min(w*.103,h*.068,46));
   const [name,category,description,tone,,source]=modes[index];
   const move=n=>{const next=(n+modes.length)%modes.length;if(next!==index){play('select');select(next)}};
   return <View style={[s.page,{width:w,paddingTop:dense?4:15,paddingBottom:dense?9:19}]}>
@@ -68,15 +74,16 @@ export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start
     <View style={s.stage} onMoveShouldSetResponder={e=>Math.abs(e.nativeEvent.pageX-origin.current)>10}
       onTouchStart={e=>{origin.current=e.nativeEvent.pageX}}
       onResponderRelease={e=>{const dx=e.nativeEvent.pageX-origin.current;if(Math.abs(dx)>38)move(index+(dx<0?1:-1))}}>
-      {index===0?<Universe data={data}/>:index===5?<SvgXml width="100%" height="100%" xml={'<svg viewBox="0 0 360 300"><defs><radialGradient id="a" cx=".34" cy=".32" r=".75"><stop stop-color="#efffff"/><stop offset=".25" stop-color="#65efff"/><stop offset=".72" stop-color="#254385"/><stop offset="1" stop-color="#a9ffff"/></radialGradient></defs><g stroke="#72deff" fill="none"><ellipse cx="180" cy="246" rx="108" ry="20" opacity=".24"/><ellipse cx="180" cy="246" rx="70" ry="12" opacity=".6"/><path d="M180 39C159 81 111 111 111 157a69 69 0 1 0 138 0C249 111 201 81 180 39Z" fill="url(#a)"/><circle cx="87" cy="106" r="11" fill="url(#a)"/><circle cx="268" cy="188" r="7" fill="url(#a)"/><path d="M132 173Q142 205 176 207" stroke-width="4"/></g></svg>'}/>:<Artwork source={source}/>}
+      {index===0&&universe?<Universe data={data}/>:<Artwork source={source}/>}
+      {index===0&&<Pressable accessibilityRole="button" onPress={()=>showUniverse(v=>!v)} style={p=>[{position:'absolute',bottom:'4%',height:50,justifyContent:'center',paddingHorizontal:16},tap(p)]}><Text style={[font,s.note,{color:amber}]}>{universe?'Prizma':'Evrenim'}</Text></Pressable>}
       {[-1,1].map(dir=><Pressable key={dir} accessibilityRole="button" accessibilityLabel={dir<0?'Önceki oyun':'Sonraki oyun'}
         onPress={()=>move(index+dir)} style={p=>[s.arrow,dir<0?{left:9}:{right:9},tap(p)]}><Glyph name={dir<0?'left':'right'} color="#b2afc4"/></Pressable>)}
     </View>
     <View style={[s.line,{justifyContent:'center'}]}>
       <View style={[s.rule,{backgroundColor:tone}]}/><Text style={[font,s.category,{color:tone}]}>{index?category:'EVRENİM  ·  '+done+' / 20  ·  ◆ '+total}</Text><View style={[s.rule,{backgroundColor:tone}]}/>
     </View>
-    <View style={{height:title*1.4,justifyContent:'center'}}>
-      <Text adjustsFontSizeToFit numberOfLines={1} style={[font,s.title,{fontSize:index===2?w*.078:title,letterSpacing:title*(index===2 ? .05 : .097)}]}>{name.toUpperCase()}</Text>
+    <View style={{height:title*1.68,justifyContent:'center'}}>
+      <Text numberOfLines={1} allowFontScaling={false} style={[font,s.title,{fontSize:title,lineHeight:Math.ceil(title*1.29),letterSpacing:title*.052}]}>{name.toUpperCase()}</Text>
     </View>
     <Text numberOfLines={1} adjustsFontSizeToFit style={[s.note,s.inset,{fontSize:Math.min(17,w*.038)}]}>{index?description:complete?'Yıldızın doğdu. Eksik kristalleri topla.':'Her bölümde yıldızın biraz daha parlasın.'}</Text>
     <View style={[s.line,s.inset,{height:Math.max(50,Math.min(66,h*.081)),marginTop:dense?14:27}]}>
@@ -108,7 +115,7 @@ export default function Home({lab,data,levels,tab,setTab,openDraft,gravity,start
           {i===index&&<View style={{position:'absolute',width:tile+6,height:tile+6,borderRadius:tile*.35,borderColor:color,borderWidth:1.4}}/>}
           <SvgXml xml={tiles[i]} width={tile} height={tile}/>
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[font,{fontSize:Math.min(12,w*.027),color:i===index?color:'#aaa8bf'}]}>{label}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[font,{fontSize:Math.min(12,w*.024),color:i===index?color:'#aaa8bf'}]}>{label}</Text>
       </Pressable>)}
     </View>
     <Modal visible={open} transparent animationType="fade" onRequestClose={()=>settings(false)}>
@@ -132,8 +139,8 @@ const s=StyleSheet.create({
   page:{flex:1,alignSelf:'center'},line:{flexDirection:'row',alignItems:'center',gap:11},inset:{marginHorizontal:'6%'},
   brand:{flex:1,fontSize:25,color:ink,letterSpacing:-.7},circle:{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#ffffff15',backgroundColor:'#ffffff06'},
   stage:{flex:1,alignItems:'center',justifyContent:'center',overflow:'hidden'},
-  art:{width:'100%',aspectRatio:424/334,maxHeight:'100%'},image:{width:'100%',height:'100%'},
-  arrow:{position:'absolute',bottom:'7%',width:50,height:50,justifyContent:'center',alignItems:'center'},
+  art:{width:'100%',height:'100%',alignItems:'center',justifyContent:'center',overflow:'hidden'},image:{width:'100%',height:'100%'},
+  arrow:{position:'absolute',bottom:'4%',width:50,height:50,justifyContent:'center',alignItems:'center'},
   rule:{height:1,width:24,opacity:.52},category:{letterSpacing:2.7,fontSize:11},title:{textAlign:'center',color:ink},
   note:{color:'#bfbdcf',fontSize:14,lineHeight:21,textAlign:'center'},text:{color:ink,fontSize:16,fontWeight:'600'},
   button:{height:'100%',borderRadius:20,alignItems:'center',justifyContent:'center',gap:9,flexDirection:'row',overflow:'hidden'},
@@ -146,3 +153,4 @@ const s=StyleSheet.create({
   scrim:{flex:1,backgroundColor:'#070611bf',alignItems:'center',justifyContent:'center'},
   sheet:{backgroundColor:'#201f31',borderRadius:26,width:'90%',maxWidth:425,borderColor:'#ffffff14',borderWidth:1}
 });
+

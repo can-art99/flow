@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Menü önizlemesi
+Ana menü görsel testi main dalında test/galeri.html adresinde. Oynanış içermez. Chromium’da 320×540, 375×660 ve 402×790 ölçülerinde altı başlık, sekmeler ve büyütme kontrol edildi. Mobil JSX ayrıştırıldı. Tam mobil paket, cihaz testi ve kullanıcı değerlendirmesi bekleniyor. TestFlight tetiklenmedi.
+
 ## 15 Aralık 2026 · [0.2.1 (10.1)](https://github.com/can-art99/flow/actions/runs/49406883001)
 Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. Noktalı simge ve altı cam mod işareti bu pakette. 7.1 ve 9.1 de daha önce doğrulandı. 8 numaralı iş ARM kapasitesi nedeniyle başlamadı, 9 ve 10 için macOS 26 Intel kullanıldı. Mağaza yayını yapılmadı.
 

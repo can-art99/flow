@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Menü önizlemesi
+Altı menü başlığı eşitlendi. Prizma, gezegen, Newton beşiği, kutuplar, ses dalgaları ve su damlası sahneleri eklendi. Lumen’de Evrenim görünümü düğmeyle açılır. Oynanış ve kayıtlar değişmedi.
+
 ## 15 Aralık 2026 · [0.2.1 (10.1)](https://github.com/can-art99/flow/actions/runs/49406883001)
 Apple VALID ve IN_BETA_TESTING bildirdi. Dahili grup ataması doğrulandı. Noktalı simge ve altı cam mod işareti bu pakette. 7.1 ve 9.1 de daha önce doğrulandı. 8 numaralı iş ARM kapasitesi nedeniyle başlamadı, 9 ve 10 için macOS 26 Intel kullanıldı. Mağaza yayını yapılmadı.
 

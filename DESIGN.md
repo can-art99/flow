@@ -1,5 +1,8 @@
 # FLOW · Tasarım dili
 
+## 15 Aralık 2026 · Flowy web
+Web ana sayfası altı cam kartlı menüyü kullanır. Mobil kaydırmalı menü ayrı kalır.
+
 ## 14 Aralık 2026 · Sahne kontrolleri
 Mod başlığı veya mola simgesi seçim menüsünü açar. Oyun alanında altta düğme yoktur. POLAR temas halkası, ECHO dalga yüzeyi, LIQUID su ve buz parçacıkları hareketi gösterir.
 

@@ -8,4 +8,12 @@ const doc=read('src/web/page.html','utf8').replace('/*css*/',()=>css)
   .replace('/*bundle*/',()=>"'use strict';\n(()=>{\n"+bundle+'\n})();')
   .replace('</head>',()=>'<!--\n'+read('assets/OFL.txt','utf8')+'\n-->\n</head>');
 mkdirSync('dist',{recursive:true});
-writeFileSync('dist/index.html',doc);
+writeFileSync('dist/classic.html',doc);
+// Only approved snapshots feed Pages. Changes under test/ remain isolated.
+const game=read('src/web/release/cam.html','utf8')
+ .replace('Flowy · Fizik atölyesi','Flowy · Fizik oyunları')
+ .replace('Mod seçimine dön</a>', 'Mod seçimine dön</a><a href="classic.html">Klasik Lumen ve Zen</a>');
+const liquid=read('src/web/release/liquid.html','utf8').replace('href="cam.html?v=10"','href="./"');
+if(!game.includes("location.assign('liquid.html?v=10')")||!liquid.includes('href="./"'))throw Error('Check Pages navigation');
+writeFileSync('dist/index.html',game);
+writeFileSync('dist/liquid.html',liquid);

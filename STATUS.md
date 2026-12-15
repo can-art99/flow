@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 15 Aralık 2026 · Flowy web
+GitHub Pages kökünde altı mod ve 70 bölüm. Klasik Lumen ve Zen classic.html adresinde. 6 birim testi ve yerel mobil Chromium menü testi geçti. Mobil dağıtım yapılmadı.
+
 ## 14 Aralık 2026 · Sahne kontrolleri
 [Atölye üçüncü test](https://can-art99.github.io/flow/test/lab/?v=drift3#liquid). 16 bölüm seçimi, dar ekran, MOMENTUM geçişi, mikrofon izni bulunmadığında dokunmatik alternatif Chromium üzerinde denendi. 33 ortak test ve atölye testi geçti. Titreşim çağrıları simüle edildi. Gerçek iPhone titreşimi ve fiziksel cihaz dengesi doğrulanmadı. TestFlight değişmedi.
 

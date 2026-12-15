@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 15 Aralık 2026 · Flowy web
+Cam menü ve Liquid 10 web ana sayfasına taşındı. Klasik oyun korundu.
+
 ## 14 Aralık 2026 · Sahne kontrolleri
 Alt kontroller kaldırıldı. POLAR ve ECHO sahneleri yenilendi. MOMENTUM 04 ve üç yeni LIQUID görevi eklendi. Destekleyen tarayıcılarda dokunsal geri bildirim isteğe bağlı.
 

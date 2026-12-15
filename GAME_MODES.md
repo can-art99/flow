@@ -1,5 +1,8 @@
 # FLOW · Oyunlar
 
+## 15 Aralık 2026 · Flowy web
+Ana web menüsünde Lumen 20, Gravity, Momentum, Polar, Echo ve Liquid 10’ar bölüm. Liquid 06–10 akıntı, rota seçimi, gelgit, çift hazne ve birleşik final içerir.
+
 ## 14 Aralık 2026 · Sahne kontrolleri
 Atölyede LIQUID 01 akıntı ile damlaları toplama, 02 buzu gerip sektirme, 03 buharlaşıp bulutlarda yoğunlaşma. POLAR sürükle ve kısa dokunuşla kutup değiştir. ECHO mikrofonu üstten aç. MOMENTUM 04 hareketli hedef için bırakma anını ayarla. POLAR hedef teması ve MOMENTUM çarpışması desteklenen tarayıcıda titreşim ister. İleride titreşim ritmiyle oynanan bir mod değerlendirilebilir.
 

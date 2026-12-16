@@ -1,1 +1,1 @@
-testflight-10
+store-1.0

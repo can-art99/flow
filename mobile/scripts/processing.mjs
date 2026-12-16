@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+const storeUpload=readFileSync('ios-request.txt','utf8').trim()==='store-1.0';
 // Query both builds. Only the current internal build may join the existing Flowy group.
 import {sign} from 'node:crypto';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -61,6 +63,20 @@ async function check(){
     try{
       const b=await find(app,version);
       const p=b?status(b.attributes.processingState):'NOT_LISTED';
+      if(storeUpload && b){
+        const audience=status(b.attributes.buildAudienceType);
+        const result='Flowy '+version+' processing '+p+' audience '+audience;
+        if(last!==result){console.log(result);last=result}
+        if(['FAILED','INVALID'].includes(p)||audience==='INTERNAL_ONLY')break;
+        if(p==='VALID'&&audience==='APP_STORE_ELIGIBLE'){
+          const train=await request('builds/'+b.id+'/preReleaseVersion');
+          console.log('Verified marketing version '+train.attributes.version);
+          if(train.attributes.version==='1.0')return;
+          break;
+        }
+        await wait(20000);
+        continue;
+      }
       const state=p==='VALID'?await beta(b):'WAITING';
       const result='Flowy '+version+' processing '+p+' internal '+state;
       if(last!==result){console.log(result);last=result}
@@ -92,6 +108,6 @@ async function check(){
   throw Error();
 }
 check().catch(()=>{
-  console.log('::error::Upload succeeded but testing is unconfirmed. Check Apple before another upload.');
+  console.log('::error::Upload succeeded but Apple status is unconfirmed. Check Apple before another upload.');
   process.exitCode=1;
 });

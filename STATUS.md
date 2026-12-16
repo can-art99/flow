@@ -1,5 +1,8 @@
 # FLOW · Durum
 
+## 16 Aralık 2026 · 0.2.1 (12.1)
+GitHub Actions 49862106460 tamamlandı. Apple VALID ve IN_BETA_TESTING durumlarını ve dahili grup atamasını doğruladı. ECHO mikrofonu fiziksel iPhone’da denenmeli. Mağaza taslağı değişmedi.
+
 ## 15 Aralık 2026 · ECHO mikrofon
 11.1 ECHO başlatma hatası için ses oturumu düzeltildi. Dokuz yerel test geçti. Chromium’da yapay seviye, mola ve hatalar denendi. Fiziksel iOS testi gerekiyor.
 

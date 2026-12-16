@@ -1,5 +1,8 @@
 # FLOW · Sürüm geçmişi
 
+## 16 Aralık 2026 · 0.2.1 (12.1)
+ECHO ses oturumu ve izin dönüşü düzeltmeleri mevcut noktalı Flowy uygulama simgesiyle dahili TestFlight grubuna dağıtıldı.
+
 ## 15 Aralık 2026 · ECHO mikrofon
 Mikrofon girişinde expo-audio 58.0.12 iOS ayarları uyumlu hâle getirildi. İzin penceresi kapanırken uygulamanın etkinleşmesi beklenir.
 
